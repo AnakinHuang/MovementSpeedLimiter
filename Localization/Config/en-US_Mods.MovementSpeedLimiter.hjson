@@ -1,34 +1,40 @@
 DisplayName: Movement Speed Limiter
 
 Configs: {
-  MovementSpeedClientConfig: {
-    DisplayName: Local Settings
-    SpeedAdjustment: {
-      Label: Movement Speed Adjustment
-      Tooltip: Subtracts this value from your character's movement speed multiplier. Use 0 for no change; -3 subtracts 3.0 from the multiplier.
-    }
-  }
+	MovementSpeedClientConfig: {
+		DisplayName: Local Settings
 
-  MovementSpeedServerConfig: {
-    DisplayName: Server Settings
-    ControlMode: {
-      Label: Configuration Mode
-      Tooltip: Choose whether the server controls every player or each player uses their own local setting.
-    }
-    SpeedAdjustment: {
-      Label: Movement Speed Adjustment
-      Tooltip: Subtracts this value from every player's movement speed multiplier when Server mode is selected.
-    }
-  }
+		SpeedAdjustment: {
+			Label: Movement Speed Adjustment
+			Tooltip: Subtracts this value from your character's movement speed multiplier. Use 0 for no change; -3 subtracts 3.0 from the multiplier.
+		}
+	}
 
-  MovementSpeedControlMode: {
-    Server: {
-      Label: Server (Shared)
-      Tooltip: The host/server applies one movement speed adjustment to everyone.
-    }
-    Local: {
-      Label: Local (Individual)
-      Tooltip: Each player applies their own movement speed adjustment.
-    }
-  }
+	MovementSpeedServerConfig: {
+		DisplayName: Server Settings
+
+		ControlMode: {
+			Label: Configuration Mode
+			Tooltip: Choose whether the server controls every player or each player uses their own local setting.
+		}
+
+		SpeedAdjustment: {
+			Label: Movement Speed Adjustment
+			Tooltip: Subtracts this value from every player's movement speed multiplier when Server mode is selected.
+		}
+	}
+
+	MovementSpeedControlMode: {
+		Server: {
+			Label: Server (Shared)
+			Tooltip: The host/server applies one movement speed adjustment to everyone.
+		}
+
+		Local: {
+			Label: Local (Individual)
+			Tooltip: Each player applies their own movement speed adjustment.
+		}
+
+		Tooltip: ""
+	}
 }
