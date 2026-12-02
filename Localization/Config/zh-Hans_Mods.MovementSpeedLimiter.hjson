@@ -6,7 +6,7 @@ Configs: {
 
 		SpeedAdjustment: {
 			Label: 移动速度调整量
-			Tooltip: 从角色的移动速度倍率中减去此数值。0 表示不调整；-3 表示从倍率中减去 3.0。
+			Tooltip: 将此数值加到角色的移动速度倍率上。0 表示不调整；负数减速，正数加速。
 		}
 	}
 
@@ -20,7 +20,7 @@ Configs: {
 
 		SpeedAdjustment: {
 			Label: 移动速度调整量
-			Tooltip: 选择服务端模式时，从所有玩家的移动速度倍率中减去此数值。
+			Tooltip: 选择服务端模式时，将此数值加到所有玩家的移动速度倍率上。
 		}
 	}
 
@@ -35,6 +35,6 @@ Configs: {
 			Tooltip: 每位玩家分别应用自己的移动速度调整量。
 		}
 
-		// Tooltip: ""
+		Tooltip: ""
 	}
 }

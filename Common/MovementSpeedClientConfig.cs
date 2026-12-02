@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
+using MovementSpeedLimiter.Common.UI;
 
 namespace MovementSpeedLimiter.Common
 {
@@ -13,6 +14,7 @@ namespace MovementSpeedLimiter.Common
         [DefaultValue(0f)]
         [Range(-5f, 10f)]
         [Increment(0.1f)]
+        [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
         public float SpeedAdjustment;
 
         public override void OnChanged()

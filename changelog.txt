@@ -1,0 +1,1 @@
+Initial public release preparation: native movement-speed adjustment, shared and individual settings, multiplayer synchronization, slider and numeric input, English and Simplified Chinese UI.
