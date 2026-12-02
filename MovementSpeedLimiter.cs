@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using MovementSpeedLimiter.Players;
+using MovementSpeedLimiter.Common;
 
 namespace MovementSpeedLimiter
 {
@@ -32,7 +33,7 @@ namespace MovementSpeedLimiter
                 return;
 
             MovementSpeedClientConfig config =
-                ModContent.GetInstance<Common.MovementSpeedClientConfig>();
+                ModContent.GetInstance<MovementSpeedClientConfig>();
 
             ModPacket packet = Instance.GetPacket();
             packet.Write((byte)PacketType.SyncLocalSettings);
