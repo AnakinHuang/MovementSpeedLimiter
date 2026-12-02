@@ -8,7 +8,7 @@
 
 *Sometimes, faster isn't better.*
 
-![Version](https://img.shields.io/badge/version-1.1.1-14b8a6)
+![Version](https://img.shields.io/badge/version-1.1.2-14b8a6)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -80,7 +80,7 @@ Single-player, Host & Play, dedicated server, and Calamity gameplay have been te
 ## 📦 Installation
 
 - **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), then enable the mod in tModLoader.
-- **Manual:** Download [MovementSpeedLimiter.tmod](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/download/v1.1.1/MovementSpeedLimiter.tmod) from the [v1.1.1 release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/tag/v1.1.1) and place it in your tModLoader Mods directory and enable it.
+- **Manual:** Download [MovementSpeedLimiter.tmod](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest/download/MovementSpeedLimiter.tmod) from the [latest published release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) and place it in your tModLoader Mods directory and enable it.
 - **From source:** Place the source folder named `MovementSpeedLimiter` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop → Develop Mods**, then select **Build + Reload** and enable the mod.
 
 ## 中文介绍
@@ -103,13 +103,15 @@ Single-player, Host & Play, dedicated server, and Calamity gameplay have been te
 
 进入模组配置 → 服务端设置，选择控制模式。本地模式下，在本地设置中调整个人数值并保存配置。负数减速，正数加速，0 不调整。建议从较小数值开始尝试。
 
-可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)，或从 [GitHub Release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/tag/v1.1.1) 下载编译文件。源码编译方式见上方 Installation。
+可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)，或从 [GitHub Release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) 下载编译文件。源码编译方式见上方 Installation。
 
 本模组通过 `PostUpdateEquips` 调整 `Player.moveSpeed`，实际效果取决于装备、Buff 和其他模组。已由维护者完成单人、房主联机、专用服务器及灾厄环境测试，但不保证兼容所有模组，也不属于反作弊工具。
 
 ## Changelog / 更新日志
 
-Version 1.1.1 introduces the combined slider and numeric input, hardened packet and numeric validation, corrected bilingual tooltips, and official artwork. See [CHANGELOG.md](CHANGELOG.md).
+Version 1.1.2 refreshes bilingual documentation and Workshop presentation, adds configuration screenshots and improves packaging exclusions. Gameplay and multiplayer logic are unchanged.
+
+v1.1.2 完善双语文档与创意工坊介绍，新增配置截图并优化打包排除规则；游戏机制及联机逻辑保持不变。 See [CHANGELOG.md](CHANGELOG.md).
 
 ## 💬 Feedback & credits / 反馈与致谢
 
