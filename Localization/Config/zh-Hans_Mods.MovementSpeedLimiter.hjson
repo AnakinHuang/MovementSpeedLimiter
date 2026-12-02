@@ -1,34 +1,40 @@
 DisplayName: 移动速度限制器
 
 Configs: {
-  MovementSpeedClientConfig: {
-    DisplayName: 本地设置
-    SpeedAdjustment: {
-      Label: 移动速度调整量
-      Tooltip: 从角色的移动速度倍率中减去此数值。0 表示不调整；-3 表示从倍率中减去 3.0。
-    }
-  }
+	MovementSpeedClientConfig: {
+		DisplayName: 本地设置
 
-  MovementSpeedServerConfig: {
-    DisplayName: 服务端设置
-    ControlMode: {
-      Label: 配置模式
-      Tooltip: 选择由房主统一控制所有玩家，还是由每位玩家使用自己的本地设置。
-    }
-    SpeedAdjustment: {
-      Label: 移动速度调整量
-      Tooltip: 选择服务端模式时，从所有玩家的移动速度倍率中减去此数值。
-    }
-  }
+		SpeedAdjustment: {
+			Label: 移动速度调整量
+			Tooltip: 从角色的移动速度倍率中减去此数值。0 表示不调整；-3 表示从倍率中减去 3.0。
+		}
+	}
 
-  MovementSpeedControlMode: {
-    Server: {
-      Label: 服务端统一控制
-      Tooltip: 房主或服务器为所有玩家应用相同的移动速度调整量。
-    }
-    Local: {
-      Label: 本地独立控制
-      Tooltip: 每位玩家分别应用自己的移动速度调整量。
-    }
-  }
+	MovementSpeedServerConfig: {
+		DisplayName: 服务端设置
+
+		ControlMode: {
+			Label: 配置模式
+			Tooltip: 选择由房主统一控制所有玩家，还是由每位玩家使用自己的本地设置。
+		}
+
+		SpeedAdjustment: {
+			Label: 移动速度调整量
+			Tooltip: 选择服务端模式时，从所有玩家的移动速度倍率中减去此数值。
+		}
+	}
+
+	MovementSpeedControlMode: {
+		Server: {
+			Label: 服务端统一控制
+			Tooltip: 房主或服务器为所有玩家应用相同的移动速度调整量。
+		}
+
+		Local: {
+			Label: 本地独立控制
+			Tooltip: 每位玩家分别应用自己的移动速度调整量。
+		}
+
+		// Tooltip: ""
+	}
 }
