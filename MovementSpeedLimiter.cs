@@ -54,12 +54,9 @@ namespace MovementSpeedLimiter
                 float.IsNaN(adjustment) || float.IsInfinity(adjustment))
                 return;
 
-            MovementSpeedServerConfig serverConfig =
-                ModContent.GetInstance<Common.MovementSpeedServerConfig>();
-
-            if (serverConfig.ControlMode != Common.MovementSpeedControlMode.Local)
-                return;
-
+            // Store each client's personal setting even while Server mode is
+            // active. This allows switching to Local mode without requiring
+            // players to leave and rejoin the world.
             Player player = Main.player[whoAmI];
             if (player == null || !player.active)
                 return;
