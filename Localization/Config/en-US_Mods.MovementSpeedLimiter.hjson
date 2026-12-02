@@ -1,0 +1,62 @@
+DisplayName: Server Settings
+
+Configs: {
+	$parentVal: GroundRunServerConfig:
+
+	GroundRunClientConfig: {
+		GroundSpeedPercent: {
+			Tooltip: ""
+			Label: Ground Speed Percent
+		}
+
+		DisplayName: Ground Run Client Config
+
+		GroundAccelerationPercent: {
+			Label: Ground Acceleration Percent
+			Tooltip: ""
+		}
+	}
+
+	GroundRunServerConfig: {
+		DisplayName: Ground Run Server Config
+
+		ControlMode: {
+			Label: Control Mode
+			Tooltip: ""
+		}
+
+		ServerGroundSpeedPercent: {
+			Label: Server Ground Speed Percent
+			Tooltip: ""
+		}
+
+		ServerGroundAccelerationPercent: {
+			Label: Server Ground Acceleration Percent
+			Tooltip: ""
+		}
+	}
+
+	GroundRunControlMode: {
+		Tooltip: ""
+
+		Server: {
+			Label: Server
+			Tooltip: ""
+		}
+
+		Local: {
+			Label: Local
+			Tooltip: ""
+		}
+	}
+}
+
+ControlMode: Label: Configuration Mode
+Tooltip: Ground running acceleration multiplier for your character.
+Server: Server (Shared)
+Local: Local (Individual)
+ServerGroundSpeedPercent: Label: Ground Running Speed
+ServerGroundAccelerationPercent: Label: Ground Acceleration
+GroundRunClientConfig: DisplayName: Local Settings
+GroundSpeedPercent: Label: Ground Running Speed
+GroundAccelerationPercent: Label: Ground Acceleration

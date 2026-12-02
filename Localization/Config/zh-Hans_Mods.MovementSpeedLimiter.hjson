@@ -1,0 +1,62 @@
+DisplayName: 服务端设置
+
+Configs: {
+	$parentVal: GroundRunServerConfig:
+
+	GroundRunClientConfig: {
+		GroundSpeedPercent: {
+			// Tooltip: ""
+			// Label: Ground Speed Percent
+		}
+
+		// DisplayName: Ground Run Client Config
+
+		GroundAccelerationPercent: {
+			// Label: Ground Acceleration Percent
+			// Tooltip: ""
+		}
+	}
+
+	GroundRunServerConfig: {
+		// DisplayName: Ground Run Server Config
+
+		ControlMode: {
+			// Label: Control Mode
+			// Tooltip: ""
+		}
+
+		ServerGroundSpeedPercent: {
+			// Label: Server Ground Speed Percent
+			// Tooltip: ""
+		}
+
+		ServerGroundAccelerationPercent: {
+			// Label: Server Ground Acceleration Percent
+			// Tooltip: ""
+		}
+	}
+
+	GroundRunControlMode: {
+		// Tooltip: ""
+
+		Server: {
+			// Label: Server
+			// Tooltip: ""
+		}
+
+		Local: {
+			// Label: Local
+			// Tooltip: ""
+		}
+	}
+}
+
+ControlMode: Label: 配置模式
+Tooltip: 设置自己角色的地面奔跑加速度倍率。
+Server: 服务端统一控制
+Local: 本地独立控制
+ServerGroundSpeedPercent: Label: 地面奔跑速度
+ServerGroundAccelerationPercent: Label: 地面加速度
+GroundRunClientConfig: DisplayName: 本地设置
+GroundSpeedPercent: Label: 地面奔跑速度
+GroundAccelerationPercent: Label: 地面加速度

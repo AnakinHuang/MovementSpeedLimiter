@@ -1,0 +1,3 @@
+displayName = Movement Speed Limiter
+author = Yuesong Huang
+version = 0.3
