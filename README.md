@@ -14,7 +14,7 @@
 
 <img src="./icon_workshop.png" width="480" alt="Movement Speed Limiter artwork">
 
-[English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues)
+[Steam Workshop — Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues)
 
 </div>
 
@@ -22,9 +22,13 @@
 
 In heavily modded Terraria, especially in late-game Calamity playthroughs, equipment and buffs can make movement so fast that precise positioning becomes frustrating.
 
-I wanted to keep my equipment and Terraria's native movement mechanics, while moving at a speed that felt comfortable. Movement Speed Limiter was created to solve that problem.
+Your character becomes stronger, your equipment gets better, and your movement speed keeps increasing. A small adjustment in position turns into overshooting your destination; building, exploring and navigating platforms become unnecessarily frustrating.
 
-## Features
+I didn't want to remove the equipment bonuses I had earned, replace Terraria's movement system, or impose an arbitrary maximum velocity. I just wanted to move at a speed that felt comfortable.
+
+That's why I created Movement Speed Limiter.
+
+## ✨ Features
 
 - Native movement-speed modifier adjustment, inspired by the DragonLens player editor.
 - Native float slider and precise numeric input.
@@ -33,7 +37,20 @@ I wanted to keep my equipment and Terraria's native movement mechanics, while mo
 - English and Simplified Chinese localization.
 - No additional mod dependencies.
 
-## Configuration
+## 📸 Screenshots / 游戏截图
+
+<table>
+<tr><th>Server Settings</th><th>Local Settings</th></tr>
+<tr><td><img src="docs/screenshots/server-settings-en.png" width="400" alt="English server settings, Local mode selected"></td><td><img src="docs/screenshots/local-settings-en.png" width="400" alt="English local settings, adjustment -3.0"></td></tr>
+<tr><th>服务端设置</th><th>本地设置</th></tr>
+<tr><td><img src="docs/screenshots/server-settings-zh.png" width="400" alt="中文服务端设置，本地独立控制模式"></td><td><img src="docs/screenshots/local-settings-zh.png" width="400" alt="中文本地设置，调整量 -3.0"></td></tr>
+</table>
+
+Server Settings selects the control mode; Local Settings controls your personal adjustment when Local mode is selected. Both use the native slider and precise numeric input.
+
+服务端设置用于选择控制模式；本地独立控制模式下，可在本地设置中调整个人数值。截图展示原生滑动条及精确数值输入。
+
+## 🎮 Configuration
 
 | Setting | Value |
 | --- | --- |
@@ -54,16 +71,16 @@ Negative values reduce the modifier, positive values increase it, and zero leave
 
 All players joining a multiplayer world must have the mod enabled. This is a cooperative configuration tool, not an anti-cheat mechanism.
 
-## How it works
+## ⚡ How it works
 
 The mod applies an additive offset to `Player.moveSpeed` in `ModPlayer.PostUpdateEquips`. It does not directly override velocity or impose a hard speed cap. Actual movement depends on equipment, buffs, other mods and hook ordering.
 
 Single-player, Host & Play, dedicated server, and Calamity gameplay have been tested by the maintainer. Universal mod compatibility is not guaranteed.
 
-## Installation
+## 📦 Installation
 
-- **Steam Workshop:** Search for Movement Speed Limiter once the Workshop listing is available.
-- **Manual:** If a compiled `.tmod` is provided on the [Releases page](https://github.com/AnakinHuang/MovementSpeedLimiter/releases), place it in your tModLoader Mods directory and enable it.
+- **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), then enable the mod in tModLoader.
+- **Manual:** Download [MovementSpeedLimiter.tmod](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/download/v1.1.1/MovementSpeedLimiter.tmod) from the [v1.1.1 release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/tag/v1.1.1) and place it in your tModLoader Mods directory and enable it.
 - **From source:** Place the source folder named `MovementSpeedLimiter` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop → Develop Mods**, then select **Build + Reload** and enable the mod.
 
 ## 中文介绍
@@ -86,7 +103,7 @@ Single-player, Host & Play, dedicated server, and Calamity gameplay have been te
 
 进入模组配置 → 服务端设置，选择控制模式。本地模式下，在本地设置中调整个人数值并保存配置。负数减速，正数加速，0 不调整。建议从较小数值开始尝试。
 
-可在创意工坊正式上线后搜索 Movement Speed Limiter，或从 GitHub Releases 获取可用的编译文件。源码编译方式见上方 Installation。
+可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)，或从 [GitHub Release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/tag/v1.1.1) 下载编译文件。源码编译方式见上方 Installation。
 
 本模组通过 `PostUpdateEquips` 调整 `Player.moveSpeed`，实际效果取决于装备、Buff 和其他模组。已由维护者完成单人、房主联机、专用服务器及灾厄环境测试，但不保证兼容所有模组，也不属于反作弊工具。
 
@@ -94,7 +111,7 @@ Single-player, Host & Play, dedicated server, and Calamity gameplay have been te
 
 Version 1.1.1 introduces the combined slider and numeric input, hardened packet and numeric validation, corrected bilingual tooltips, and official artwork. See [CHANGELOG.md](CHANGELOG.md).
 
-## Feedback & credits / 反馈与致谢
+## 💬 Feedback & credits / 反馈与致谢
 
 Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues).
 
