@@ -2,13 +2,14 @@ using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using GroundRunLimiter.Players;
+using MovementSpeedLimiter.Players;
+using MovementSpeedLimiter.Common;
 
-namespace GroundRunLimiter
+namespace MovementSpeedLimiter
 {
-    public class GroundRunLimiterMod : Mod
+    public class MovementSpeedLimiterMod : Mod
     {
-        internal static GroundRunLimiterMod Instance;
+        internal static MovementSpeedLimiterMod Instance;
 
         private enum PacketType : byte
         {
@@ -31,13 +32,12 @@ namespace GroundRunLimiter
                 Main.myPlayer < 0 || Instance == null)
                 return;
 
-            var config = ModContent.GetInstance<
-                Common.GroundRunClientConfig>();
+            MovementSpeedClientConfig config =
+                ModContent.GetInstance<MovementSpeedClientConfig>();
 
             ModPacket packet = Instance.GetPacket();
             packet.Write((byte)PacketType.SyncLocalSettings);
-            packet.Write(config.GroundSpeedPercent);
-            packet.Write(config.GroundAccelerationPercent);
+            packet.Write(config.SpeedAdjustment);
             packet.Send();
         }
 
@@ -48,21 +48,22 @@ namespace GroundRunLimiter
             if (type != PacketType.SyncLocalSettings)
                 return;
 
-            int speed = reader.ReadInt32();
-            int acceleration = reader.ReadInt32();
+            float adjustment = reader.ReadSingle();
 
-            // Only accept settings from an active multiplayer player.
             if (Main.netMode != NetmodeID.Server ||
-                whoAmI < 0 || whoAmI >= Main.maxPlayers)
+                whoAmI < 0 || whoAmI >= Main.maxPlayers ||
+                float.IsNaN(adjustment) || float.IsInfinity(adjustment))
                 return;
 
+            // Store each client's personal setting even while Server mode is
+            // active. This allows switching to Local mode without requiring
+            // players to leave and rejoin the world.
             Player player = Main.player[whoAmI];
-
             if (player == null || !player.active)
                 return;
 
-            player.GetModPlayer<GroundRunPlayer>()
-                .SetLocalSettings(speed, acceleration);
+            player.GetModPlayer<MovementSpeedPlayer>()
+                .SetLocalSpeedAdjustment(adjustment);
         }
     }
 }

@@ -1,31 +1,24 @@
 using System.ComponentModel;
 using Terraria.ModLoader.Config;
 
-namespace GroundRunLimiter.Common
+namespace MovementSpeedLimiter.Common
 {
-    public enum GroundRunControlMode
+    public enum MovementSpeedControlMode
     {
         Server,
         Local
     }
 
-    public class GroundRunServerConfig : ModConfig
+    public class MovementSpeedServerConfig : ModConfig
     {
         public override ConfigScope Mode => ConfigScope.ServerSide;
 
-        [DefaultValue(GroundRunControlMode.Server)]
-        public GroundRunControlMode ControlMode;
+        [DefaultValue(MovementSpeedControlMode.Server)]
+        public MovementSpeedControlMode ControlMode;
 
-        [DefaultValue(75)]
-        [Range(10, 200)]
-        [Increment(1)]
-        [Slider]
-        public int ServerGroundSpeedPercent;
-
-        [DefaultValue(75)]
-        [Range(10, 200)]
-        [Increment(5)]
-        [Slider]
-        public int ServerGroundAccelerationPercent;
+        [DefaultValue(0f)]
+        [Range(-5f, 10f)]
+        [Increment(0.1f)]
+        public float SpeedAdjustment;
     }
 }

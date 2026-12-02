@@ -1,62 +1,34 @@
-DisplayName: Server Settings
+DisplayName: Movement Speed Limiter
 
 Configs: {
-	$parentVal: GroundRunServerConfig:
+  MovementSpeedClientConfig: {
+    DisplayName: Local Settings
+    SpeedAdjustment: {
+      Label: Movement Speed Adjustment
+      Tooltip: Subtracts this value from your character's movement speed multiplier. Use 0 for no change; -3 subtracts 3.0 from the multiplier.
+    }
+  }
 
-	GroundRunClientConfig: {
-		GroundSpeedPercent: {
-			Tooltip: ""
-			Label: Ground Speed Percent
-		}
+  MovementSpeedServerConfig: {
+    DisplayName: Server Settings
+    ControlMode: {
+      Label: Configuration Mode
+      Tooltip: Choose whether the server controls every player or each player uses their own local setting.
+    }
+    SpeedAdjustment: {
+      Label: Movement Speed Adjustment
+      Tooltip: Subtracts this value from every player's movement speed multiplier when Server mode is selected.
+    }
+  }
 
-		DisplayName: Ground Run Client Config
-
-		GroundAccelerationPercent: {
-			Label: Ground Acceleration Percent
-			Tooltip: ""
-		}
-	}
-
-	GroundRunServerConfig: {
-		DisplayName: Ground Run Server Config
-
-		ControlMode: {
-			Label: Control Mode
-			Tooltip: ""
-		}
-
-		ServerGroundSpeedPercent: {
-			Label: Server Ground Speed Percent
-			Tooltip: ""
-		}
-
-		ServerGroundAccelerationPercent: {
-			Label: Server Ground Acceleration Percent
-			Tooltip: ""
-		}
-	}
-
-	GroundRunControlMode: {
-		Tooltip: ""
-
-		Server: {
-			Label: Server
-			Tooltip: ""
-		}
-
-		Local: {
-			Label: Local
-			Tooltip: ""
-		}
-	}
+  MovementSpeedControlMode: {
+    Server: {
+      Label: Server (Shared)
+      Tooltip: The host/server applies one movement speed adjustment to everyone.
+    }
+    Local: {
+      Label: Local (Individual)
+      Tooltip: Each player applies their own movement speed adjustment.
+    }
+  }
 }
-
-ControlMode: Label: Configuration Mode
-Tooltip: Ground running acceleration multiplier for your character.
-Server: Server (Shared)
-Local: Local (Individual)
-ServerGroundSpeedPercent: Label: Ground Running Speed
-ServerGroundAccelerationPercent: Label: Ground Acceleration
-GroundRunClientConfig: DisplayName: Local Settings
-GroundSpeedPercent: Label: Ground Running Speed
-GroundAccelerationPercent: Label: Ground Acceleration

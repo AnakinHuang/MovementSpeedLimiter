@@ -1,86 +1,87 @@
 using System;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using GroundRunLimiter.Common;
+using MovementSpeedLimiter.Common;
 
-namespace GroundRunLimiter.Players
+namespace MovementSpeedLimiter.Players
 {
-    public class GroundRunPlayer : ModPlayer
+    public class MovementSpeedPlayer : ModPlayer
     {
-        private int localSpeedPercent = 75;
-        private int localAccelerationPercent = 75;
+        private const float MinimumAdjustment = -5f;
+        private const float MaximumAdjustment = 10f;
 
-        public void SetLocalSettings(int speed, int acceleration)
+        private float localSpeedAdjustment = 0f;
+
+        public void SetLocalSpeedAdjustment(float adjustment)
         {
-            localSpeedPercent = Math.Clamp(speed, 10, 200);
-            localAccelerationPercent =
-                Math.Clamp(acceleration, 10, 200);
+            if (float.IsNaN(adjustment) || float.IsInfinity(adjustment))
+                adjustment = 0f;
+
+            localSpeedAdjustment = Math.Clamp(
+                adjustment,
+                MinimumAdjustment,
+                MaximumAdjustment
+            );
         }
 
         public override void OnEnterWorld()
         {
-            GroundRunLimiterMod.SendLocalSettings();
+            MovementSpeedLimiterMod.SendLocalSettings();
         }
 
-        public override void PostUpdateRunSpeeds()
+        public override void PostUpdateEquips()
         {
-            var serverConfig =
-                ModContent.GetInstance<GroundRunServerConfig>();
+            MovementSpeedServerConfig serverConfig =
+                ModContent.GetInstance<MovementSpeedServerConfig>();
 
-            int speed;
-            int acceleration;
+            float adjustment;
 
-            if (serverConfig.ControlMode == GroundRunControlMode.Server)
+            if (serverConfig.ControlMode == MovementSpeedControlMode.Server)
             {
-                speed = serverConfig.ServerGroundSpeedPercent;
-                acceleration =
-                    serverConfig.ServerGroundAccelerationPercent;
+                adjustment = serverConfig.SpeedAdjustment;
             }
             else if (Main.netMode == NetmodeID.Server)
             {
-                // Server applies the individual settings received
-                // from this player.
-                speed = localSpeedPercent;
-                acceleration = localAccelerationPercent;
+                // Host & Play: use the host's client config directly when
+                // the host player is represented in this process.
+                if (Main.myPlayer >= 0 &&
+                    Main.myPlayer < Main.maxPlayers &&
+                    Player.whoAmI == Main.myPlayer)
+                {
+                    adjustment = ModContent.GetInstance<MovementSpeedClientConfig>()
+                        .SpeedAdjustment;
+                }
+                else
+                {
+                    // Remote players' values arrive through ModPacket.
+                    adjustment = localSpeedAdjustment;
+                }
             }
             else
             {
-                // In Local mode, only modify the local player on clients.
+                // On multiplayer clients, only apply the local player's
+                // personal setting. The server handles remote players.
                 if (Main.netMode == NetmodeID.MultiplayerClient &&
                     Player.whoAmI != Main.myPlayer)
                     return;
 
-                var clientConfig =
-                    ModContent.GetInstance<GroundRunClientConfig>();
-
-                speed = clientConfig.GroundSpeedPercent;
-                acceleration =
-                    clientConfig.GroundAccelerationPercent;
+                adjustment = ModContent.GetInstance<MovementSpeedClientConfig>()
+                    .SpeedAdjustment;
             }
 
-            speed = Math.Clamp(speed, 10, 200);
-            acceleration = Math.Clamp(acceleration, 10, 200);
+            if (float.IsNaN(adjustment) || float.IsInfinity(adjustment))
+                adjustment = 0f;
 
-            // Grounded movement only. Skip mounts and airborne movement.
-            bool grounded =
-                Player.velocity.Y == 0f &&
-                Collision.SolidCollision(
-                    Player.Bottom,
-                    Player.width,
-                    1
-                );
+            adjustment = Math.Clamp(
+                adjustment,
+                MinimumAdjustment,
+                MaximumAdjustment
+            );
 
-            if (!grounded || Player.mount.Active)
-                return;
-
-            float speedMultiplier = speed / 100f;
-            float accelerationMultiplier = acceleration / 100f;
-
-            Player.maxRunSpeed *= speedMultiplier;
-            Player.accRunSpeed *= speedMultiplier;
-            Player.runAcceleration *= accelerationMultiplier;
+            // Follow DragonLens' approach: offset vanilla's movement-speed
+            // multiplier after equipment effects have been calculated.
+            Player.moveSpeed += adjustment;
         }
     }
 }
