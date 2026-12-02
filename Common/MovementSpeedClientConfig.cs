@@ -4,28 +4,21 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
-namespace GroundRunLimiter.Common
+namespace MovementSpeedLimiter.Common
 {
-    public class GroundRunClientConfig : ModConfig
+    public class MovementSpeedClientConfig : ModConfig
     {
         public override ConfigScope Mode => ConfigScope.ClientSide;
 
-        [DefaultValue(75)]
-        [Range(10, 200)]
-        [Increment(1)]
-        [Slider]
-        public int GroundSpeedPercent;
-
-        [DefaultValue(75)]
-        [Range(10, 200)]
-        [Increment(5)]
-        [Slider]
-        public int GroundAccelerationPercent;
+        [DefaultValue(0f)]
+        [Range(-4f, 0f)]
+        [Increment(0.1f)]
+        public float SpeedAdjustment;
 
         public override void OnChanged()
         {
             if (Main.netMode == NetmodeID.MultiplayerClient)
-                GroundRunLimiterMod.SendLocalSettings();
+                MovementSpeedLimiterMod.SendLocalSettings();
         }
     }
 }

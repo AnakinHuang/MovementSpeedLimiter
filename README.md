@@ -1,48 +1,41 @@
-# Ground Run Limiter (tModLoader 1.4.4)
+# Movement Speed Limiter
 
-A small source mod that reduces **grounded horizontal running speed** without
-changing game speed, damage, attack speed, flight speed, or mount speed.
+A configurable movement-speed adjustment mod for tModLoader 1.4.4+.
 
-## Default settings
+Movement Speed Limiter follows the same core approach used by DragonLens' player editor: it applies an additive offset to the vanilla `Player.moveSpeed` multiplier in `ModPlayer.PostUpdateEquips`.
 
-- Ground speed: `75%`
-- Ground acceleration: `75%`
+## Settings
 
-Both values appear as sliders in Mod Configuration. The configuration is
-`ServerSide`, so the host/server's settings are synchronized to clients.
+- Default adjustment: `0.0` (no change)
+- Allowed range: `-4.0` to `0.0`
+- Increment: `0.1`
+- Example: `-3.0` subtracts 3.0 from the movement-speed multiplier.
 
-## Install
+The value is a multiplier offset, not a final percentage. It is not a direct velocity clamp. The final result depends on the player's other equipment, buffs, and modded movement-speed effects.
+
+## Multiplayer modes
+
+- **Server**: the host/server applies one shared adjustment to all players.
+- **Local**: each player uses their own client-side adjustment. Clients send their value to the server, where it is applied to that player's server-side simulation.
+
+The host player's Local-mode behavior should be verified in Host & Play, since tModLoader's host process differs from a dedicated server/client setup.
+
+## Install from source
 
 1. Close tModLoader.
-2. Extract this ZIP. Copy the `GroundRunLimiter` folder into:
+2. Place this folder, named `MovementSpeedLimiter`, in:
    `Documents/My Games/Terraria/tModLoader/ModSources/`
-3. Start tModLoader.
+3. Launch tModLoader.
 4. Open **Workshop → Develop Mods**.
-5. Select `GroundRunLimiter` and choose **Build + Reload**.
-6. Enable the mod in **Mods** and reload the mods.
-7. Open **Settings → Mod Configuration → Ground Run Limiter**.
-8. Set the sliders. Host the world; the server-side config is synchronized.
+5. Select **MovementSpeedLimiter** and choose **Build + Reload**.
+6. Enable the mod and reload.
 
-All players joining the world must have the mod enabled. tModLoader's normal
-mod synchronization should be used to ensure every client has the same mod.
+All players joining a multiplayer world must have the mod enabled.
 
-## Suggested tuning
+## Notes
 
-Start with:
-- Ground speed: `75%`
-- Ground acceleration: `100%`
-
-If still too fast, try `50%` speed. If starting or changing direction feels
-sluggish, raise acceleration toward `100%`.
-
-## Scope and caveats
-
-- The limiter runs in `ModPlayer.PostUpdateRunSpeeds`, after equipment and buff
-  speed modifiers have been calculated.
-- It only applies when `Player.velocity.Y == 0` and `Player.collideY` indicate
-  ground contact, and it skips mounts.
-- It is not a universal horizontal velocity clamp. It does not attempt to slow
-  flight, dashes, grappling hooks, knockback, or special movement mechanics.
-  A mod that directly overwrites horizontal velocity after this hook may bypass it.
-- This is source code, not a precompiled `.tmod`. Build it with the installed
-  tModLoader version so it links against that exact 1.4.4 Stable API.
+- The adjustment is applied in `PostUpdateEquips`, after equipment effects have been calculated.
+- It affects the vanilla movement-speed multiplier, which influences horizontal maximum running speed and acceleration.
+- It does not directly change jump velocity, gravity, or vertical movement.
+- tModLoader's native `SliderAttribute` supports integer and enum fields, not floating-point fields. This mod therefore uses a precise numeric float input with 0.1 increments instead of a misleading integer slider.
+- Build and test against the exact tModLoader 1.4.4 Stable installation before publishing.
