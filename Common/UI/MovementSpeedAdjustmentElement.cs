@@ -35,8 +35,8 @@ namespace MovementSpeedLimiter.Common.UI
             Append(inputPanel);
 
             FloatAdjustmentInput input = new FloatAdjustmentInput(
-                () => Value,
-                value => Value = Normalize(value, min, max, step)
+                () => (float)GetObject(),
+                value => SetObject(Normalize(value, min, max, step))
             );
 
             input.Left.Set(6f, 0f);
