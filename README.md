@@ -1,50 +1,115 @@
+<div align="center">
+
+<img src="./icon.png" width="80" alt="Movement Speed Limiter icon">
+
 # Movement Speed Limiter
 
-A configurable movement-speed adjustment mod for tModLoader 1.4.4.
+**Your speed. Your control.**
+
+*Sometimes, faster isn't better.*
+
+![Version](https://img.shields.io/badge/version-1.1.1-14b8a6)
+![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+<img src="./icon_workshop.png" width="480" alt="Movement Speed Limiter artwork">
+
+[English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues)
+
+</div>
+
+## Why this mod?
+
+In heavily modded Terraria, especially in late-game Calamity playthroughs, equipment and buffs can make movement so fast that precise positioning becomes frustrating.
+
+I wanted to keep my equipment and Terraria's native movement mechanics, while moving at a speed that felt comfortable. Movement Speed Limiter was created to solve that problem.
 
 ## Features
 
-- Adjusts the vanilla `Player.moveSpeed` multiplier using a DragonLens-inspired additive offset in `ModPlayer.PostUpdateEquips`.
-- Supports **Server** mode (one shared setting) and **Local** mode (each player controls their own setting).
-- Includes English and Simplified Chinese localization.
-- Provides both a native slider and a precise numeric input field for the movement-speed adjustment.
+- Native movement-speed modifier adjustment, inspired by the DragonLens player editor.
+- Native float slider and precise numeric input.
+- Server mode for shared settings; Local mode for individual preferences.
+- Multiplayer synchronization and packet validation.
+- English and Simplified Chinese localization.
+- No additional mod dependencies.
 
-## Settings
+## Configuration
 
-- Default adjustment: `0.0` (no change)
-- Range: `-5.0` to `10.0`
-- Increment: `0.1`
-- Example: `-3.0` subtracts 3.0 from the movement-speed multiplier.
+| Setting | Value |
+| --- | --- |
+| Default | `0.0` |
+| Range | `-5.0` to `10.0` |
+| Increment | `0.1` |
 
-The adjustment is an additive multiplier offset, not a final percentage or a direct velocity clamp. The final result depends on the player's equipment, buffs, and other mods' movement-speed effects.
+Open **Mod Configuration → Server Settings** to choose a mode. In Local mode, use Local Settings to adjust your own value. Save the configuration to apply changes.
 
-## Multiplayer modes
+Negative values reduce the modifier, positive values increase it, and zero leaves it unchanged. For example, `-3.0` subtracts 3.0 from the modifier. Start with small adjustments; extreme negative values may impair movement.
 
-- **Server**: the host/server applies one shared adjustment to all players.
-- **Local**: each player uses their own client-side adjustment. Clients send their value to the server, where it is applied to that player's server-side simulation.
+## Multiplayer
 
-## Build from source
+| Mode | Behavior |
+| --- | --- |
+| Server | One shared adjustment for all players |
+| Local | Each player chooses their own adjustment; clients send their value to the server |
 
-1. Place this folder, named `MovementSpeedLimiter`, in:
-   `Documents/My Games/Terraria/tModLoader/ModSources/`
-2. Launch tModLoader.
-3. Open **Workshop → Develop Mods**.
-4. Select **MovementSpeedLimiter** and choose **Build + Reload**.
+All players joining a multiplayer world must have the mod enabled. This is a cooperative configuration tool, not an anti-cheat mechanism.
 
-All players joining a multiplayer world must have the mod enabled. Local mode is a cooperative preference, not an anti-cheat mechanism.
+## How it works
 
-## Usage / 使用说明
+The mod applies an additive offset to `Player.moveSpeed` in `ModPlayer.PostUpdateEquips`. It does not directly override velocity or impose a hard speed cap. Actual movement depends on equipment, buffs, other mods and hook ordering.
 
-Open Mod Configuration → Server Settings to select Server or Local mode. In Local mode, open Local Settings to change your personal adjustment. Save the configuration to apply changes. Start at 0 and adjust gradually; large negative offsets may impair movement. Compatibility depends on other mods and hook ordering.
+Single-player, Host & Play, dedicated server, and Calamity gameplay have been tested by the maintainer. Universal mod compatibility is not guaranteed.
 
-打开模组配置 → 服务端设置，选择服务端统一控制或本地独立控制。本地模式下，在本地设置中调整个人数值。负数减速，正数加速，0 不调整。保存配置后生效。建议逐步调整，过大的负数可能影响正常移动。本模组并非反作弊工具，也不保证兼容所有模组。
+## Installation
 
-## License
+- **Steam Workshop:** Search for Movement Speed Limiter once the Workshop listing is available.
+- **Manual:** If a compiled `.tmod` is provided on the [Releases page](https://github.com/AnakinHuang/MovementSpeedLimiter/releases), place it in your tModLoader Mods directory and enable it.
+- **From source:** Place the source folder named `MovementSpeedLimiter` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop → Develop Mods**, then select **Build + Reload** and enable the mod.
 
-MIT. See [LICENSE](LICENSE).
+## 中文介绍
 
-## Version 1.1.1
+**你的速度，由你掌控。**
 
-Adds a custom ModConfig element that combines the existing float slider with a numeric text-entry field. Both controls edit the same pending configuration value; valid typed values are clamped to the configured range and rounded to the 0.1 increment.
+在灾厄等大型模组的后期，随着装备和 Buff 不断叠加，角色移动速度可能快到难以精准操作。我不想为了减速而舍弃装备，也不想粗暴地覆盖游戏原有的移动机制，只想让角色以自己觉得舒服的速度移动。
 
-Version 1.1.1 also hardens packet and numeric input validation and corrects configuration tooltips.
+于是，Movement Speed Limiter 诞生了。
+
+### 主要功能
+
+- 基于原版移动速度属性进行调整，而非强制限制最终速度。
+- 原生滑动条与精确数值输入，范围 -5.0 至 10.0，步进 0.1。
+- 服务端统一控制与本地独立控制双模式。
+- 多人联机配置同步及网络数据验证。
+- 支持简体中文与英文，无额外前置模组依赖。
+
+### 使用与安装
+
+进入模组配置 → 服务端设置，选择控制模式。本地模式下，在本地设置中调整个人数值并保存配置。负数减速，正数加速，0 不调整。建议从较小数值开始尝试。
+
+可在创意工坊正式上线后搜索 Movement Speed Limiter，或从 GitHub Releases 获取可用的编译文件。源码编译方式见上方 Installation。
+
+本模组通过 `PostUpdateEquips` 调整 `Player.moveSpeed`，实际效果取决于装备、Buff 和其他模组。已由维护者完成单人、房主联机、专用服务器及灾厄环境测试，但不保证兼容所有模组，也不属于反作弊工具。
+
+## Changelog / 更新日志
+
+Version 1.1.1 introduces the combined slider and numeric input, hardened packet and numeric validation, corrected bilingual tooltips, and official artwork. See [CHANGELOG.md](CHANGELOG.md).
+
+## Feedback & credits / 反馈与致谢
+
+Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues).
+
+Thanks to the tModLoader community and DragonLens for inspiration.
+
+## License / 开源协议
+
+[MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+**Made for players who want to enjoy Terraria at their own pace.**
+
+献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。
+
+</div>
