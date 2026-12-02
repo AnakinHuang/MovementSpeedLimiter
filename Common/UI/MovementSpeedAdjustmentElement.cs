@@ -110,9 +110,16 @@ namespace MovementSpeedLimiter.Common.UI
             if (focused)
             {
                 PlayerInput.WritingText = true;
+                Main.instance.HandleIME();
+
                 string newText = Main.GetInputText(text);
 
-                if (!string.Equals(newText, text, StringComparison.Ordinal))
+                if (Main.inputTextEscape)
+                {
+                    Main.inputTextEscape = false;
+                    Commit();
+                }
+                else if (!string.Equals(newText, text, StringComparison.Ordinal))
                 {
                     text = newText;
                     ApplyIfValid();
