@@ -8,8 +8,8 @@ namespace MovementSpeedLimiter.Players
 {
     public class MovementSpeedPlayer : ModPlayer
     {
-        private const float MinimumAdjustment = -4f;
-        private const float MaximumAdjustment = 0f;
+        private const float MinimumAdjustment = -5f;
+        private const float MaximumAdjustment = 10f;
 
         private float localSpeedAdjustment = 0f;
 

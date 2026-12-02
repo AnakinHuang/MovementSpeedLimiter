@@ -17,7 +17,7 @@ namespace MovementSpeedLimiter.Common
         public MovementSpeedControlMode ControlMode;
 
         [DefaultValue(0f)]
-        [Range(-4f, 0f)]
+        [Range(-5f, 10f)]
         [Increment(0.1f)]
         public float SpeedAdjustment;
     }

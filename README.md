@@ -7,7 +7,7 @@ Movement Speed Limiter follows the same core approach used by DragonLens' player
 ## Settings
 
 - Default adjustment: `0.0` (no change)
-- Allowed range: `-4.0` to `0.0`
+- Allowed range: `-5.0` to `10.0`
 - Increment: `0.1`
 - Example: `-3.0` subtracts 3.0 from the movement-speed multiplier.
 
