@@ -31,8 +31,20 @@ The adjustment is an additive multiplier offset, not a final percentage or a dir
 3. Open **Workshop → Develop Mods**.
 4. Select **MovementSpeedLimiter** and choose **Build + Reload**.
 
-All players joining a multiplayer world must have the mod enabled.
+All players joining a multiplayer world must have the mod enabled. Local mode is a cooperative preference, not an anti-cheat mechanism.
 
-## Version 1.1.0
+## Usage / 使用说明
+
+Open Mod Configuration → Server Settings to select Server or Local mode. In Local mode, open Local Settings to change your personal adjustment. Save the configuration to apply changes. Start at 0 and adjust gradually; large negative offsets may impair movement. Compatibility depends on other mods and hook ordering.
+
+打开模组配置 → 服务端设置，选择服务端统一控制或本地独立控制。本地模式下，在本地设置中调整个人数值。负数减速，正数加速，0 不调整。保存配置后生效。建议逐步调整，过大的负数可能影响正常移动。本模组并非反作弊工具，也不保证兼容所有模组。
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## Version 1.1.1
 
 Adds a custom ModConfig element that combines the existing float slider with a numeric text-entry field. Both controls edit the same pending configuration value; valid typed values are clamped to the configured range and rounded to the 0.1 increment.
+
+Version 1.1.1 also hardens packet and numeric input validation and corrects configuration tooltips.

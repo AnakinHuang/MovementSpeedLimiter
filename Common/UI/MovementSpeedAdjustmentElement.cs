@@ -4,7 +4,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameInput;
-using Terraria.GameContent;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader.Config;
 using Terraria.ModLoader.Config.UI;
@@ -140,8 +139,9 @@ namespace MovementSpeedLimiter.Common.UI
 
         private void ApplyIfValid()
         {
-            if (float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) ||
-                float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value))
+            if ((float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) ||
+                 float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value)) &&
+                !float.IsNaN(value) && !float.IsInfinity(value))
             {
                 setValue(value);
             }

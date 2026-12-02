@@ -6,7 +6,7 @@ Configs: {
 
 		SpeedAdjustment: {
 			Label: Movement Speed Adjustment
-			Tooltip: Subtracts this value from your character's movement speed multiplier. Use 0 for no change; -3 subtracts 3.0 from the multiplier.
+			Tooltip: Adds this value to your character's movement speed multiplier. Use 0 for no change; negative values slow you down and positive values speed you up.
 		}
 	}
 
@@ -20,7 +20,7 @@ Configs: {
 
 		SpeedAdjustment: {
 			Label: Movement Speed Adjustment
-			Tooltip: Subtracts this value from every player's movement speed multiplier when Server mode is selected.
+			Tooltip: Adds this value to every player's movement speed multiplier when Server mode is selected.
 		}
 	}
 

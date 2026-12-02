@@ -1,3 +1,6 @@
 displayName = Movement Speed Limiter
 author = Yuesong Huang
 version = 1.1.1
+homepage = https://github.com/AnakinHuang/MovementSpeedLimiter
+side = Both
+buildIgnore = .git/*, .idea/*, .vs/*, bin/*, obj/*, *.csproj, *.md, Properties/*, .gitignore

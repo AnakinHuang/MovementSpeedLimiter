@@ -1,0 +1,19 @@
+[h1]Movement Speed Limiter[/h1]
+Your speed. Your control.
+
+A lightweight movement-speed adjustment mod for tModLoader 1.4.4. Useful when equipment or other mods make movement difficult to control.
+
+[list]
+[*]Native movement-speed modifier adjustment, not a hard velocity cap.
+[*]Slider and numeric input, from -5.0 to 10.0 in 0.1 increments.
+[*]Server mode: one shared adjustment.
+[*]Local mode: individual player settings.
+[*]English and Simplified Chinese configuration UI.
+[*]No additional mod dependencies.
+[/list]
+Negative values reduce the modifier; positive values increase it. Save your configuration to apply changes. Start with small adjustments. Compatibility with every mod is not guaranteed.
+
+[h2]移动速度限制器[/h2]
+通过原版移动速度属性调整角色速度，支持滑块和精确数值输入。服务端可统一控制，也可允许玩家独立设置。负数减速，正数加速，0 不调整。支持简体中文与英文。
+
+[url=https://github.com/AnakinHuang/MovementSpeedLimiter]Source code / 源代码 (MIT)[/url]

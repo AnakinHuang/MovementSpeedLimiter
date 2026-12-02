@@ -29,7 +29,7 @@ namespace MovementSpeedLimiter
         internal static void SendLocalSettings()
         {
             if (Main.netMode != NetmodeID.MultiplayerClient ||
-                Main.myPlayer < 0 || Instance == null)
+                Main.myPlayer < 0 || Main.myPlayer >= Main.maxPlayers || Instance == null)
                 return;
 
             MovementSpeedClientConfig config =
@@ -43,6 +43,11 @@ namespace MovementSpeedLimiter
 
         public override void HandlePacket(BinaryReader reader, int whoAmI)
         {
+            if (Main.netMode != NetmodeID.Server ||
+                whoAmI < 0 || whoAmI >= Main.maxPlayers ||
+                reader.BaseStream.Length - reader.BaseStream.Position < 5)
+                return;
+
             PacketType type = (PacketType)reader.ReadByte();
 
             if (type != PacketType.SyncLocalSettings)
@@ -50,9 +55,7 @@ namespace MovementSpeedLimiter
 
             float adjustment = reader.ReadSingle();
 
-            if (Main.netMode != NetmodeID.Server ||
-                whoAmI < 0 || whoAmI >= Main.maxPlayers ||
-                float.IsNaN(adjustment) || float.IsInfinity(adjustment))
+            if (float.IsNaN(adjustment) || float.IsInfinity(adjustment))
                 return;
 
             // Store each client's personal setting even while Server mode is
