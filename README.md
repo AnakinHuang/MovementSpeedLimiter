@@ -109,9 +109,9 @@ Single-player, Host & Play, dedicated server, and Calamity gameplay have been te
 
 ## Changelog / 更新日志
 
-Version 1.1.3 is a metadata-only update to remove the incorrectly selected Workshop Translation category. English and Simplified Chinese localization, gameplay and multiplayer logic remain unchanged.
+Version 1.1.3 is a Workshop metadata and visual update to remove the incorrectly selected Translation category and add unified gold pixel-art borders to all three mod icons. English and Simplified Chinese localization, gameplay, configuration schema and multiplayer synchronization remain unchanged.
 
-v1.1.3 仅用于修正创意工坊分类标签，移除误选的 Translation 标签。中英文支持、游戏机制及联机逻辑保持不变。 See [CHANGELOG.md](CHANGELOG.md) and [release notes](RELEASE_NOTES.md).
+v1.1.3 修正创意工坊分类标签，移除误选的 Translation 标签，并为三个规格的模组图标添加统一金色像素边框，完善系列化视觉设计。中英文支持、游戏机制、配置结构及多人联机同步逻辑保持不变。 See [CHANGELOG.md](CHANGELOG.md) and [release notes](RELEASE_NOTES.md).
 
 ## 💬 Feedback & credits / 反馈与致谢
 
