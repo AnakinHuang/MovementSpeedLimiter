@@ -8,7 +8,7 @@
 
 *Sometimes, faster isn't better.*
 
-![Version](https://img.shields.io/badge/version-1.1.2-14b8a6)
+![Version](https://img.shields.io/badge/version-1.1.3-14b8a6)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -109,9 +109,9 @@ Single-player, Host & Play, dedicated server, and Calamity gameplay have been te
 
 ## Changelog / 更新日志
 
-Version 1.1.2 refreshes bilingual documentation and Workshop presentation, adds configuration screenshots and improves packaging exclusions. Gameplay and multiplayer logic are unchanged.
+Version 1.1.3 is a metadata-only update to remove the incorrectly selected Workshop Translation category. English and Simplified Chinese localization, gameplay and multiplayer logic remain unchanged.
 
-v1.1.2 完善双语文档与创意工坊介绍，新增配置截图并优化打包排除规则；游戏机制及联机逻辑保持不变。 See [CHANGELOG.md](CHANGELOG.md).
+v1.1.3 仅用于修正创意工坊分类标签，移除误选的 Translation 标签。中英文支持、游戏机制及联机逻辑保持不变。 See [CHANGELOG.md](CHANGELOG.md) and [release notes](RELEASE_NOTES.md).
 
 ## 💬 Feedback & credits / 反馈与致谢
 
