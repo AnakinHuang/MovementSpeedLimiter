@@ -1,3 +1,3 @@
-Adjust Terraria's native movement speed modifier with a slider or numeric input. Supports shared server settings and individual local settings. Negative values slow movement; positive values increase it. English and Simplified Chinese. No additional mod dependencies.
+Six native movement adjustments with precise input and sliders: movement speed, acceleration, jump height/duration, jump speed, wing duration and wing speed. Shared server or individual local settings, optional Live Mod Config integration. English and Simplified Chinese; no additional dependencies.
 
-移动速度限制器：支持滑块和数值输入、服务端统一控制及本地独立控制。负数减速，正数加速。
+六项原生运动属性调节，支持精确输入及滑块、服务端统一与本地独立控制、可选 LMC 联动。中英双语，无额外前置依赖。

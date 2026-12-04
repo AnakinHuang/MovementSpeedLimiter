@@ -8,7 +8,7 @@
 
 *Sometimes, faster isn't better.*
 
-![Version](https://img.shields.io/badge/version-1.1.3-14b8a6)
+![Version](https://img.shields.io/badge/version-2.0.1-14b8a6)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -17,12 +17,6 @@
 [Steam Workshop — Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues)
 
 </div>
-
-## Development branch
-
-This branch prepares the accepted v2.0.0 feature baseline for v2.0.1 integration. The stable published version remains v1.1.3. See [development design and test gate](docs/v2-development.md) for the five additional movement settings, native hooks and limitations. The updated screenshots show the development baseline; remaining public feature descriptions still describe the stable release until final integration.
-
-本分支为尚未验收的 v2.0.0 开发版，公开稳定版本仍为 v1.1.3。新增五项属性及测试要求见开发文档。
 
 ## Why this mod?
 
@@ -36,7 +30,8 @@ That's why I created Movement Speed Limiter.
 
 ## ✨ Features
 
-- Native movement-speed modifier adjustment, inspired by the DragonLens player editor.
+- Six native movement adjustments, inspired by the DragonLens player editor.
+- Optional Live Mod Config integration through its public scalar editor API.
 - Native float slider and precise numeric input.
 - Server mode for shared settings; Local mode for individual preferences.
 - Multiplayer synchronization and packet validation.
@@ -63,9 +58,9 @@ That's why I created Movement Speed Limiter.
 <tr><td><img src="docs/screenshots/server_settings_zh.png" width="400" alt="中文服务端设置"></td><td><img src="docs/screenshots/local_settings_zh.png" width="400" alt="中文本地设置"></td></tr>
 </table>
 
-The screenshots are supplied by the maintainer from the accepted v2.0.0 development baseline. Server Settings selects the control mode; Local Settings controls personal adjustments in Local mode. Final visual and documentation review remains pending.
+Screenshots supplied by the maintainer show the accepted movement implementation. Server Settings selects the control mode; Local Settings controls personal adjustments in Local mode.
 
-截图由维护者提供，来自已验收的 v2.0.0 开发基线。服务端设置用于选择控制模式，本地设置用于本地模式下的个人属性调节。最终视觉与文档审查待完成。
+截图由维护者提供，来自已验收的 v2.0.0 开发基线。服务端设置用于选择控制模式，本地设置用于本地模式下的个人属性调节。
 
 ## 🎮 Configuration
 
@@ -77,22 +72,31 @@ The screenshots are supplied by the maintainer from the accepted v2.0.0 developm
 
 Open **Mod Configuration → Server Settings** to choose a mode. In Local mode, use Local Settings to adjust your own value. Save the configuration to apply changes.
 
-Negative values reduce the modifier, positive values increase it, and zero leaves it unchanged. For example, `-3.0` subtracts 3.0 from the modifier. Start with small adjustments; extreme negative values may impair movement.
+| Setting | Native effect |
+| --- | --- |
+| Movement Speed | Additive offset to moveSpeed |
+| Movement Acceleration | Run acceleration multiplier |
+| Jump Height | Held-jump duration, not exact tile height |
+| Jump Speed | Native per-player jump speed boost |
+| Flight Height / Duration | Maximum wing flight time |
+| Flight Speed | Native horizontal and vertical wing parameters |
+
+Zero leaves each attribute unchanged. Movement speed retains the original additive offset; the other five use factor `1+x` for nonnegative x and `1/(1-x)` for negative x. At -5 the factor is 1/6; at +10 it is 11. Start small: combined adjustments interact and extreme movement values may be impractical. These are not final speed or height percentages.
 
 ## Multiplayer
 
 | Mode | Behavior |
 | --- | --- |
-| Server | One shared adjustment for all players |
-| Local | Each player chooses their own adjustment; clients send their value to the server |
+| Server | Six shared adjustments for all players |
+| Local | Each player chooses their own six adjustments; clients send their settings to the server |
 
-All players joining a multiplayer world must have the mod enabled. This is a cooperative configuration tool, not an anti-cheat mechanism.
+All players joining a multiplayer world must have the mod enabled and use the same compatible version. The v2 packet format is incompatible with v1; upgrade together. Local mode does not broadcast personal settings to other clients. This is a cooperative configuration tool, not an anti-cheat mechanism.
 
 ## ⚡ How it works
 
-The mod applies an additive offset to `Player.moveSpeed` in `ModPlayer.PostUpdateEquips`. It does not directly override velocity or impose a hard speed cap. Actual movement depends on equipment, buffs, other mods and hook ordering.
+The mod applies an additive offset to `Player.moveSpeed`, adjusts native `jumpSpeedBoost`, `runAcceleration`, held-jump ticks and wing parameters using native hooks and a scoped jump-height detour. It does not directly override velocity, impose a hard cap or grant wings. New adjustments skip mounts; special flight mechanisms may bypass native hooks. Actual results depend on equipment, buffs, other mods and hook ordering. Calamity's jump-speed meter does not measure held-jump duration. See [technical review](docs/review-v2.0.1.md).
 
-Single-player, Host & Play, dedicated server, and Calamity gameplay have been tested by the maintainer. Universal mod compatibility is not guaranteed.
+The maintainer accepted the v2 movement and multiplayer regression checks; dedicated-server edge cases and performance measurements are separate validation items. Universal mod compatibility is not guaranteed.
 
 ## 📦 Installation
 
@@ -110,7 +114,8 @@ Single-player, Host & Play, dedicated server, and Calamity gameplay have been te
 
 ### 主要功能
 
-- 基于原版移动速度属性进行调整，而非强制限制最终速度。
+- 六项原生运动属性调节：移动速度、移动加速度、跳跃高度、跳跃速度、飞行续航及飞行速度，而非强制限制最终速度。
+- 可选通过 Live Mod Config 通用协议进行实时编辑，无硬依赖。
 - 原生滑动条与精确数值输入，范围 -5.0 至 10.0，步进 0.1。
 - 服务端统一控制与本地独立控制双模式。
 - 多人联机配置同步及网络数据验证。
@@ -118,17 +123,24 @@ Single-player, Host & Play, dedicated server, and Calamity gameplay have been te
 
 ### 使用与安装
 
-进入模组配置 → 服务端设置，选择控制模式。本地模式下，在本地设置中调整个人数值并保存配置。负数减速，正数加速，0 不调整。建议从较小数值开始尝试。
+进入模组配置 → 服务端设置，选择控制模式。本地模式下，在本地设置中调整个人数值并保存配置。0 不调整；移速保留加法偏移，其余五项正数 x 使用 1+x，负数 x 使用 1/(1-x)。跳跃高度指持续起跳时间，飞行高度指翅膀续航，并非直接指定格数。建议从较小数值开始，组合及极端数值可能影响操作。
 
 可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)，或从 [GitHub Release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) 下载编译文件。源码编译方式见上方 Installation。
 
-本模组通过 `PostUpdateEquips` 调整 `Player.moveSpeed`，实际效果取决于装备、Buff 和其他模组。已由维护者完成单人、房主联机、专用服务器及灾厄环境测试，但不保证兼容所有模组，也不属于反作弊工具。
+本模组使用原生属性与 Hook，不覆盖最终速度、不赋予翅膀；新增属性跳过坐骑，特殊飞行机制可能不受影响。灾厄跳跃速度统计不包含持续起跳时间。维护者已通过 v2 联合回归及联机验收；专用服务器边界测试与性能测量仍需单独验证。联机各方须使用兼容版本，v1 与 v2 数据包不兼容。不保证兼容所有模组，也不属于反作弊工具。
 
 ## Changelog / 更新日志
 
-Version 1.1.3 is a Workshop metadata and visual update to remove the incorrectly selected Translation category and add unified gold pixel-art borders to all three mod icons. English and Simplified Chinese localization, gameplay, configuration schema and multiplayer synchronization remain unchanged.
+v2.0.1 consolidates the accepted six-attribute implementation and final series release resources. See [CHANGELOG.md](CHANGELOG.md) and [release notes](RELEASE_NOTES.md).
 
-v1.1.3 修正创意工坊分类标签，移除误选的 Translation 标签，并为三个规格的模组图标添加统一金色像素边框，完善系列化视觉设计。中英文支持、游戏机制、配置结构及多人联机同步逻辑保持不变。 See [CHANGELOG.md](CHANGELOG.md) and [release notes](RELEASE_NOTES.md).
+v2.0.1 整合已验收的六项运动属性实现与系列发行资源。
+
+## Anakin’s QoL Collection / 同系列模组
+
+- Live Mod Config — [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
+- Projectile & Effect Opacity Controller — [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+
+All three mods work independently; LMC integration is optional. / 三个模组均可独立运行，LMC 联动为可选功能。
 
 ## 💬 Feedback & credits / 反馈与致谢
 

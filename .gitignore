@@ -6,3 +6,6 @@ obj/
 *.user
 *.suo
 *.tmod
+*.sln.DotSettings.user
+.DS_Store
+Thumbs.db

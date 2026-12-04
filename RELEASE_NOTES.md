@@ -1,22 +1,21 @@
-# Movement Speed Limiter v1.1.3 — Workshop Metadata & Visual Update
+# Movement Speed Limiter v2.0.1 — Series Integration
 
 **Your speed. Your control.**
 
-- Corrected the Steam Workshop classification by removing the incorrectly selected Translation tag.
-- Added unified gold pixel-art borders to all three mod icons for consistent series branding.
-- English and Simplified Chinese localization remains fully supported.
-- No changes to gameplay, configuration schema, or multiplayer synchronization.
+- Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed.
+- Shared server and individual local modes; all six values range from -5.0 to 10.0, step 0.1, default 0.
+- Precise input and native sliders, optional Live Mod Config scalar-editor integration, validated six-float synchronization.
+- Updated series artwork, screenshots, bilingual documentation and release checks; no additional mod dependencies.
 
 ## 中文更新日志
 
-- 修正 Steam 创意工坊分类，移除误选的翻译模组（Translation）标签。
-- 为三个规格的模组图标添加统一金色像素边框，完善系列化视觉设计。
-- 完整保留英文及简体中文本地化支持。
-- 游戏机制、配置结构及多人联机同步逻辑保持不变。
+- 六项原生运动属性：移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。
+- 服务端统一与本地独立模式；全部范围 -5.0 至 10.0，步进 0.1，默认 0。
+- 精确输入与原生滑块、可选 Live Mod Config 标量控件协议、六项联机数值校验与同步。
+- 统一系列图标、截图、双语文档及发行检查，无额外前置依赖。
 
-## Installation / 安装
+## Compatibility / 兼容性
 
-- [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)
-- [GitHub Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases)
+Upgrade all multiplayer peers together: v1 and v2 wire formats differ. Existing SpeedAdjustment remains a float; effective off-grid values round to tenths. Jump height represents held-jump duration, not the Calamity jump-speed meter. Special movement and wings may bypass native hooks. LMC is optional. / 联机各方同时升级；保留原有 float 配置字段，实际生效值舍入至一位小数。跳跃高度并非灾厄跳速统计，特殊运动机制可能不受影响。LMC 为可选功能。
 
-Enable the mod in tModLoader after subscribing or installing the compiled package. / 订阅或安装编译包后，在 tModLoader 中启用模组。
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [GitHub Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [Technical review / 技术审查](docs/review-v2.0.1.md)
