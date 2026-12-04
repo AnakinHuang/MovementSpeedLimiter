@@ -18,6 +18,12 @@
 
 </div>
 
+## Development branch
+
+This branch is an unverified v2.0.0 development build. The stable published version remains v1.1.3. See [development design and test gate](docs/v2-development.md) for the five additional movement settings, native hooks and limitations. Existing screenshots and public feature descriptions below describe the stable release until v2.0.0 passes local validation.
+
+本分支为尚未验收的 v2.0.0 开发版，公开稳定版本仍为 v1.1.3。新增五项属性及测试要求见开发文档。
+
 ## Why this mod?
 
 In heavily modded Terraria, especially in late-game Calamity playthroughs, equipment and buffs can make movement so fast that precise positioning becomes frustrating.

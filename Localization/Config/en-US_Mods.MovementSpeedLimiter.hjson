@@ -8,6 +8,31 @@ Configs: {
 			Label: Movement Speed Adjustment
 			Tooltip: Adds this value to your character's movement speed multiplier. Use 0 for no change; negative values slow you down and positive values speed you up.
 		}
+
+		AccelerationAdjustment: {
+			Label: Movement Acceleration Adjustment
+			Tooltip: Multiplies native run acceleration by 1 + this value, after ordinary speed effects. 0 means unchanged.
+		}
+
+		JumpHeightAdjustment: {
+			Label: Jump Height Adjustment
+			Tooltip: Scales native held-jump duration by 1 + this value, not an exact height in tiles. 0 means unchanged.
+		}
+
+		JumpSpeedAdjustment: {
+			Label: Jump Speed Adjustment
+			Tooltip: Scales native calculated jump speed by 1 + this value; does not change gravity. 0 means unchanged.
+		}
+
+		FlightHeightAdjustment: {
+			Label: Flight Height / Duration Adjustment
+			Tooltip: Scales maximum wing flight time by 1 + this value; does not grant wings or infinite flight. 0 means unchanged.
+		}
+
+		FlightSpeedAdjustment: {
+			Label: Flight Speed Adjustment
+			Tooltip: Scales native wing horizontal speed and ascent parameters by 1 + this value; special flight mechanisms may differ. 0 means unchanged.
+		}
 	}
 
 	MovementSpeedServerConfig: {
@@ -22,17 +47,42 @@ Configs: {
 			Label: Movement Speed Adjustment
 			Tooltip: Adds this value to every player's movement speed multiplier when Server mode is selected.
 		}
+
+		AccelerationAdjustment: {
+			Label: Movement Acceleration Adjustment
+			Tooltip: Multiplies native run acceleration by 1 + this value, after ordinary speed effects. 0 means unchanged.
+		}
+
+		JumpHeightAdjustment: {
+			Label: Jump Height Adjustment
+			Tooltip: Scales native held-jump duration by 1 + this value, not an exact height in tiles. 0 means unchanged.
+		}
+
+		JumpSpeedAdjustment: {
+			Label: Jump Speed Adjustment
+			Tooltip: Scales native calculated jump speed by 1 + this value; does not change gravity. 0 means unchanged.
+		}
+
+		FlightHeightAdjustment: {
+			Label: Flight Height / Duration Adjustment
+			Tooltip: Scales maximum wing flight time by 1 + this value; does not grant wings or infinite flight. 0 means unchanged.
+		}
+
+		FlightSpeedAdjustment: {
+			Label: Flight Speed Adjustment
+			Tooltip: Scales native wing horizontal speed and ascent parameters by 1 + this value; special flight mechanisms may differ. 0 means unchanged.
+		}
 	}
 
 	MovementSpeedControlMode: {
 		Server: {
 			Label: Server (Shared)
-			Tooltip: The host/server applies one movement speed adjustment to everyone.
+			Tooltip: The host/server applies the same movement adjustments to everyone.
 		}
 
 		Local: {
 			Label: Local (Individual)
-			Tooltip: Each player applies their own movement speed adjustment.
+			Tooltip: Each player applies their own movement adjustments.
 		}
 
 		Tooltip: ""

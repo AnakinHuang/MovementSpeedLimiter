@@ -8,6 +8,31 @@ Configs: {
 			Label: 移动速度调整量
 			Tooltip: 将此数值加到角色的移动速度倍率上。0 表示不调整；负数减速，正数加速。
 		}
+
+		AccelerationAdjustment: {
+			Label: 移动加速度调整量
+			Tooltip: 在原有移速效果之后，将原生跑动加速度乘以 1 + 此值。 0 表示不调整。
+		}
+
+		JumpHeightAdjustment: {
+			Label: 跳跃高度调整量
+			Tooltip: 将原生持续起跳时间乘以 1 + 此值，并非直接指定跳跃格数。 0 表示不调整。
+		}
+
+		JumpSpeedAdjustment: {
+			Label: 跳跃速度调整量
+			Tooltip: 将原生计算的跳跃速度乘以 1 + 此值，不修改重力。 0 表示不调整。
+		}
+
+		FlightHeightAdjustment: {
+			Label: 飞行高度 / 续航调整量
+			Tooltip: 将翅膀最大飞行时间乘以 1 + 此值，不赋予翅膀或无限飞行。 0 表示不调整。
+		}
+
+		FlightSpeedAdjustment: {
+			Label: 飞行速度调整量
+			Tooltip: 将原生翅膀水平速度及上升参数乘以 1 + 此值；特殊飞行机制可能不受影响。 0 表示不调整。
+		}
 	}
 
 	MovementSpeedServerConfig: {
@@ -22,17 +47,42 @@ Configs: {
 			Label: 移动速度调整量
 			Tooltip: 选择服务端模式时，将此数值加到所有玩家的移动速度倍率上。
 		}
+
+		AccelerationAdjustment: {
+			Label: 移动加速度调整量
+			Tooltip: 在原有移速效果之后，将原生跑动加速度乘以 1 + 此值。 0 表示不调整。
+		}
+
+		JumpHeightAdjustment: {
+			Label: 跳跃高度调整量
+			Tooltip: 将原生持续起跳时间乘以 1 + 此值，并非直接指定跳跃格数。 0 表示不调整。
+		}
+
+		JumpSpeedAdjustment: {
+			Label: 跳跃速度调整量
+			Tooltip: 将原生计算的跳跃速度乘以 1 + 此值，不修改重力。 0 表示不调整。
+		}
+
+		FlightHeightAdjustment: {
+			Label: 飞行高度 / 续航调整量
+			Tooltip: 将翅膀最大飞行时间乘以 1 + 此值，不赋予翅膀或无限飞行。 0 表示不调整。
+		}
+
+		FlightSpeedAdjustment: {
+			Label: 飞行速度调整量
+			Tooltip: 将原生翅膀水平速度及上升参数乘以 1 + 此值；特殊飞行机制可能不受影响。 0 表示不调整。
+		}
 	}
 
 	MovementSpeedControlMode: {
 		Server: {
 			Label: 服务端统一控制
-			Tooltip: 房主或服务器为所有玩家应用相同的移动速度调整量。
+			Tooltip: 房主或服务器为所有玩家应用相同的运动属性调整量。
 		}
 
 		Local: {
 			Label: 本地独立控制
-			Tooltip: 每位玩家分别应用自己的移动速度调整量。
+			Tooltip: 每位玩家分别应用自己的运动属性调整量。
 		}
 
 		Tooltip: ""

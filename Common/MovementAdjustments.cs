@@ -1,0 +1,68 @@
+using System;
+using System.IO;
+
+namespace MovementSpeedLimiter.Common
+{
+    // One value snapshot for both config scopes and the wire format.
+    internal readonly struct MovementAdjustments
+    {
+        internal const int WireSize = 6 * sizeof(float);
+        internal readonly float Speed, Acceleration, JumpHeight, JumpSpeed, FlightHeight, FlightSpeed;
+
+        internal MovementAdjustments(float speed, float acceleration, float jumpHeight,
+            float jumpSpeed, float flightHeight, float flightSpeed)
+        {
+            Speed = Normalize(speed, -5f, 10f);
+            Acceleration = Normalize(acceleration, -0.9f, 5f);
+            JumpHeight = Normalize(jumpHeight, -0.9f, 5f);
+            JumpSpeed = Normalize(jumpSpeed, -0.9f, 5f);
+            FlightHeight = Normalize(flightHeight, -0.9f, 5f);
+            FlightSpeed = Normalize(flightSpeed, -0.9f, 5f);
+        }
+
+        private static float Normalize(float value, float min, float max) =>
+            float.IsFinite(value) ? Math.Clamp(value, min, max) : 0f;
+
+        internal static MovementAdjustments From(MovementSpeedClientConfig c) =>
+            new(c.SpeedAdjustment, c.AccelerationAdjustment, c.JumpHeightAdjustment,
+                c.JumpSpeedAdjustment, c.FlightHeightAdjustment, c.FlightSpeedAdjustment);
+
+        internal static MovementAdjustments From(MovementSpeedServerConfig c) =>
+            new(c.SpeedAdjustment, c.AccelerationAdjustment, c.JumpHeightAdjustment,
+                c.JumpSpeedAdjustment, c.FlightHeightAdjustment, c.FlightSpeedAdjustment);
+
+        internal void Write(BinaryWriter writer)
+        {
+            writer.Write(Speed);
+            writer.Write(Acceleration);
+            writer.Write(JumpHeight);
+            writer.Write(JumpSpeed);
+            writer.Write(FlightHeight);
+            writer.Write(FlightSpeed);
+        }
+
+        internal static bool TryRead(BinaryReader reader, out MovementAdjustments value)
+        {
+            value = default;
+            if (reader.BaseStream.Length - reader.BaseStream.Position != WireSize)
+                return false;
+            float speed = reader.ReadSingle(), acceleration = reader.ReadSingle();
+            float jumpHeight = reader.ReadSingle(), jumpSpeed = reader.ReadSingle();
+            float flightHeight = reader.ReadSingle(), flightSpeed = reader.ReadSingle();
+            if (!float.IsFinite(speed) || !float.IsFinite(acceleration) ||
+                !float.IsFinite(jumpHeight) || !float.IsFinite(jumpSpeed) ||
+                !float.IsFinite(flightHeight) || !float.IsFinite(flightSpeed))
+                return false;
+            value = new(speed, acceleration, jumpHeight, jumpSpeed, flightHeight, flightSpeed);
+            return true;
+        }
+
+        internal static int ScalePositiveCount(int count, float adjustment)
+        {
+            if (count <= 0 || adjustment == 0f)
+                return count;
+            double scaled = Math.Round(count * (1d + adjustment), MidpointRounding.AwayFromZero);
+            return (int)Math.Clamp(scaled, 1d, int.MaxValue);
+        }
+    }
+}

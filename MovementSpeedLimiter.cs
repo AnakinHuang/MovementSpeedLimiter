@@ -13,7 +13,8 @@ namespace MovementSpeedLimiter
 
         private enum PacketType : byte
         {
-            SyncLocalSettings
+            // 0 was the v1 single-float message. Never interpret it as v2.
+            SyncLocalSettingsV2 = 1
         }
 
         public override void Load()
@@ -32,12 +33,11 @@ namespace MovementSpeedLimiter
                 Main.myPlayer < 0 || Main.myPlayer >= Main.maxPlayers || Instance == null)
                 return;
 
-            MovementSpeedClientConfig config =
-                ModContent.GetInstance<MovementSpeedClientConfig>();
-
+            MovementAdjustments settings = MovementAdjustments.From(
+                ModContent.GetInstance<MovementSpeedClientConfig>());
             ModPacket packet = Instance.GetPacket();
-            packet.Write((byte)PacketType.SyncLocalSettings);
-            packet.Write(config.SpeedAdjustment);
+            packet.Write((byte)PacketType.SyncLocalSettingsV2);
+            settings.Write(packet);
             packet.Send();
         }
 
@@ -45,28 +45,20 @@ namespace MovementSpeedLimiter
         {
             if (Main.netMode != NetmodeID.Server ||
                 whoAmI < 0 || whoAmI >= Main.maxPlayers ||
-                reader.BaseStream.Length - reader.BaseStream.Position < 5)
+                reader.BaseStream.Length - reader.BaseStream.Position != 1 + MovementAdjustments.WireSize)
                 return;
 
-            PacketType type = (PacketType)reader.ReadByte();
-
-            if (type != PacketType.SyncLocalSettings)
+            if ((PacketType)reader.ReadByte() != PacketType.SyncLocalSettingsV2 ||
+                !MovementAdjustments.TryRead(reader, out MovementAdjustments settings))
                 return;
 
-            float adjustment = reader.ReadSingle();
-
-            if (float.IsNaN(adjustment) || float.IsInfinity(adjustment))
-                return;
-
-            // Store each client's personal setting even while Server mode is
-            // active. This allows switching to Local mode without requiring
-            // players to leave and rejoin the world.
             Player player = Main.player[whoAmI];
             if (player == null || !player.active)
                 return;
 
-            player.GetModPlayer<MovementSpeedPlayer>()
-                .SetLocalSpeedAdjustment(adjustment);
+            // Cache even in Server mode, so switching to Local is immediate.
+            // Sender identity comes from tML, never from the packet payload.
+            player.GetModPlayer<MovementSpeedPlayer>().SetLocalAdjustments(settings);
         }
     }
 }
