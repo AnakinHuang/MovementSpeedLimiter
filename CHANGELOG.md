@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.1 — Series Integration
+## 2.0.1 - Series Integration
 
 - Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed.
 - Shared server and individual local modes; all six values range from -5.0 to 10.0, step 0.1, default 0.
@@ -14,7 +14,7 @@
 - 精确输入与原生滑块、可选 Live Mod Config 标量控件协议、六项联机数值校验与同步。
 - 统一系列图标、截图、双语文档及发行检查，无额外前置依赖。
 
-## 1.1.3 — Workshop Metadata & Visual Update
+## 1.1.3 - Workshop Metadata & Visual Update
 
 - Remove the incorrectly selected Translation category when republishing the existing Steam Workshop item.
 - Add unified gold pixel-art borders to all three mod icons for consistent series branding.
@@ -28,7 +28,7 @@
 - 完整保留英文及简体中文本地化支持。
 - 游戏机制、配置结构及多人联机同步逻辑保持不变。
 
-## 1.1.2 — Documentation & Packaging Update
+## 1.1.2 - Documentation & Packaging Update
 
 - Refresh bilingual GitHub README and Steam Workshop description with consistent branding and usage guidance.
 - Add four English and Simplified Chinese configuration screenshots to the project documentation.
@@ -44,13 +44,13 @@
 - 扩展打包排除规则，排除文档素材、IDE 配置及生成的模组包。
 - 游戏机制、配置结构及多人联机同步逻辑保持不变。
 
-## 1.1.1
+## 1.1.1 - Initial Public Release
 
 - Add numeric input alongside the native configuration slider (introduced in 1.1.0 development).
 - Use tModLoader 1.4.4 configuration accessors.
 - Validate incoming packet length and reject non-finite numeric input.
 - Correct bilingual tooltips and prepare release documentation.
 
-## 1.0.0
+## 1.0.0 - Initial Development
 
 - Add native movement-speed adjustment, shared and individual modes, multiplayer synchronization, and bilingual configuration.

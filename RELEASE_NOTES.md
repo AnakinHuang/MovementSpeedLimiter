@@ -1,6 +1,8 @@
-# Movement Speed Limiter v2.0.1 — Series Integration
+# Movement Speed Limiter v2.0.1 - Series Integration
 
 **Your speed. Your control.**
+
+## What's new
 
 - Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed.
 - Shared server and individual local modes; all six values range from -5.0 to 10.0, step 0.1, default 0.
@@ -16,6 +18,20 @@
 
 ## Compatibility / 兼容性
 
-Upgrade all multiplayer peers together: v1 and v2 wire formats differ. Existing SpeedAdjustment remains a float; effective off-grid values round to tenths. Jump height represents held-jump duration, not the Calamity jump-speed meter. Special movement and wings may bypass native hooks. LMC is optional. / 联机各方同时升级；保留原有 float 配置字段，实际生效值舍入至一位小数。跳跃高度并非灾厄跳速统计，特殊运动机制可能不受影响。LMC 为可选功能。
+Upgrade all multiplayer peers together: v1 and v2 wire formats differ. Existing SpeedAdjustment remains a float; effective off-grid values round to tenths. Jump height represents held-jump duration, not the Calamity jump-speed meter. Special movement and wings may bypass native hooks. LMC is optional.
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [GitHub Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [Technical review / 技术审查](docs/review-v2.0.1.md)
+联机各方同时升级；保留原有 float 配置字段，实际生效值舍入至一位小数。跳跃高度并非灾厄跳速统计，特殊运动机制可能不受影响。LMC 为可选功能。
+
+[Technical review / 技术审查](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/docs/review-v2.0.1.md)
+
+## Installation / 安装
+
+- [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - subscribe and enable the mod / 订阅后启用模组。
+- [MovementSpeedLimiter.tmod / 编译包](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/download/v2.0.1/MovementSpeedLimiter.tmod) - install the matching version manually / 手动安装对应版本。
+- [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/MovementSpeedLimiter/tree/v2.0.1) - build from the matching source tag / 从对应源码标签构建。
+
+## Project links / 项目链接
+
+[GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [Issues / 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) · [Changelog / 更新日志](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/CHANGELOG.md) · [MIT License / 开源协议](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/LICENSE)
+
+Thanks to the tModLoader community and DragonLens for inspiration. / 感谢 tModLoader 社区与 DragonLens 带来的启发。

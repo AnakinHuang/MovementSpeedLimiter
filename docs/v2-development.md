@@ -1,4 +1,4 @@
-# v2.0.0 development candidate — native movement adjustments
+# v2.0.0 development candidate - native movement adjustments
 
 Baseline: v1.1.3 source plus the maintainer's newly committed icons (24cc7bcb38a3cca500d0e891abdd59a00f1b04e1). The main branch and existing releases must remain stable. The development branch is not a published release.
 
@@ -51,3 +51,7 @@ All 12 config declarations (local and server) use a 0.1 increment. The existing 
 Maintainer reports previous candidate gameplay, native UI and LMC discovery work. All six settings now use -5..10, step 0.1, both config scopes and wire normalization. Original moveSpeed additive offset remains unchanged. New five settings use factor 1+x for x >= 0 and 1/(1-x) for x < 0 (at -5: 1/6; at 10: 11). Negative values in the previous experimental range therefore have a different effect; retest existing preferences. Counts round to integer ticks, minimum one for positive original. Positive settings are intentionally broad; extreme combinations can be impractical.
 
 Calamity's StatMeter reads GetJumpBoost, which uses the player's jumpSpeedBoost plus native accessory bonuses; it does not read held-jump duration. References: https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Accessories/StatMeter.cs and https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Utilities/PlayerUtils.cs . Jump speed now contributes through the native boost (not a UI spoof); exact effective speed depends on later native and mod effects and may also influence wings. Jump height remains duration and cannot be represented truthfully in that meter's jump-speed line. Do not patch a third-party meter or misreport the height as speed. Verify jump speed meter changes, measured held-jump duration, all endpoints and combined effects. Local build/retest pending.
+
+## Historical status
+
+This file records development decisions and historical test plans. The final MSL v2.0.1 candidate passed maintainer-reported 27/27 final acceptance; see [final review](review-v2.0.1.md) for the current status. Publication remains pending coordinated series integration.

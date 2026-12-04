@@ -14,7 +14,7 @@
 
 <img src="./icon_workshop.png" width="480" alt="Movement Speed Limiter artwork">
 
-[Steam Workshop — Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues)
+[Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [English](#why-this-mod) · [简体中文](#中文介绍) · [Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues)
 
 </div>
 
@@ -96,7 +96,7 @@ All players joining a multiplayer world must have the mod enabled and use the sa
 
 The mod applies an additive offset to `Player.moveSpeed`, adjusts native `jumpSpeedBoost`, `runAcceleration`, held-jump ticks and wing parameters using native hooks and a scoped jump-height detour. It does not directly override velocity, impose a hard cap or grant wings. New adjustments skip mounts; special flight mechanisms may bypass native hooks. Actual results depend on equipment, buffs, other mods and hook ordering. Calamity's jump-speed meter does not measure held-jump duration. See [technical review](docs/review-v2.0.1.md).
 
-The maintainer accepted the v2 movement and multiplayer regression checks; dedicated-server edge cases and performance measurements are separate validation items. Universal mod compatibility is not guaranteed.
+The maintainer passed all 27 final v2.0.1 release-candidate checks, including dedicated-server, reconnect, slot-reuse and controlled invalid-packet tests. No noticeable new performance issue was reported in a large modpack; no independent benchmark is claimed. Universal mod compatibility is not guaranteed.
 
 ## 📦 Installation
 
@@ -127,18 +127,18 @@ The maintainer accepted the v2 movement and multiplayer regression checks; dedic
 
 可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)，或从 [GitHub Release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) 下载编译文件。源码编译方式见上方 Installation。
 
-本模组使用原生属性与 Hook，不覆盖最终速度、不赋予翅膀；新增属性跳过坐骑，特殊飞行机制可能不受影响。灾厄跳跃速度统计不包含持续起跳时间。维护者已通过 v2 联合回归及联机验收；专用服务器边界测试与性能测量仍需单独验证。联机各方须使用兼容版本，v1 与 v2 数据包不兼容。不保证兼容所有模组，也不属于反作弊工具。
+本模组使用原生属性与 Hook，不覆盖最终速度、不赋予翅膀；新增属性跳过坐骑，特殊飞行机制可能不受影响。灾厄跳跃速度统计不包含持续起跳时间。维护者已通过 v2.0.1 最终候选版 27/27 验收，包含专用服务器、重连、栏位复用及受控异常数据包检查；大型整合包中未观察到明显新增性能问题，但未进行独立性能基准测量。联机各方须使用兼容版本，v1 与 v2 数据包不兼容。不保证兼容所有模组，也不属于反作弊工具。
 
 ## Changelog / 更新日志
 
-v2.0.1 consolidates the accepted six-attribute implementation and final series release resources. See [CHANGELOG.md](CHANGELOG.md) and [release notes](RELEASE_NOTES.md).
+v2.0.1 consolidates the accepted six-attribute implementation and final series release resources. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [historical release notes](docs/releases/README.md).
 
 v2.0.1 整合已验收的六项运动属性实现与系列发行资源。
 
 ## Anakin’s QoL Collection / 同系列模组
 
-- Live Mod Config — [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
-- Projectile & Effect Opacity Controller — [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- Live Mod Config - [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
+- Projectile & Effect Opacity Controller - [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
 
 All three mods work independently; LMC integration is optional. / 三个模组均可独立运行，LMC 联动为可选功能。
 

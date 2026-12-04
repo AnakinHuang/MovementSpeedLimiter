@@ -12,15 +12,19 @@ Reviewed integration baseline 6077e943ea6e00a7cab9ef77acd6eb9d8b1f6df6; accepted
 | Performance | Value-type snapshots, no explicit heap allocations on ordinary movement paths, repeated config lookups and six normalizations per hook; no profiler measurement. Do not introduce caching without evidence, as config updates must remain live. |
 | Dependencies | Optional Mod.Call registration once at PostSetupContent; exceptions isolated, no modReferences/weakReferences. |
 | Licensing | MIT retained; DragonLens and Calamity references document inspiration, no copied implementation claimed. |
-| Resources | Ten PNG paths referenced; demo_2_zh and demo_3_en are identical blobs. Maintainer must confirm or replace the duplicate before final release. No images modified. |
+| Resources | Ten PNG paths referenced; the maintainer corrected the duplicate demo_2_zh.png at 41870b3 and accepted all visual/resource checks. No images modified by this documentation pass. |
 
 No demonstrated release-blocking runtime defect from static inspection; retain the accepted runtime code. Open verification items are not reported as passed. See historical [development notes](v2-development.md) and [feature freeze](v2.0.1-feature-freeze.md).
 
-## Final acceptance (pending)
+## Final acceptance (maintainer reported 27/27)
 
-- [ ] python docs/check-release.py and --final; resolve duplicate screenshot warning and visually inspect language/content/privacy.
-- [ ] Build + Reload v2.0.1; no warnings or unexpected HJSON changes; actual package metadata, files and exclusions inspected.
-- [ ] Six neutral/negative/positive values, endpoints, text/slider/step, old JSON, native and LMC restore defaults; both scopes.
-- [ ] Host and dedicated server, independent local settings, mode switch, reconnect/slot reuse; controlled malformed/nonfinite packet checks; peers upgraded together.
-- [ ] Calamity jump meter, held-jump independence, wings, mounts, combined effects; compare repeatable frame times if making performance claims.
-- [ ] Clean Git and exact tested commit; tag/release and Workshop only after final acceptance.
+- [x] python docs/check-release.py and --final; duplicate screenshot resolved and screenshot language/content/clarity accepted.
+- [x] Build + Reload v2.0.1; no warnings or unexpected HJSON changes; actual package metadata, files and exclusions inspected.
+- [x] Six neutral/negative/positive values, endpoints, text/slider/step, old JSON, native and LMC restore defaults; both scopes.
+- [x] Host and dedicated server, independent local settings, mode switch, reconnect/slot reuse; controlled malformed/nonfinite packet checks; peers upgraded together.
+- [x] Calamity jump meter, held-jump independence, wings, mounts, combined effects; large modpack showed no noticeable new performance problem; no measured frame-time benchmark claimed.
+- [x] Clean Git at accepted source baseline. Tag/release and Workshop publication remain pending series integration.
+
+## Accepted release-candidate baseline
+
+Maintainer-reported final validation: **27/27**, after the corrected screenshots were pushed at `41870b3dc483bec6535365b3477518918a39dbb5` (8/8 repository and release resources; 6/6 build and package; 13/13 compatibility regression). Both Python checks, Build + Reload, v2.0.1 package/exclusions, old config migration, both LMC filter modes and reset, server/local modes, dedicated-server/reconnect/slot reuse, controlled invalid packets, Calamity movement, large modpack observations, clean logs and Git were accepted. Subsequent changes are documentation/typography only. No measured profiling or independent runtime tests were performed in this review. Rebuild the final package after the text resource update so its changelog matches the release text. Final publication remains on hold.
