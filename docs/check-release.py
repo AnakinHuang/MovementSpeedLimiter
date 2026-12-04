@@ -46,7 +46,16 @@ for name in ("Client", "Server"):
 def keys(lang):
     s = read("Localization/Config/" + lang + "_Mods.MovementSpeedLimiter.hjson")
     require(s.endswith("\n"), lang + ": trailing newline")
-    return [line.split(":", 1)[0] for line in s.splitlines() if ":" in line]
+    result = []
+    multiline = False
+    for line in s.splitlines():
+        if line.strip() == "'''":
+            multiline = not multiline
+            continue
+        if not multiline and ":" in line:
+            result.append(line.split(":", 1)[0])
+    require(not multiline, lang + ": unclosed multiline string")
+    return result
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
@@ -59,6 +68,15 @@ for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RE
 for p in root.rglob("*.cs"):
     if not any(x in (".git", "bin", "obj") for x in p.relative_to(root).parts):
         require(not re.search(r"^(<<<<<<<|=======|>>>>>>>)", p.read_text(encoding="utf-8-sig"), re.M), "Merge markers " + str(p))
+# Keep replaceable decorative symbols out of tracked text, without
+# rejecting Chinese characters or normal Chinese punctuation.
+for path in root.rglob("*"):
+    if not path.is_file() or any(part in {".git", ".idea", ".vs", ".vscode", "bin", "obj", "__pycache__"} for part in path.relative_to(root).parts):
+        continue
+    if path.suffix in {".cs", ".hjson", ".md", ".txt", ".py", ".json", ".csproj"}:
+        data = read(str(path.relative_to(root)))
+        require(not any(chr(cp) in data for cp in (0x2013, 0x2014, 0x2192, 0x2190, 0x2194, 0x2212, 0x2026, 0x00B7, 0x00D7, 0x2018, 0x2019, 0x201C, 0x201D)),
+                "Replaceable typography: " + str(path.relative_to(root)))
 if args.final:
     expected = [f"demo_{i}_{lang}.png" for i in (1,2,3) for lang in ("en","zh")] + [f"{scope}_settings_{lang}.png" for scope in ("local","server") for lang in ("en","zh")]
     seen = {}

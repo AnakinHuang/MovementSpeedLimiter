@@ -32,6 +32,6 @@ Upgrade all multiplayer peers together: v1 and v2 wire formats differ. Existing 
 
 ## Project links / 项目链接
 
-[GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) · [Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [Issues / 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) · [Changelog / 更新日志](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/CHANGELOG.md) · [MIT License / 开源协议](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/LICENSE)
+[GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [Issues / 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) / [Changelog / 更新日志](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/CHANGELOG.md) / [MIT License / 开源协议](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/LICENSE)
 
 Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) for inspiration. / 感谢 tModLoader 社区与 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 带来的启发。

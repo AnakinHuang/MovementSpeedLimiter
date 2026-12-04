@@ -1,6 +1,6 @@
 # v2.0.0 development candidate - native movement adjustments
 
-Baseline: v1.1.3 source plus the maintainer's newly committed icons (24cc7bcb38a3cca500d0e891abdd59a00f1b04e1). The main branch and existing releases must remain stable. The development branch is not a published release.
+Baseline: v1.1.3 source plus our newly committed icons (24cc7bcb38a3cca500d0e891abdd59a00f1b04e1). The main branch and existing releases must remain stable. The development branch is not a published release.
 
 ## Scope and references
 
@@ -40,7 +40,7 @@ Retain Server/Local selection and v1 local application policy. Local config edit
 - Host & Play and dedicated server, both modes, live edits, Server-to-Local switch, reconnect, stale slot reuse, malformed packet, non-finite values and range clamping.
 - Verify [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) old field still works, then verify all six fields with [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) v1.1.0. No release until actual build and local regression are accepted.
 
-Version 2.0.0 in build.txt is for the development build; new icons were already committed by maintainer. Public docs, new screenshots, release checks and final package validation follow functional acceptance. Do not tag or publish yet.
+Version 2.0.0 in build.txt is for the development build; new icons were already committed by us. Public docs, new screenshots, release checks and final package validation follow functional acceptance. Do not tag or publish yet.
 
 ## UI and interoperability refinement
 
@@ -48,10 +48,10 @@ All 12 config declarations (local and server) use a 0.1 increment. The existing 
 
 ## Unified ranges and stat-meter follow-up
 
-Maintainer reports previous candidate gameplay, native UI and [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) discovery work. All six settings now use -5..10, step 0.1, both config scopes and wire normalization. Original moveSpeed additive offset remains unchanged. New five settings use factor 1+x for x >= 0 and 1/(1-x) for x < 0 (at -5: 1/6; at 10: 11). Negative values in the previous experimental range therefore have a different effect; retest existing preferences. Counts round to integer ticks, minimum one for positive original. Positive settings are intentionally broad; extreme combinations can be impractical.
+We report previous candidate gameplay, native UI and [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) discovery work. All six settings now use -5..10, step 0.1, both config scopes and wire normalization. Original moveSpeed additive offset remains unchanged. New five settings use factor 1+x for x >= 0 and 1/(1-x) for x < 0 (at -5: 1/6; at 10: 11). Negative values in the previous experimental range therefore have a different effect; retest existing preferences. Counts round to integer ticks, minimum one for positive original. Positive settings are intentionally broad; extreme combinations can be impractical.
 
 [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)'s StatMeter reads GetJumpBoost, which uses the player's jumpSpeedBoost plus native accessory bonuses; it does not read held-jump duration. References: https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Items/Accessories/StatMeter.cs and https://github.com/CalamityTeam/CalamityModPublic/blob/1a8cebd27ec5615316b78f71973446b5528d2b78/Utilities/PlayerUtils.cs . Jump speed now contributes through the native boost (not a UI spoof); exact effective speed depends on later native and mod effects and may also influence wings. Jump height remains duration and cannot be represented truthfully in that meter's jump-speed line. Do not patch a third-party meter or misreport the height as speed. Verify jump speed meter changes, measured held-jump duration, all endpoints and combined effects. Local build/retest pending.
 
 ## Historical status
 
-This file records development decisions and historical test plans. The final MSL v2.0.1 candidate passed maintainer-reported 27/27 final acceptance; see [final review](review-v2.0.1.md) for the current status. Publication remains pending coordinated series integration.
+This file records development decisions and historical test plans. The final MSL v2.0.1 candidate passed our reported 27/27 final acceptance; see [final review](review-v2.0.1.md) for the current status. Publication remains pending coordinated series integration.

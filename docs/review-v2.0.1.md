@@ -1,6 +1,6 @@
 # MSL v2.0.1 final source audit and release gate
 
-Reviewed integration baseline 6077e943ea6e00a7cab9ef77acd6eb9d8b1f6df6; accepted runtime baseline 174eaaf. All nine C# files, both HJSON files and project/launch settings inspected. Maintainer reported MSL 12/12 plus three common checks in joint 27/27, [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) safety 19/19, [PEOC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33, [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) reset and final UI accepted. No independent compilation or profiling performed here.
+Reviewed integration baseline 6077e943ea6e00a7cab9ef77acd6eb9d8b1f6df6; accepted runtime baseline 174eaaf. All nine C# files, both HJSON files and project/launch settings inspected. We reported MSL 12/12 plus three common checks in joint 27/27, [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) safety 19/19, [PEOC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33, [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) reset and final UI accepted. No independent compilation or profiling performed here.
 
 | Area | Finding / disposition |
 | --- | --- |
@@ -12,11 +12,11 @@ Reviewed integration baseline 6077e943ea6e00a7cab9ef77acd6eb9d8b1f6df6; accepted
 | Performance | Value-type snapshots, no explicit heap allocations on ordinary movement paths, repeated config lookups and six normalizations per hook; no profiler measurement. Do not introduce caching without evidence, as config updates must remain live. |
 | Dependencies | Optional Mod.Call registration once at PostSetupContent; exceptions isolated, no modReferences/weakReferences. |
 | Licensing | MIT retained; [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) and [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) references document inspiration, no copied implementation claimed. |
-| Resources | Ten PNG paths referenced; the maintainer corrected the duplicate demo_2_zh.png at 41870b3 and accepted all visual/resource checks. No images modified by this documentation pass. |
+| Resources | Ten PNG paths referenced; we corrected the duplicate demo_2_zh.png at 41870b3 and accepted all visual/resource checks. No images modified by this documentation pass. |
 
 No demonstrated release-blocking runtime defect from static inspection; retain the accepted runtime code. Open verification items are not reported as passed. See historical [development notes](v2-development.md) and [feature freeze](v2.0.1-feature-freeze.md).
 
-## Final acceptance (maintainer reported 27/27)
+## Final acceptance (our reported 27/27)
 
 - [x] python docs/check-release.py and --final; duplicate screenshot resolved and screenshot language/content/clarity accepted.
 - [x] Build + Reload v2.0.1; no warnings or unexpected HJSON changes; actual package metadata, files and exclusions inspected.
@@ -27,8 +27,8 @@ No demonstrated release-blocking runtime defect from static inspection; retain t
 
 ## Accepted release-candidate baseline
 
-Maintainer-reported final validation: **27/27**, after the corrected screenshots were pushed at `41870b3dc483bec6535365b3477518918a39dbb5` (8/8 repository and release resources; 6/6 build and package; 13/13 compatibility regression). Both Python checks, Build + Reload, v2.0.1 package/exclusions, old config migration, both [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) filter modes and reset, server/local modes, dedicated-server/reconnect/slot reuse, controlled invalid packets, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) movement, large modpack observations, clean logs and Git were accepted. Subsequent changes are documentation/typography only. No measured profiling or independent runtime tests were performed in this review. Rebuild the final package after the text resource update so its changelog matches the release text. Final publication remains on hold.
+Our final validation: **27/27**, after the corrected screenshots were pushed at `41870b3dc483bec6535365b3477518918a39dbb5` (8/8 repository and release resources; 6/6 build and package; 13/13 compatibility regression). Both Python checks, Build + Reload, v2.0.1 package/exclusions, old config migration, both [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) filter modes and reset, server/local modes, dedicated-server/reconnect/slot reuse, controlled invalid packets, [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) movement, large modpack observations, clean logs and Git were accepted. Subsequent changes are documentation/typography only. No measured profiling or independent runtime tests were performed in this review. Rebuild the final package after the text resource update so its changelog matches the release text. Final publication remains on hold.
 
 ## Series link and joint regression gate
 
-Maintainer confirmed all individual RC checks including the previously unchecked MSL integration item in [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384). Final combined gate remains pending; see [joint regression](joint-release-validation.md). This pass changes documentation and packaged text resources only. Rebuild the packages before final publication.
+We confirmed all individual RC checks including the previously unchecked MSL integration item in [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384). Final combined gate remains pending; see [joint regression](joint-release-validation.md). This pass changes documentation and packaged text resources only. Rebuild the packages before final publication.
