@@ -5,8 +5,9 @@ using MovementSpeedLimiter.Players;
 
 namespace MovementSpeedLimiter.Common
 {
-    // Vanilla recalculates two shared static jump fields for the current player.
-    // Scope our changes to that player's Update call and restore on every exit.
+    // Vanilla recalculates shared static jump fields for the current player.
+    // Only held-jump duration is adjusted here; speed uses the native per-player
+    // boost in PostUpdateEquips. Restore the duration at the update boundary.
     public sealed class JumpAdjustmentSystem : ModSystem
     {
         [ThreadStatic] private static Player updatingPlayer;
@@ -42,10 +43,9 @@ namespace MovementSpeedLimiter.Common
             {
                 // Nested updates must also restore the enclosing player's values.
                 if (adjusted || previousPlayer != null)
-                {
                     Player.jumpHeight = oldHeight;
+                if (previousPlayer != null)
                     Player.jumpSpeed = oldSpeed;
-                }
                 updatingPlayer = previousPlayer;
                 adjusted = previousAdjusted;
             }
@@ -62,11 +62,6 @@ namespace MovementSpeedLimiter.Common
             {
                 adjusted = true;
                 Player.jumpHeight = MovementAdjustments.ScalePositiveCount(Player.jumpHeight, settings.JumpHeight);
-            }
-            if (settings.JumpSpeed != 0f && float.IsFinite(Player.jumpSpeed) && Player.jumpSpeed > 0f)
-            {
-                adjusted = true;
-                Player.jumpSpeed *= 1f + settings.JumpSpeed;
             }
         }
     }

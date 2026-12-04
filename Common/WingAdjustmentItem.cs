@@ -14,7 +14,7 @@ namespace MovementSpeedLimiter.Common
             float adjustment = player.GetModPlayer<MovementSpeedPlayer>().GetAdjustments().FlightSpeed;
             if (adjustment == 0f)
                 return;
-            float factor = 1f + adjustment;
+            float factor = MovementAdjustments.Factor(adjustment);
             speed *= factor;
             acceleration *= factor;
         }
@@ -28,7 +28,7 @@ namespace MovementSpeedLimiter.Common
             float adjustment = player.GetModPlayer<MovementSpeedPlayer>().GetAdjustments().FlightSpeed;
             if (adjustment == 0f)
                 return;
-            float factor = 1f + adjustment;
+            float factor = MovementAdjustments.Factor(adjustment);
             ascentWhenFalling *= factor;
             ascentWhenRising *= factor;
             maxCanAscendMultiplier *= factor;

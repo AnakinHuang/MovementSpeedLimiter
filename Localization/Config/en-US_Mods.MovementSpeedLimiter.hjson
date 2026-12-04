@@ -11,27 +11,27 @@ Configs: {
 
 		AccelerationAdjustment: {
 			Label: Movement Acceleration Adjustment
-			Tooltip: Multiplies native run acceleration by 1 + this value, after ordinary speed effects. 0 means unchanged.
+			Tooltip: Scales native run acceleration after ordinary speed effects. Positive x uses 1 + x; negative x uses 1 / (1 - x); 0 is unchanged.
 		}
 
 		JumpHeightAdjustment: {
 			Label: Jump Height Adjustment
-			Tooltip: Scales native held-jump duration by 1 + this value, not an exact height in tiles. 0 means unchanged.
+			Tooltip: Scales native held-jump duration, not an exact height in tiles. Positive x uses 1 + x; negative x uses 1 / (1 - x); 0 is unchanged.
 		}
 
 		JumpSpeedAdjustment: {
 			Label: Jump Speed Adjustment
-			Tooltip: Scales native calculated jump speed by 1 + this value; does not change gravity. 0 means unchanged.
+			Tooltip: Adjusts the native jump speed boost based on the current base speed plus equipment boost, without changing gravity. Positive x uses 1 + x; negative x uses 1 / (1 - x); 0 is unchanged.
 		}
 
 		FlightHeightAdjustment: {
 			Label: Flight Height / Duration Adjustment
-			Tooltip: Scales maximum wing flight time by 1 + this value; does not grant wings or infinite flight. 0 means unchanged.
+			Tooltip: Scales maximum wing flight time without granting wings or infinite flight. Positive x uses 1 + x; negative x uses 1 / (1 - x); 0 is unchanged.
 		}
 
 		FlightSpeedAdjustment: {
 			Label: Flight Speed Adjustment
-			Tooltip: Scales native wing horizontal speed and ascent parameters by 1 + this value; special flight mechanisms may differ. 0 means unchanged.
+			Tooltip: Scales native wing horizontal speed and ascent parameters; special flight mechanisms may differ. Positive x uses 1 + x; negative x uses 1 / (1 - x); 0 is unchanged.
 		}
 	}
 
@@ -50,27 +50,27 @@ Configs: {
 
 		AccelerationAdjustment: {
 			Label: Movement Acceleration Adjustment
-			Tooltip: Multiplies native run acceleration by 1 + this value, after ordinary speed effects. 0 means unchanged.
+			Tooltip: Scales native run acceleration after ordinary speed effects. Positive x uses 1 + x; negative x uses 1 / (1 - x); 0 is unchanged.
 		}
 
 		JumpHeightAdjustment: {
 			Label: Jump Height Adjustment
-			Tooltip: Scales native held-jump duration by 1 + this value, not an exact height in tiles. 0 means unchanged.
+			Tooltip: Scales native held-jump duration, not an exact height in tiles. Positive x uses 1 + x; negative x uses 1 / (1 - x); 0 is unchanged.
 		}
 
 		JumpSpeedAdjustment: {
 			Label: Jump Speed Adjustment
-			Tooltip: Scales native calculated jump speed by 1 + this value; does not change gravity. 0 means unchanged.
+			Tooltip: Adjusts the native jump speed boost based on the current base speed plus equipment boost, without changing gravity. Positive x uses 1 + x; negative x uses 1 / (1 - x); 0 is unchanged.
 		}
 
 		FlightHeightAdjustment: {
 			Label: Flight Height / Duration Adjustment
-			Tooltip: Scales maximum wing flight time by 1 + this value; does not grant wings or infinite flight. 0 means unchanged.
+			Tooltip: Scales maximum wing flight time without granting wings or infinite flight. Positive x uses 1 + x; negative x uses 1 / (1 - x); 0 is unchanged.
 		}
 
 		FlightSpeedAdjustment: {
 			Label: Flight Speed Adjustment
-			Tooltip: Scales native wing horizontal speed and ascent parameters by 1 + this value; special flight mechanisms may differ. 0 means unchanged.
+			Tooltip: Scales native wing horizontal speed and ascent parameters; special flight mechanisms may differ. Positive x uses 1 + x; negative x uses 1 / (1 - x); 0 is unchanged.
 		}
 	}
 

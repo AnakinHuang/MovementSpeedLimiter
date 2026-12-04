@@ -44,7 +44,24 @@ namespace MovementSpeedLimiter.Players
         public override void PostUpdateEquips()
         {
             // Keep v1 behavior exactly: an additive native movement multiplier offset.
-            Player.moveSpeed += GetAdjustments().Speed;
+            MovementAdjustments settings = GetAdjustments();
+            Player.moveSpeed += settings.Speed;
+
+            // Use the native per-player boost, like jump accessories.
+            // Unlike the shared static jumpSpeed, this is visible to meters
+            // that report jumpSpeedBoost. Vanilla incorporates it later.
+            // Scale the current base plus equipment boost at this stage;
+            // subsequent native and mod effects still apply.
+            if (settings.JumpSpeed != 0f && !Player.mount.Active)
+            {
+                float speed = Terraria.Player.jumpSpeed + Player.jumpSpeedBoost;
+                if (float.IsFinite(speed) && speed > 0f)
+                {
+                    float delta = speed * (MovementAdjustments.Factor(settings.JumpSpeed) - 1f);
+                    if (float.IsFinite(delta) && float.IsFinite(Player.jumpSpeedBoost + delta))
+                        Player.jumpSpeedBoost += delta;
+                }
+            }
         }
 
         public override void PostUpdateMiscEffects()
@@ -63,7 +80,7 @@ namespace MovementSpeedLimiter.Players
         {
             float adjustment = GetAdjustments().Acceleration;
             if (adjustment != 0f && !Player.mount.Active)
-                Player.runAcceleration *= 1f + adjustment;
+                Player.runAcceleration *= MovementAdjustments.Factor(adjustment);
         }
     }
 }

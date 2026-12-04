@@ -13,11 +13,11 @@ namespace MovementSpeedLimiter.Common
             float jumpSpeed, float flightHeight, float flightSpeed)
         {
             Speed = Normalize(speed, -5f, 10f);
-            Acceleration = Normalize(acceleration, -0.9f, 5f);
-            JumpHeight = Normalize(jumpHeight, -0.9f, 5f);
-            JumpSpeed = Normalize(jumpSpeed, -0.9f, 5f);
-            FlightHeight = Normalize(flightHeight, -0.9f, 5f);
-            FlightSpeed = Normalize(flightSpeed, -0.9f, 5f);
+            Acceleration = Normalize(acceleration, -5f, 10f);
+            JumpHeight = Normalize(jumpHeight, -5f, 10f);
+            JumpSpeed = Normalize(jumpSpeed, -5f, 10f);
+            FlightHeight = Normalize(flightHeight, -5f, 10f);
+            FlightSpeed = Normalize(flightSpeed, -5f, 10f);
         }
 
         // The public controls use tenths. Normalize effective values from old JSON,
@@ -66,11 +66,17 @@ namespace MovementSpeedLimiter.Common
             return true;
         }
 
+        // Signed adjustment with a positive multiplier on the entire range.
+        // Positive values keep the previous 1+x behavior; negative values
+        // use its reciprocal, avoiding a zero or reversed movement factor.
+        internal static float Factor(float adjustment) =>
+            adjustment >= 0f ? 1f + adjustment : 1f / (1f - adjustment);
+
         internal static int ScalePositiveCount(int count, float adjustment)
         {
             if (count <= 0 || adjustment == 0f)
                 return count;
-            double scaled = Math.Round(count * (1d + adjustment), MidpointRounding.AwayFromZero);
+            double scaled = Math.Round(count * (double)Factor(adjustment), MidpointRounding.AwayFromZero);
             return (int)Math.Clamp(scaled, 1d, int.MaxValue);
         }
     }
