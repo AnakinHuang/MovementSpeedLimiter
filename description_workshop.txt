@@ -4,22 +4,22 @@
 
 A lightweight, open-source quality-of-life mod for Terraria and tModLoader 1.4.4.
 
-[h2] Why I Made This Mod[/h2]
+[h2]💡 Why I Made This Mod[/h2]
 In heavily modded Terraria, especially in late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] playthroughs, equipment and buffs can make movement so fast that precise positioning becomes frustrating. A small adjustment turns into overshooting your destination; building, exploring and navigating platforms become unnecessarily difficult.
 
 I didn't want to give up my equipment, replace Terraria's movement system, or impose an arbitrary maximum velocity. I just wanted to move at a speed that felt comfortable.
 
 That's why I created Movement Speed Limiter.
 
-[h2] What Makes It Different?[/h2]
+[h2]⚡ What Makes It Different?[/h2]
 Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url], this mod adjusts six native movement attributes without overriding velocity or imposing a hard speed cap.
 
-[h2] Features[/h2]
+[h2]✨ Features[/h2]
 [list]
 [*]Movement speed, run acceleration, jump height/duration, jump speed, wing duration and wing speed.
 [*]Optional [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] integration.
 [*]Precise adjustment from -5.0 to 10.0, in increments of 0.1.
-[*]Native slider and precise numeric input.
+[*]Native sliders and precise numeric input; readable multiline configuration tooltips.
 [*]Server Mode: six shared adjustments for all players.
 [*]Local Mode: individual player settings, synchronized to the server.
 [*]Multiplayer packet validation.
@@ -27,53 +27,53 @@ Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=29397377
 [*]No additional mod dependencies.
 [/list]
 
-[h2] Getting Started[/h2]
-Open Mod Configuration -> Server Settings to select your control mode. In Local mode, open Local Settings to adjust your personal value. Save the configuration to apply changes.
+[h2]🎮 Getting Started[/h2]
+Open Mod Configuration -> Server Settings to select your control mode. In Local mode, open Local Settings to adjust your personal settings. Save the configuration to apply changes.
 
 Zero leaves attributes unchanged. Movement speed uses the original additive offset; the other five use 1+x for nonnegative values and 1/(1-x) for negative values. Jump height means held-jump duration, flight height means wing duration. Start small.
 
-[h2] Stability & Compatibility[/h2]
-We accepted v2 gameplay and multiplayer regression checks. All multiplayer peers must use compatible versions; v1 and v2 packets are incompatible. Special flight mechanisms may bypass native hooks. Actual results depend on equipment, buffs and other mods. Universal compatibility is not guaranteed; this is not an anti-cheat tool.
+[h2]🛠️ Stability & Compatibility[/h2]
+We completed the v2.0.1 release, joint gameplay and multiplayer regression, and tooltip checks. All multiplayer peers must use compatible versions; v1 and v2 packets are incompatible. Special flight mechanisms may bypass native hooks. Actual results depend on equipment, buffs and other mods. Universal compatibility is not guaranteed; this is not an anti-cheat tool.
 
 [hr][/hr]
 [h1]移动速度限制器[/h1]
 [b]你的速度，由你掌控。[/b]
 [i]有时候，更快并不意味着更好。[/i]
 
-[h2] 开发初衷[/h2]
+[h2]💡 开发初衷[/h2]
 在[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]等大型模组的后期，装备和 Buff 不断叠加，原本应该改善体验的移动速度，有时反而成为操作上的负担。想稍微挪动一下位置，却直接冲过目标；建造、探索和精准站位也变得困难。
 
 我不想为了减速而舍弃装备，也不想粗暴地覆盖原版移动机制。我只是想让角色以自己觉得舒服的速度移动。
 
 于是，Movement Speed Limiter 诞生了。
 
-[h2] 它有什么不同？[/h2]
+[h2]⚡ 它有什么不同？[/h2]
 受到 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] 启发，本模组调整六项原生运动属性，而非强制覆盖角色速度或设置硬性速度上限。
 
-[h2] 主要功能[/h2]
+[h2]✨ 主要功能[/h2]
 [list]
 [*]移动速度、移动加速度、跳跃高度、跳跃速度、飞行续航及飞行速度。
 [*]可选 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] 联动。
 [*]调整范围 -5.0 至 10.0，步进 0.1。
-[*]原生滑动条与精确数值输入。
+[*]原生滑动条、精确数值输入及分行配置提示。
 [*]服务端统一控制与本地独立控制双模式。
 [*]多人联机配置同步及网络数据验证。
 [*]简体中文与英文支持。
 [*]无额外前置模组依赖。
 [/list]
 
-[h2] 使用方式[/h2]
+[h2]🎮 使用方式[/h2]
 进入模组配置 -> 服务端设置，选择控制模式。本地独立控制模式下，在本地设置中调整个人数值并保存配置。
 
 0 不调整；移速使用原有加法偏移，其余五项正数使用 1+x，负数使用 1/(1-x)。跳跃高度为持续起跳时间，飞行高度为翅膀续航。建议从较小数值开始。
 
-[h2] 稳定性与兼容性[/h2]
-我们已通过 v2 游戏及联机回归验收。联机各方须启用兼容版本，v1 与 v2 数据包不兼容；特殊飞行机制可能不受影响。实际效果取决于装备、Buff 和其他模组，不保证兼容所有模组，也不属于反作弊工具。
+[h2]🛠️ 稳定性与兼容性[/h2]
+我们已通过 v2.0.1 发行验收、联合游戏与联机回归及提示优化验收。联机各方须启用兼容版本，v1 与 v2 数据包不兼容；特殊飞行机制可能不受影响。实际效果取决于装备、Buff 和其他模组，不保证兼容所有模组，也不属于反作弊工具。
 
 [hr][/hr]
-[h2] Feedback & Project Links / 反馈与项目链接[/h2]
+[h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub / 开源项目主页[/url]
-[url=https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest]Latest Release / 正式版本[/url]
+[url=https://github.com/AnakinHuang/MovementSpeedLimiter/releases]Releases / 正式版本[/url]
 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/issues]Issues / 问题反馈[/url]
 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/CHANGELOG.md]Changelog / 更新日志[/url]
 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/LICENSE]MIT License / 开源协议[/url]
@@ -81,6 +81,8 @@ We accepted v2 gameplay and multiplayer regression checks. All multiplayer peers
 [h2]Anakin's QoL Collection / 同系列模组[/h2]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] / [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Projectile & Effect Opacity Controller[/url] / [url=https://github.com/AnakinHuang/ProjectileEffectOpacity]GitHub[/url]
+
+All three mods work independently. / 三个模组均可独立运行。
 
 Thanks to the tModLoader community and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] for inspiration.
 感谢 tModLoader 社区与 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] 带来的启发。

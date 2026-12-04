@@ -1,6 +1,14 @@
-Six native movement adjustments with precise input and sliders: movement speed, acceleration, jump height/duration, jump speed, wing duration and wing speed. Shared server or individual local settings, optional Live Mod Config integration. English and Simplified Chinese; no additional dependencies.
+Movement Speed Limiter
+Your speed. Your control.
+Sometimes, faster isn't better.
 
-六项原生运动属性调节，支持精确输入及滑块、服务端统一与本地独立控制、可选 LMC 联动。中英双语，无额外前置依赖。
+Adjust six native movement attributes with precise input and sliders (-5.0 to 10.0, step 0.1; 0 leaves each attribute unchanged). Shared server or individual local settings, validated multiplayer synchronization and optional Live Mod Config integration. Required on both sides in multiplayer, English and Simplified Chinese, no additional dependencies.
+
+移动速度限制器
+你的速度，由你掌控。
+有时候，更快并不意味着更好。
+
+六项原生运动属性调节，支持精确输入及滑块（-5.0 至 10.0，步进 0.1，0 不调整）、服务端统一与本地独立控制、联机同步及可选 Live Mod Config 联动。联机双方均需安装，中英双语，无额外前置依赖。
 
 Related mods / 相关模组 (optional / 可选):
 Live Mod Config: https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384

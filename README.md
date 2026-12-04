@@ -28,17 +28,18 @@ I didn't want to remove the equipment bonuses I had earned, replace Terraria's m
 
 That's why I created Movement Speed Limiter.
 
-## Features
+## ✨ Features
 
-- Six native movement adjustments, inspired by the [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) player editor.
+- Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed. Inspired by the [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) player editor.
 - Optional [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration through its public scalar editor API.
-- Native float slider and precise numeric input.
+- Native float sliders and precise numeric input (-5.0 to 10.0, step 0.1, default 0).
+- Readable multiline bilingual configuration tooltips.
 - Server mode for shared settings; Local mode for individual preferences.
 - Multiplayer synchronization and packet validation.
 - English and Simplified Chinese localization.
 - No additional mod dependencies.
 
-## Screenshots / 游戏截图
+## 📸 Screenshots / 游戏截图
 
 ### In-game demonstrations / 实机演示
 
@@ -62,7 +63,7 @@ Screenshots supplied by us show the accepted movement implementation. Server Set
 
 截图由我们提供，来自已验收的 v2.0.0 开发基线。服务端设置用于选择控制模式，本地设置用于本地模式下的个人属性调节。
 
-## Configuration
+## 🎮 Configuration
 
 | Setting | Value |
 | --- | --- |
@@ -70,7 +71,7 @@ Screenshots supplied by us show the accepted movement implementation. Server Set
 | Range | `-5.0` to `10.0` |
 | Increment | `0.1` |
 
-Open **Mod Configuration -> Server Settings** to choose a mode. In Local mode, use Local Settings to adjust your own value. Save the configuration to apply changes.
+Open **Mod Configuration -> Server Settings** to choose a mode. In Local mode, use Local Settings to adjust your own values. Save the configuration to apply changes.
 
 | Setting | Native effect |
 | --- | --- |
@@ -92,13 +93,13 @@ Zero leaves each attribute unchanged. Movement speed retains the original additi
 
 All players joining a multiplayer world must have the mod enabled and use the same compatible version. The v2 packet format is incompatible with v1; upgrade together. Local mode does not broadcast personal settings to other clients. This is a cooperative configuration tool, not an anti-cheat mechanism.
 
-## How it works
+## ⚡ How it works
 
 The mod applies an additive offset to `Player.moveSpeed`, adjusts native `jumpSpeedBoost`, `runAcceleration`, held-jump ticks and wing parameters using native hooks and a scoped jump-height detour. It does not directly override velocity, impose a hard cap or grant wings. New adjustments skip mounts; special flight mechanisms may bypass native hooks. Actual results depend on equipment, buffs, other mods and hook ordering. [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)'s jump-speed meter does not measure held-jump duration. See [technical review](docs/review-v2.0.1.md).
 
-We passed all 27 final v2.0.1 release-candidate checks, including dedicated-server, reconnect, slot-reuse and controlled invalid-packet tests. No noticeable new performance issue was reported in a large modpack; no independent benchmark is claimed. Universal mod compatibility is not guaranteed.
+We passed all 27 final v2.0.1 release-candidate checks, including dedicated-server, reconnect, slot-reuse and controlled invalid-packet tests. We also completed the three-mod joint regression and tooltip validation. No noticeable new performance issue was observed in a large modpack; no independent benchmark is claimed. Universal mod compatibility is not guaranteed.
 
-## Installation
+## 📦 Installation
 
 - **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), then enable the mod in tModLoader.
 - **Manual:** Download [MovementSpeedLimiter.tmod](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest/download/MovementSpeedLimiter.tmod) from the [latest published release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) and place it in your tModLoader Mods directory and enable it.
@@ -108,6 +109,8 @@ We passed all 27 final v2.0.1 release-candidate checks, including dedicated-serv
 
 **你的速度，由你掌控。**
 
+*有时候，更快并不意味着更好。*
+
 在[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)等大型模组的后期，随着装备和 Buff 不断叠加，角色移动速度可能快到难以精准操作。我不想为了减速而舍弃装备，也不想粗暴地覆盖游戏原有的移动机制，只想让角色以自己觉得舒服的速度移动。
 
 于是，Movement Speed Limiter 诞生了。
@@ -116,7 +119,8 @@ We passed all 27 final v2.0.1 release-candidate checks, including dedicated-serv
 
 - 六项原生运动属性调节：移动速度、移动加速度、跳跃高度、跳跃速度、飞行续航及飞行速度，而非强制限制最终速度。
 - 可选通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 通用协议进行实时编辑，无硬依赖。
-- 原生滑动条与精确数值输入，范围 -5.0 至 10.0，步进 0.1。
+- 原生滑动条与精确数值输入，范围 -5.0 至 10.0，步进 0.1，默认 0。
+- 中英文配置提示分行显示。
 - 服务端统一控制与本地独立控制双模式。
 - 多人联机配置同步及网络数据验证。
 - 支持简体中文与英文，无额外前置模组依赖。
@@ -127,7 +131,7 @@ We passed all 27 final v2.0.1 release-candidate checks, including dedicated-serv
 
 可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)，或从 [GitHub Release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) 下载编译文件。源码编译方式见上方 Installation。
 
-本模组使用原生属性与 Hook，不覆盖最终速度、不赋予翅膀；新增属性跳过坐骑，特殊飞行机制可能不受影响。[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)跳跃速度统计不包含持续起跳时间。我们已通过 v2.0.1 最终候选版 27/27 验收，包含专用服务器、重连、栏位复用及受控异常数据包检查；大型整合包中未观察到明显新增性能问题，但未进行独立性能基准测量。联机各方须使用兼容版本，v1 与 v2 数据包不兼容。不保证兼容所有模组，也不属于反作弊工具。
+本模组使用原生属性与 Hook，不覆盖最终速度、不赋予翅膀；新增属性跳过坐骑，特殊飞行机制可能不受影响。[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)跳跃速度统计不包含持续起跳时间。我们已通过 v2.0.1 最终候选版 27/27 验收，包含专用服务器、重连、栏位复用及受控异常数据包检查；我们也已通过三模组联合回归及提示优化验收；大型整合包中未观察到明显新增性能问题，但未进行独立性能基准测量。联机各方须使用兼容版本，v1 与 v2 数据包不兼容。不保证兼容所有模组，也不属于反作弊工具。
 
 ## Changelog / 更新日志
 
@@ -140,9 +144,9 @@ v2.0.1 整合已验收的六项运动属性实现与系列发行资源。
 - [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - [GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
 - [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
 
-All three mods work independently; [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration is optional. / 三个模组均可独立运行，[LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 联动为可选功能。
+All three mods work independently; [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration is optional. / 三个模组均可独立运行，[Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 联动为可选功能。
 
-## Feedback & credits / 反馈与致谢
+## 💬 Feedback & credits / 反馈与致谢
 
 Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues).
 

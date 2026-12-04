@@ -5,6 +5,7 @@
 - Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed.
 - Shared server and individual local modes; all six values range from -5.0 to 10.0, step 0.1, default 0.
 - Precise input and native sliders, optional [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) scalar-editor integration, validated six-float synchronization.
+- Improve bilingual native configuration tooltips with readable line breaks.
 - Updated series artwork, screenshots, bilingual documentation and release checks; no additional mod dependencies.
 
 ### 中文更新日志
@@ -12,6 +13,7 @@
 - 六项原生运动属性：移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。
 - 服务端统一与本地独立模式；全部范围 -5.0 至 10.0，步进 0.1，默认 0。
 - 精确输入与原生滑块、可选 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 标量控件协议、六项联机数值校验与同步。
+- 优化中英文原生配置提示的分行显示，提升可读性。
 - 统一系列图标、截图、双语文档及发行检查，无额外前置依赖。
 
 ## 1.1.3 - Workshop Metadata & Visual Update
@@ -51,6 +53,17 @@
 - Validate incoming packet length and reject non-finite numeric input.
 - Correct bilingual tooltips and prepare release documentation.
 
+### 中文更新日志
+
+- 增加原生滑块旁的精确数值输入（1.1.0 开发阶段引入）。
+- 使用 tModLoader 1.4.4 配置访问接口。
+- 验证传入数据包长度并拒绝非有限数值。
+- 修正双语提示并准备发行文档。
+
 ## 1.0.0 - Initial Development
 
 - Add native movement-speed adjustment, shared and individual modes, multiplayer synchronization, and bilingual configuration.
+
+### 中文更新日志
+
+- 增加原生移速调节、统一及独立模式、联机同步与双语配置。
