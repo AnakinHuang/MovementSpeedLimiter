@@ -20,7 +20,7 @@
 
 ## Development branch
 
-This branch is an unverified v2.0.0 development build. The stable published version remains v1.1.3. See [development design and test gate](docs/v2-development.md) for the five additional movement settings, native hooks and limitations. Existing screenshots and public feature descriptions below describe the stable release until v2.0.0 passes local validation.
+This branch prepares the accepted v2.0.0 feature baseline for v2.0.1 integration. The stable published version remains v1.1.3. See [development design and test gate](docs/v2-development.md) for the five additional movement settings, native hooks and limitations. The updated screenshots show the development baseline; remaining public feature descriptions still describe the stable release until final integration.
 
 本分支为尚未验收的 v2.0.0 开发版，公开稳定版本仍为 v1.1.3。新增五项属性及测试要求见开发文档。
 
@@ -45,16 +45,27 @@ That's why I created Movement Speed Limiter.
 
 ## 📸 Screenshots / 游戏截图
 
+### In-game demonstrations / 实机演示
+
 <table>
-<tr><th>Server Settings</th><th>Local Settings</th></tr>
-<tr><td><img src="docs/screenshots/server-settings-en.png" width="400" alt="English server settings, Local mode selected"></td><td><img src="docs/screenshots/local-settings-en.png" width="400" alt="English local settings, adjustment -3.0"></td></tr>
-<tr><th>服务端设置</th><th>本地设置</th></tr>
-<tr><td><img src="docs/screenshots/server-settings-zh.png" width="400" alt="中文服务端设置，本地独立控制模式"></td><td><img src="docs/screenshots/local-settings-zh.png" width="400" alt="中文本地设置，调整量 -3.0"></td></tr>
+<tr><th>English</th><th>简体中文</th></tr>
+<tr><td><img src="docs/screenshots/demo_1_en.png" width="400" alt="Demonstration 1, English file"></td><td><img src="docs/screenshots/demo_1_zh.png" width="400" alt="实机演示 1，中文文件"></td></tr>
+<tr><td><img src="docs/screenshots/demo_2_en.png" width="400" alt="Demonstration 2, English file"></td><td><img src="docs/screenshots/demo_2_zh.png" width="400" alt="实机演示 2，中文文件"></td></tr>
+<tr><td><img src="docs/screenshots/demo_3_en.png" width="400" alt="Demonstration 3, English file"></td><td><img src="docs/screenshots/demo_3_zh.png" width="400" alt="实机演示 3，中文文件"></td></tr>
 </table>
 
-Server Settings selects the control mode; Local Settings controls your personal adjustment when Local mode is selected. Both use the native slider and precise numeric input.
+### Native configuration / 原生设置
 
-服务端设置用于选择控制模式；本地独立控制模式下，可在本地设置中调整个人数值。截图展示原生滑动条及精确数值输入。
+<table>
+<tr><th>Server Settings</th><th>Local Settings</th></tr>
+<tr><td><img src="docs/screenshots/server_settings_en.png" width="400" alt="English server settings"></td><td><img src="docs/screenshots/local_settings_en.png" width="400" alt="English local settings"></td></tr>
+<tr><th>服务端设置</th><th>本地设置</th></tr>
+<tr><td><img src="docs/screenshots/server_settings_zh.png" width="400" alt="中文服务端设置"></td><td><img src="docs/screenshots/local_settings_zh.png" width="400" alt="中文本地设置"></td></tr>
+</table>
+
+The screenshots are supplied by the maintainer from the accepted v2.0.0 development baseline. Server Settings selects the control mode; Local Settings controls personal adjustments in Local mode. Final visual and documentation review remains pending.
+
+截图由维护者提供，来自已验收的 v2.0.0 开发基线。服务端设置用于选择控制模式，本地设置用于本地模式下的个人属性调节。最终视觉与文档审查待完成。
 
 ## 🎮 Configuration
 
