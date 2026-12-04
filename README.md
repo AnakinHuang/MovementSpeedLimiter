@@ -20,7 +20,7 @@
 
 ## Why this mod?
 
-In heavily modded Terraria, especially in late-game Calamity playthroughs, equipment and buffs can make movement so fast that precise positioning becomes frustrating.
+In heavily modded Terraria, especially in late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) playthroughs, equipment and buffs can make movement so fast that precise positioning becomes frustrating.
 
 Your character becomes stronger, your equipment gets better, and your movement speed keeps increasing. A small adjustment in position turns into overshooting your destination; building, exploring and navigating platforms become unnecessarily frustrating.
 
@@ -30,8 +30,8 @@ That's why I created Movement Speed Limiter.
 
 ## ✨ Features
 
-- Six native movement adjustments, inspired by the DragonLens player editor.
-- Optional Live Mod Config integration through its public scalar editor API.
+- Six native movement adjustments, inspired by the [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) player editor.
+- Optional [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration through its public scalar editor API.
 - Native float slider and precise numeric input.
 - Server mode for shared settings; Local mode for individual preferences.
 - Multiplayer synchronization and packet validation.
@@ -94,7 +94,7 @@ All players joining a multiplayer world must have the mod enabled and use the sa
 
 ## ⚡ How it works
 
-The mod applies an additive offset to `Player.moveSpeed`, adjusts native `jumpSpeedBoost`, `runAcceleration`, held-jump ticks and wing parameters using native hooks and a scoped jump-height detour. It does not directly override velocity, impose a hard cap or grant wings. New adjustments skip mounts; special flight mechanisms may bypass native hooks. Actual results depend on equipment, buffs, other mods and hook ordering. Calamity's jump-speed meter does not measure held-jump duration. See [technical review](docs/review-v2.0.1.md).
+The mod applies an additive offset to `Player.moveSpeed`, adjusts native `jumpSpeedBoost`, `runAcceleration`, held-jump ticks and wing parameters using native hooks and a scoped jump-height detour. It does not directly override velocity, impose a hard cap or grant wings. New adjustments skip mounts; special flight mechanisms may bypass native hooks. Actual results depend on equipment, buffs, other mods and hook ordering. [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)'s jump-speed meter does not measure held-jump duration. See [technical review](docs/review-v2.0.1.md).
 
 The maintainer passed all 27 final v2.0.1 release-candidate checks, including dedicated-server, reconnect, slot-reuse and controlled invalid-packet tests. No noticeable new performance issue was reported in a large modpack; no independent benchmark is claimed. Universal mod compatibility is not guaranteed.
 
@@ -108,14 +108,14 @@ The maintainer passed all 27 final v2.0.1 release-candidate checks, including de
 
 **你的速度，由你掌控。**
 
-在灾厄等大型模组的后期，随着装备和 Buff 不断叠加，角色移动速度可能快到难以精准操作。我不想为了减速而舍弃装备，也不想粗暴地覆盖游戏原有的移动机制，只想让角色以自己觉得舒服的速度移动。
+在[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)等大型模组的后期，随着装备和 Buff 不断叠加，角色移动速度可能快到难以精准操作。我不想为了减速而舍弃装备，也不想粗暴地覆盖游戏原有的移动机制，只想让角色以自己觉得舒服的速度移动。
 
 于是，Movement Speed Limiter 诞生了。
 
 ### 主要功能
 
 - 六项原生运动属性调节：移动速度、移动加速度、跳跃高度、跳跃速度、飞行续航及飞行速度，而非强制限制最终速度。
-- 可选通过 Live Mod Config 通用协议进行实时编辑，无硬依赖。
+- 可选通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 通用协议进行实时编辑，无硬依赖。
 - 原生滑动条与精确数值输入，范围 -5.0 至 10.0，步进 0.1。
 - 服务端统一控制与本地独立控制双模式。
 - 多人联机配置同步及网络数据验证。
@@ -127,7 +127,7 @@ The maintainer passed all 27 final v2.0.1 release-candidate checks, including de
 
 可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)，或从 [GitHub Release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) 下载编译文件。源码编译方式见上方 Installation。
 
-本模组使用原生属性与 Hook，不覆盖最终速度、不赋予翅膀；新增属性跳过坐骑，特殊飞行机制可能不受影响。灾厄跳跃速度统计不包含持续起跳时间。维护者已通过 v2.0.1 最终候选版 27/27 验收，包含专用服务器、重连、栏位复用及受控异常数据包检查；大型整合包中未观察到明显新增性能问题，但未进行独立性能基准测量。联机各方须使用兼容版本，v1 与 v2 数据包不兼容。不保证兼容所有模组，也不属于反作弊工具。
+本模组使用原生属性与 Hook，不覆盖最终速度、不赋予翅膀；新增属性跳过坐骑，特殊飞行机制可能不受影响。[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)跳跃速度统计不包含持续起跳时间。维护者已通过 v2.0.1 最终候选版 27/27 验收，包含专用服务器、重连、栏位复用及受控异常数据包检查；大型整合包中未观察到明显新增性能问题，但未进行独立性能基准测量。联机各方须使用兼容版本，v1 与 v2 数据包不兼容。不保证兼容所有模组，也不属于反作弊工具。
 
 ## Changelog / 更新日志
 
@@ -137,16 +137,16 @@ v2.0.1 整合已验收的六项运动属性实现与系列发行资源。
 
 ## Anakin’s QoL Collection / 同系列模组
 
-- Live Mod Config - [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
-- Projectile & Effect Opacity Controller - [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
+- [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
 
-All three mods work independently; LMC integration is optional. / 三个模组均可独立运行，LMC 联动为可选功能。
+All three mods work independently; [LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration is optional. / 三个模组均可独立运行，[LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 联动为可选功能。
 
 ## 💬 Feedback & credits / 反馈与致谢
 
 Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues).
 
-Thanks to the tModLoader community and DragonLens for inspiration.
+Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) for inspiration.
 
 ## License / 开源协议
 

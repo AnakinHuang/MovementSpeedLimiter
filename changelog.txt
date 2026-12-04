@@ -11,3 +11,6 @@ v2.0.1 - 系列整合
 - 服务端统一与本地独立模式；全部范围 -5.0 至 10.0，步进 0.1，默认 0。
 - 精确输入与原生滑块、可选 Live Mod Config 标量控件协议、六项联机数值校验与同步。
 - 统一系列图标、截图、双语文档及发行检查，无额外前置依赖。
+
+Related mods / 相关模组 (optional / 可选):
+Live Mod Config: https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384

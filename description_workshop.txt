@@ -5,19 +5,19 @@
 A lightweight, open-source quality-of-life mod for Terraria and tModLoader 1.4.4.
 
 [h2]💡 Why I Made This Mod[/h2]
-In heavily modded Terraria, especially in late-game Calamity playthroughs, equipment and buffs can make movement so fast that precise positioning becomes frustrating. A small adjustment turns into overshooting your destination; building, exploring and navigating platforms become unnecessarily difficult.
+In heavily modded Terraria, especially in late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] playthroughs, equipment and buffs can make movement so fast that precise positioning becomes frustrating. A small adjustment turns into overshooting your destination; building, exploring and navigating platforms become unnecessarily difficult.
 
 I didn't want to give up my equipment, replace Terraria's movement system, or impose an arbitrary maximum velocity. I just wanted to move at a speed that felt comfortable.
 
 That's why I created Movement Speed Limiter.
 
 [h2]⚡ What Makes It Different?[/h2]
-Inspired by DragonLens, this mod adjusts six native movement attributes without overriding velocity or imposing a hard speed cap.
+Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url], this mod adjusts six native movement attributes without overriding velocity or imposing a hard speed cap.
 
 [h2]✨ Features[/h2]
 [list]
 [*]Movement speed, run acceleration, jump height/duration, jump speed, wing duration and wing speed.
-[*]Optional Live Mod Config integration.
+[*]Optional [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] integration.
 [*]Precise adjustment from -5.0 to 10.0, in increments of 0.1.
 [*]Native slider and precise numeric input.
 [*]Server Mode: six shared adjustments for all players.
@@ -41,19 +41,19 @@ The maintainer accepted v2 gameplay and multiplayer regression checks. All multi
 [i]有时候，更快并不意味着更好。[/i]
 
 [h2]💡 开发初衷[/h2]
-在灾厄等大型模组的后期，装备和 Buff 不断叠加，原本应该改善体验的移动速度，有时反而成为操作上的负担。想稍微挪动一下位置，却直接冲过目标；建造、探索和精准站位也变得困难。
+在[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]等大型模组的后期，装备和 Buff 不断叠加，原本应该改善体验的移动速度，有时反而成为操作上的负担。想稍微挪动一下位置，却直接冲过目标；建造、探索和精准站位也变得困难。
 
 我不想为了减速而舍弃装备，也不想粗暴地覆盖原版移动机制。我只是想让角色以自己觉得舒服的速度移动。
 
 于是，Movement Speed Limiter 诞生了。
 
 [h2]⚡ 它有什么不同？[/h2]
-受到 DragonLens 启发，本模组调整六项原生运动属性，而非强制覆盖角色速度或设置硬性速度上限。
+受到 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] 启发，本模组调整六项原生运动属性，而非强制覆盖角色速度或设置硬性速度上限。
 
 [h2]✨ 主要功能[/h2]
 [list]
 [*]移动速度、移动加速度、跳跃高度、跳跃速度、飞行续航及飞行速度。
-[*]可选 Live Mod Config 联动。
+[*]可选 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] 联动。
 [*]调整范围 -5.0 至 10.0，步进 0.1。
 [*]原生滑动条与精确数值输入。
 [*]服务端统一控制与本地独立控制双模式。
@@ -82,8 +82,8 @@ The maintainer accepted v2 gameplay and multiplayer regression checks. All multi
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] · [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Projectile & Effect Opacity Controller[/url] · [url=https://github.com/AnakinHuang/ProjectileEffectOpacity]GitHub[/url]
 
-Thanks to the tModLoader community and DragonLens for inspiration.
-感谢 tModLoader 社区与 DragonLens 带来的启发。
+Thanks to the tModLoader community and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] for inspiration.
+感谢 tModLoader 社区与 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] 带来的启发。
 
 [b]Made for players who want to enjoy Terraria at their own pace.[/b]
 [b]献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。[/b]

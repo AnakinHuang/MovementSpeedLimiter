@@ -1,3 +1,6 @@
 Six native movement adjustments with precise input and sliders: movement speed, acceleration, jump height/duration, jump speed, wing duration and wing speed. Shared server or individual local settings, optional Live Mod Config integration. English and Simplified Chinese; no additional dependencies.
 
 六项原生运动属性调节，支持精确输入及滑块、服务端统一与本地独立控制、可选 LMC 联动。中英双语，无额外前置依赖。
+
+Related mods / 相关模组 (optional / 可选):
+Live Mod Config: https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384

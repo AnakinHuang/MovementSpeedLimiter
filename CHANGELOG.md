@@ -4,14 +4,14 @@
 
 - Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed.
 - Shared server and individual local modes; all six values range from -5.0 to 10.0, step 0.1, default 0.
-- Precise input and native sliders, optional Live Mod Config scalar-editor integration, validated six-float synchronization.
+- Precise input and native sliders, optional [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) scalar-editor integration, validated six-float synchronization.
 - Updated series artwork, screenshots, bilingual documentation and release checks; no additional mod dependencies.
 
 ### 中文更新日志
 
 - 六项原生运动属性：移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。
 - 服务端统一与本地独立模式；全部范围 -5.0 至 10.0，步进 0.1，默认 0。
-- 精确输入与原生滑块、可选 Live Mod Config 标量控件协议、六项联机数值校验与同步。
+- 精确输入与原生滑块、可选 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 标量控件协议、六项联机数值校验与同步。
 - 统一系列图标、截图、双语文档及发行检查，无额外前置依赖。
 
 ## 1.1.3 - Workshop Metadata & Visual Update
