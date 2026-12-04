@@ -4,7 +4,7 @@
 
 *Sometimes, faster isn't better.*
 
-## What's new
+## ✨ What's new
 
 - Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed.
 - Shared server and individual local modes; all six values range from -5.0 to 10.0, step 0.1, default 0.
@@ -12,7 +12,7 @@
 - Improve bilingual native configuration tooltips with readable line breaks.
 - Updated series artwork, screenshots, bilingual documentation and release checks; no additional mod dependencies.
 
-## 中文更新日志
+## 🇨🇳 中文更新日志
 
 - 六项原生运动属性：移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。
 - 服务端统一与本地独立模式；全部范围 -5.0 至 10.0，步进 0.1，默认 0。
@@ -20,7 +20,7 @@
 - 优化中英文原生配置提示的分行显示，提升可读性。
 - 统一系列图标、截图、双语文档及发行检查，无额外前置依赖。
 
-## Compatibility / 兼容性
+## 🛠️ Compatibility / 兼容性
 
 Upgrade all multiplayer peers together: v1 and v2 wire formats differ. Existing SpeedAdjustment remains a float; effective off-grid values round to tenths. Jump height represents held-jump duration, not the [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) jump-speed meter. Special movement and wings may bypass native hooks. [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) is optional.
 
@@ -28,14 +28,16 @@ Upgrade all multiplayer peers together: v1 and v2 wire formats differ. Existing 
 
 [Technical review / 技术审查](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/docs/review-v2.0.1.md)
 
-## Installation / 安装
+## 📦 Installation / 安装
 
-- [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - subscribe and enable the mod / 订阅后启用模组。
-- [MovementSpeedLimiter.tmod / 编译包](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/download/v2.0.1/MovementSpeedLimiter.tmod) - install the matching version manually / 手动安装对应版本。
-- [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/MovementSpeedLimiter/tree/v2.0.1) - build from the matching source tag / 从对应源码标签构建。
+- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - subscribe and enable the mod / 订阅后启用模组。
+- 📦 [MovementSpeedLimiter.tmod / 编译包](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/download/v2.0.1/MovementSpeedLimiter.tmod) - install the matching version manually / 手动安装对应版本。
+- 🛠️ [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/MovementSpeedLimiter/tree/v2.0.1) - build from the matching source tag / 从对应源码标签构建。
 
-## Project links / 项目链接
+## 🔗 Project links / 项目链接
 
-[GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [Issues / 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) / [Changelog / 更新日志](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/CHANGELOG.md) / [MIT License / 开源协议](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/LICENSE)
+[💻 GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) / [📋 Changelog / 更新日志](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/CHANGELOG.md) / [📜 MIT License / 开源协议](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/LICENSE)
+
+[🧩 Anakin's QoL Collection / 同系列模组合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
 Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) for inspiration. / 感谢 tModLoader 社区与 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 带来的启发。

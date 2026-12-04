@@ -14,11 +14,13 @@
 
 <img src="./icon_workshop.png" width="480" alt="Movement Speed Limiter artwork">
 
-[Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [English](#why-this-mod) / [简体中文](#中文介绍) / [Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues)
+[🎮 Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [🌐 English](#why-this-mod) / [🇨🇳 简体中文](#中文介绍) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975) / [📦 Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [💬 Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues)
 
 </div>
 
-## Why this mod?
+<a name="why-this-mod"></a>
+
+## 💡 Why this mod?
 
 In heavily modded Terraria, especially in late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) playthroughs, equipment and buffs can make movement so fast that precise positioning becomes frustrating.
 
@@ -41,7 +43,7 @@ That's why I created Movement Speed Limiter.
 
 ## 📸 Screenshots / 游戏截图
 
-### In-game demonstrations / 实机演示
+### 🎮 In-game demonstrations / 实机演示
 
 <table>
 <tr><th>English</th><th>简体中文</th></tr>
@@ -50,7 +52,7 @@ That's why I created Movement Speed Limiter.
 <tr><td><img src="docs/screenshots/demo_3_en.png" width="400" alt="Demonstration 3, English file"></td><td><img src="docs/screenshots/demo_3_zh.png" width="400" alt="实机演示 3，中文文件"></td></tr>
 </table>
 
-### Native configuration / 原生设置
+### ⚙️ Native configuration / 原生设置
 
 <table>
 <tr><th>Server Settings</th><th>Local Settings</th></tr>
@@ -84,7 +86,7 @@ Open **Mod Configuration -> Server Settings** to choose a mode. In Local mode, u
 
 Zero leaves each attribute unchanged. Movement speed retains the original additive offset; the other five use factor `1+x` for nonnegative x and `1/(1-x)` for negative x. At -5 the factor is 1/6; at +10 it is 11. Start small: combined adjustments interact and extreme movement values may be impractical. These are not final speed or height percentages.
 
-## Multiplayer
+## 🌐 Multiplayer
 
 | Mode | Behavior |
 | --- | --- |
@@ -101,11 +103,13 @@ We passed all 27 final v2.0.1 release-candidate checks, including dedicated-serv
 
 ## 📦 Installation
 
-- **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), then enable the mod in tModLoader.
-- **Manual:** Download [MovementSpeedLimiter.tmod](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest/download/MovementSpeedLimiter.tmod) from the [latest published release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) and place it in your tModLoader Mods directory and enable it.
-- **From source:** Place the source folder named `MovementSpeedLimiter` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop -> Develop Mods**, then select **Build + Reload** and enable the mod.
+- 🎮 **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), then enable the mod in tModLoader.
+- 📦 **Manual:** Download [MovementSpeedLimiter.tmod](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest/download/MovementSpeedLimiter.tmod) from the [latest published release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) and place it in your tModLoader Mods directory and enable it.
+- 🛠️ **From source:** Place the source folder named `MovementSpeedLimiter` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop -> Develop Mods**, then select **Build + Reload** and enable the mod.
 
-## 中文介绍
+<a name="中文介绍"></a>
+
+## 🇨🇳 中文介绍
 
 **你的速度，由你掌控。**
 
@@ -115,7 +119,7 @@ We passed all 27 final v2.0.1 release-candidate checks, including dedicated-serv
 
 于是，Movement Speed Limiter 诞生了。
 
-### 主要功能
+### ✨ 主要功能
 
 - 六项原生运动属性调节：移动速度、移动加速度、跳跃高度、跳跃速度、飞行续航及飞行速度，而非强制限制最终速度。
 - 可选通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 通用协议进行实时编辑，无硬依赖。
@@ -125,7 +129,7 @@ We passed all 27 final v2.0.1 release-candidate checks, including dedicated-serv
 - 多人联机配置同步及网络数据验证。
 - 支持简体中文与英文，无额外前置模组依赖。
 
-### 使用与安装
+### 📦 使用与安装
 
 进入模组配置 -> 服务端设置，选择控制模式。本地模式下，在本地设置中调整个人数值并保存配置。0 不调整；移速保留加法偏移，其余五项正数 x 使用 1+x，负数 x 使用 1/(1-x)。跳跃高度指持续起跳时间，飞行高度指翅膀续航，并非直接指定格数。建议从较小数值开始，组合及极端数值可能影响操作。
 
@@ -133,16 +137,18 @@ We passed all 27 final v2.0.1 release-candidate checks, including dedicated-serv
 
 本模组使用原生属性与 Hook，不覆盖最终速度、不赋予翅膀；新增属性跳过坐骑，特殊飞行机制可能不受影响。[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)跳跃速度统计不包含持续起跳时间。我们已通过 v2.0.1 最终候选版 27/27 验收，包含专用服务器、重连、栏位复用及受控异常数据包检查；我们也已通过三模组联合回归及提示优化验收；大型整合包中未观察到明显新增性能问题，但未进行独立性能基准测量。联机各方须使用兼容版本，v1 与 v2 数据包不兼容。不保证兼容所有模组，也不属于反作弊工具。
 
-## Changelog / 更新日志
+## 📋 Changelog / 更新日志
 
 v2.0.1 consolidates the accepted six-attribute implementation and final series release resources. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [historical release notes](docs/releases/README.md).
 
 v2.0.1 整合已验收的六项运动属性实现与系列发行资源。
 
-## Anakin's QoL Collection / 同系列模组
+## 🧩 Anakin's QoL Collection / 同系列模组
 
-- [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - [GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
-- [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+[🔗 View the complete collection / 查看完整合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+
+- 🧩 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - [💻 GitHub](https://github.com/AnakinHuang/LiveModConfig) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
+- 🧩 [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [💻 GitHub](https://github.com/AnakinHuang/ProjectileEffectOpacity) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
 
 All three mods work independently; [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration is optional. / 三个模组均可独立运行，[Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 联动为可选功能。
 
@@ -152,7 +158,7 @@ Feedback and contributions are welcome through [GitHub Issues](https://github.co
 
 Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) for inspiration.
 
-## License / 开源协议
+## 📜 License / 开源协议
 
 [MIT License](LICENSE).
 

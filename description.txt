@@ -12,3 +12,6 @@ Adjust six native movement attributes with precise input and sliders (-5.0 to 10
 
 Related mods / 相关模组 (optional / 可选):
 Live Mod Config: https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384
+
+Anakin's QoL Collection / 同系列模组合集:
+https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975

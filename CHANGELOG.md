@@ -1,4 +1,4 @@
-# Changelog
+# 📋 Changelog
 
 ## 2.0.1 - Series Integration
 
@@ -8,7 +8,7 @@
 - Improve bilingual native configuration tooltips with readable line breaks.
 - Updated series artwork, screenshots, bilingual documentation and release checks; no additional mod dependencies.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 六项原生运动属性：移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。
 - 服务端统一与本地独立模式；全部范围 -5.0 至 10.0，步进 0.1，默认 0。
@@ -23,7 +23,7 @@
 - English and Simplified Chinese localization remains fully supported.
 - No changes to gameplay, configuration schema, or multiplayer synchronization.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 重新发布现有创意工坊项目时，移除误选的翻译模组（Translation）标签。
 - 为三个规格的模组图标添加统一金色像素边框，完善系列化视觉设计。
@@ -38,7 +38,7 @@
 - Expand build exclusions for documentation assets, IDE settings and generated packages.
 - No changes to gameplay, configuration schema or multiplayer synchronization logic.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 统一 GitHub 项目主页与创意工坊的双语介绍、品牌风格及使用说明。
 - 新增四张中英文配置界面截图至项目文档。
@@ -53,7 +53,7 @@
 - Validate incoming packet length and reject non-finite numeric input.
 - Correct bilingual tooltips and prepare release documentation.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 增加原生滑块旁的精确数值输入（1.1.0 开发阶段引入）。
 - 使用 tModLoader 1.4.4 配置访问接口。
@@ -64,6 +64,6 @@
 
 - Add native movement-speed adjustment, shared and individual modes, multiplayer synchronization, and bilingual configuration.
 
-### 中文更新日志
+### 🇨🇳 中文更新日志
 
 - 增加原生移速调节、统一及独立模式、联机同步与双语配置。
