@@ -25,7 +25,7 @@ namespace MovementSpeedLimiter.Common
 
         [DefaultValue(0f)]
         [Range(-0.9f, 5f)]
-        [Increment(0.05f)]
+        [Increment(0.1f)]
         [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
         public float AccelerationAdjustment;
 

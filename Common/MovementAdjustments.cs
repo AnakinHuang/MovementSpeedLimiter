@@ -20,8 +20,17 @@ namespace MovementSpeedLimiter.Common
             FlightSpeed = Normalize(flightSpeed, -0.9f, 5f);
         }
 
-        private static float Normalize(float value, float min, float max) =>
-            float.IsFinite(value) ? Math.Clamp(value, min, max) : 0f;
+        // The public controls use tenths. Normalize effective values from old JSON,
+        // manual edits and network packets the same way without changing field names.
+        internal static float Normalize(float value, float min, float max)
+        {
+            if (!float.IsFinite(value))
+                return 0f;
+
+            double clamped = Math.Clamp((double)value, min, max);
+            return Math.Clamp((float)(Math.Round(clamped * 10d, MidpointRounding.AwayFromZero) / 10d),
+                min, max);
+        }
 
         internal static MovementAdjustments From(MovementSpeedClientConfig c) =>
             new(c.SpeedAdjustment, c.AccelerationAdjustment, c.JumpHeightAdjustment,
