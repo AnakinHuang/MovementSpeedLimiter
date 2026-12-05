@@ -47,8 +47,8 @@ internal sealed class MovementStatisticsUIState : UIState
         panel.SetPadding(8);
         Append(panel);
 
-        var title = new UIAutoScaleTextTextPanel<string>(L("Title"), 0.85f) { TextColor = new Color(110, 215, 180) };
-        title.SetPadding(4);
+        var title = new UIAutoScaleTextTextPanel<string>(L("Title"), 1f) { TextColor = new Color(110, 215, 180) };
+        title.SetPadding(3);
         title.Width.Set(-40, 1);
         title.Height.Set(30, 0);
         title.OnLeftMouseDown += (evt, _) =>
@@ -224,11 +224,11 @@ internal sealed class MovementStatisticsUIState : UIState
                 if (group != row[1])
                 {
                     group = row[1];
-                    var heading = new UIText(group, 0.85f) { TextColor = new Color(227, 201, 137) };
-                    heading.Height.Set(24, 0);
+                    var heading = new UIText(group, 0.95f) { TextColor = Color.White };
+                    heading.Height.Set(29, 0);
                     entries.Add(heading);
                 }
-                var text = new UIText("", 0.75f) { TextColor = new Color(179, 231, 213) };
+                var text = new UIText("", 0.78f) { TextColor = new Color(179, 231, 213) };
                 text.Height.Set(21, 0);
                 entries.Add(text);
                 values.Add(text);

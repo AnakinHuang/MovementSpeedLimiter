@@ -137,6 +137,8 @@ for path in (root / "docs").rglob("*"):
 for path in root.iterdir():
     if path.is_file() and path.suffix in {".md", ".txt", ".py", ".png"}:
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
+statistics_ui = read("Common/UI/MovementStatisticsUIState.cs")
+require('new UIText(group, 0.95f) { TextColor = Color.White }' in statistics_ui and "heading.Height.Set(29, 0)" in statistics_ui and 'new UIText("", 0.78f)' in statistics_ui, "Shared statistics Section typography")
 for error in errors:
     print("ERROR:", error)
 if errors:
