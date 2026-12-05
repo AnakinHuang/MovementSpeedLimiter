@@ -216,12 +216,6 @@ internal sealed class MovementStatisticsUIState : UIState
         if (rebuild)
         {
             entries.Clear();
-            if (rows.Length > 0)
-            {
-                var topInset = new UIElement { IgnoresMouseInteraction = true };
-                topInset.Height.Set(8, 0);
-                entries.Add(topInset);
-            }
             values.Clear();
             ids.Clear();
             string group = null;
@@ -232,7 +226,12 @@ internal sealed class MovementStatisticsUIState : UIState
                     group = row[1];
                     var heading = new UIText(group, 0.95f) { TextColor = Color.White };
                     heading.Height.Set(29, 0);
-                    entries.Add(heading);
+                    heading.Top.Set(4, 0);
+                    var section = new UIElement();
+                    section.Width.Set(0, 1);
+                    section.Height.Set(33, 0);
+                    section.Append(heading);
+                    entries.Add(section);
                 }
                 var text = new UIText("", 0.78f) { TextColor = new Color(179, 231, 213) };
                 text.Height.Set(21, 0);
