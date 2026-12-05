@@ -8,195 +8,194 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader.Config.UI;
 using Terraria.UI;
 
-namespace MovementSpeedLimiter.Common.UI
+namespace MovementSpeedLimiter.Common.UI;
+
+/// <summary>
+/// A single native float setting with a text/step row above a native slider.
+/// Both rows bind the same pending member; no proxy fields or config copies.
+/// </summary>
+public sealed class MovementSpeedAdjustmentElement : ConfigElement
 {
-    /// <summary>
-    /// A single native float setting with a text/step row above a native slider.
-    /// Both rows bind the same pending member; no proxy fields or config copies.
-    /// </summary>
-    public sealed class MovementSpeedAdjustmentElement : ConfigElement
+    public override void OnBind()
+    {
+        base.OnBind();
+        Height.Set(66f, 0f);
+
+        float min = RangeAttribute?.Min is float minValue ? minValue : 0f;
+        float max = RangeAttribute?.Max is float maxValue ? maxValue : 1f;
+        float Read() => MovementAdjustments.Normalize((float)GetObject(), min, max);
+        void Write(float value)
+        {
+            if (!float.IsFinite(value))
+                return;
+            float normalized = MovementAdjustments.Normalize(value, min, max);
+            if ((float)GetObject() != normalized)
+                SetObject(normalized);
+        }
+
+        var inputPanel = new UIPanel();
+        inputPanel.SetPadding(0f);
+        inputPanel.Left.Set(-116f, 1f);
+        inputPanel.Top.Set(2f, 0f);
+        inputPanel.Width.Set(72f, 0f);
+        inputPanel.Height.Set(28f, 0f);
+        Append(inputPanel);
+
+        var input = new FloatAdjustmentInput(Read, Write);
+        input.Left.Set(5f, 0f);
+        input.Top.Set(4f, 0f);
+        input.Width.Set(-10f, 1f);
+        input.Height.Set(21f, 0f);
+        inputPanel.Append(input);
+
+        AddStepButton("-", -0.1f, -42f);
+        AddStepButton("+", 0.1f, -21f);
+
+        void AddStepButton(string label, float delta, float left)
+        {
+            var button = new UITextPanel<string>(label, 0.8f);
+            button.SetPadding(0f);
+            button.Left.Set(left, 1f);
+            button.Top.Set(2f, 0f);
+            button.Width.Set(19f, 0f);
+            button.Height.Set(28f, 0f);
+            button.OnLeftClick += (_, _) =>
+            {
+                input.Commit();
+                Write(Read() + delta);
+                input.Refresh();
+            };
+            Append(button);
+        }
+
+        // Bind the real native FloatElement to the very same pending
+        // member, not to a mirror property. Its native drag/tooltip logic
+        // and SetObject -> SetPendingChanges pipeline remain intact.
+        var slider = new AdjustmentSlider();
+        slider.Bind(MemberInfo, Item, List, Index);
+        slider.OnBind();
+        slider.Top.Set(34f, 0f);
+        slider.Height.Set(30f, 0f);
+        slider.Width.Set(0f, 1f);
+        Append(slider);
+    }
+
+    private sealed class AdjustmentSlider : FloatElement
     {
         public override void OnBind()
         {
             base.OnBind();
-            Height.Set(66f, 0f);
-
-            float min = RangeAttribute?.Min is float minValue ? minValue : 0f;
-            float max = RangeAttribute?.Max is float maxValue ? maxValue : 1f;
-            float Read() => MovementAdjustments.Normalize((float)GetObject(), min, max);
-            void Write(float value)
-            {
-                if (!float.IsFinite(value))
-                    return;
-                float normalized = MovementAdjustments.Normalize(value, min, max);
-                if ((float)GetObject() != normalized)
-                    SetObject(normalized);
-            }
-
-            var inputPanel = new UIPanel();
-            inputPanel.SetPadding(0f);
-            inputPanel.Left.Set(-116f, 1f);
-            inputPanel.Top.Set(2f, 0f);
-            inputPanel.Width.Set(72f, 0f);
-            inputPanel.Height.Set(28f, 0f);
-            Append(inputPanel);
-
-            var input = new FloatAdjustmentInput(Read, Write);
-            input.Left.Set(5f, 0f);
-            input.Top.Set(4f, 0f);
-            input.Width.Set(-10f, 1f);
-            input.Height.Set(21f, 0f);
-            inputPanel.Append(input);
-
-            AddStepButton("-", -0.1f, -42f);
-            AddStepButton("+", 0.1f, -21f);
-
-            void AddStepButton(string label, float delta, float left)
-            {
-                var button = new UITextPanel<string>(label, 0.8f);
-                button.SetPadding(0f);
-                button.Left.Set(left, 1f);
-                button.Top.Set(2f, 0f);
-                button.Width.Set(19f, 0f);
-                button.Height.Set(28f, 0f);
-                button.OnLeftClick += (_, _) =>
-                {
-                    input.Commit();
-                    Write(Read() + delta);
-                    input.Refresh();
-                };
-                Append(button);
-            }
-
-            // Bind the real native FloatElement to the very same pending
-            // member, not to a mirror property. Its native drag/tooltip logic
-            // and SetObject -> SetPendingChanges pipeline remain intact.
-            var slider = new AdjustmentSlider();
-            slider.Bind(MemberInfo, Item, List, Index);
-            slider.OnBind();
-            slider.Top.Set(34f, 0f);
-            slider.Height.Set(30f, 0f);
-            slider.Width.Set(0f, 1f);
-            Append(slider);
+            DrawLabel = false;
         }
 
-        private sealed class AdjustmentSlider : FloatElement
+        protected override float GetValue() =>
+            MovementAdjustments.Normalize(base.GetValue(), Min, Max);
+
+        protected override void SetValue(object value)
         {
-            public override void OnBind()
+            if (value is float number && float.IsFinite(number))
             {
-                base.OnBind();
-                DrawLabel = false;
-            }
-
-            protected override float GetValue() =>
-                MovementAdjustments.Normalize(base.GetValue(), Min, Max);
-
-            protected override void SetValue(object value)
-            {
-                if (value is float number && float.IsFinite(number))
-                {
-                    float normalized = MovementAdjustments.Normalize(number, Min, Max);
-                    if ((float)GetObject() != normalized)
-                        base.SetValue(normalized);
-                }
+                float normalized = MovementAdjustments.Normalize(number, Min, Max);
+                if ((float)GetObject() != normalized)
+                    base.SetValue(normalized);
             }
         }
     }
+}
 
-    // tML's UIFocusInputTextField is internal. Use the same public Terraria
-    // text-input pipeline instead of reflecting private UI or duplicating data.
-    internal sealed class FloatAdjustmentInput : UIElement
+// tML's UIFocusInputTextField is internal. Use the same public Terraria
+// text-input pipeline instead of reflecting private UI or duplicating data.
+internal sealed class FloatAdjustmentInput : UIElement
+{
+    private readonly Func<float> getValue;
+    private readonly Action<float> setValue;
+    private string text;
+    private bool focused;
+    private int blinkCounter;
+
+    internal FloatAdjustmentInput(Func<float> getValue, Action<float> setValue)
     {
-        private readonly Func<float> getValue;
-        private readonly Action<float> setValue;
-        private string text;
-        private bool focused;
-        private int blinkCounter;
+        this.getValue = getValue;
+        this.setValue = setValue;
+        Refresh();
+    }
 
-        internal FloatAdjustmentInput(Func<float> getValue, Action<float> setValue)
-        {
-            this.getValue = getValue;
-            this.setValue = setValue;
+    internal void Refresh() => text = getValue().ToString("0.0", CultureInfo.InvariantCulture);
+
+    public override void LeftClick(UIMouseEvent evt)
+    {
+        base.LeftClick(evt);
+        if (focused)
+            return;
+
+        Main.clrInput();
+        Main.inputTextEnter = false;
+        Main.inputTextEscape = false;
+        focused = true;
+        blinkCounter = 0;
+        Refresh();
+    }
+
+    public override void Update(GameTime gameTime)
+    {
+        if (focused && Main.mouseLeft &&
+            !ContainsPoint(new Vector2(Main.mouseX, Main.mouseY)))
+            Commit();
+
+        if (!focused)
             Refresh();
-        }
 
-        internal void Refresh() => text = getValue().ToString("0.0", CultureInfo.InvariantCulture);
+        base.Update(gameTime);
+    }
 
-        public override void LeftClick(UIMouseEvent evt)
+    protected override void DrawSelf(SpriteBatch spriteBatch)
+    {
+        if (focused)
         {
-            base.LeftClick(evt);
-            if (focused)
-                return;
-
-            Main.clrInput();
-            Main.inputTextEnter = false;
-            Main.inputTextEscape = false;
-            focused = true;
-            blinkCounter = 0;
-            Refresh();
-        }
-
-        public override void Update(GameTime gameTime)
-        {
-            if (focused && Main.mouseLeft &&
-                !ContainsPoint(new Vector2(Main.mouseX, Main.mouseY)))
+            PlayerInput.WritingText = true;
+            Main.instance.HandleIME();
+            text = Main.GetInputText(text);
+            if (Main.inputTextEscape)
+            {
+                Main.inputTextEscape = false;
+                focused = false;
+                Refresh();
+            }
+            else if (Main.inputTextEnter)
+            {
+                Main.inputTextEnter = false;
                 Commit();
-
-            if (!focused)
-                Refresh();
-
-            base.Update(gameTime);
-        }
-
-        protected override void DrawSelf(SpriteBatch spriteBatch)
-        {
-            if (focused)
-            {
-                PlayerInput.WritingText = true;
-                Main.instance.HandleIME();
-                text = Main.GetInputText(text);
-                if (Main.inputTextEscape)
-                {
-                    Main.inputTextEscape = false;
-                    focused = false;
-                    Refresh();
-                }
-                else if (Main.inputTextEnter)
-                {
-                    Main.inputTextEnter = false;
-                    Commit();
-                }
-                blinkCounter++;
             }
-            else
-            {
-                // The native slider may have changed the pending value in this
-                // draw/update cycle. Do not display a stale cached number.
-                Refresh();
-            }
-
-            string display = text;
-            // Keep long invalid drafts from drawing outside the small input box.
-            if (display.Length > 6)
-                display = display.Substring(display.Length - 6);
-            if (focused && (blinkCounter / 20) % 2 == 0)
-                display += "|";
-            CalculatedStyle dimensions = GetDimensions();
-            Utils.DrawBorderString(spriteBatch, display,
-                new Vector2(dimensions.X, dimensions.Y), Color.White, 0.85f);
+            blinkCounter++;
         }
-
-        internal void Commit()
+        else
         {
-            if (!focused)
-                return;
-
-            focused = false;
-            if ((float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) ||
-                 float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value)) &&
-                float.IsFinite(value))
-                setValue(value);
+            // The native slider may have changed the pending value in this
+            // draw/update cycle. Do not display a stale cached number.
             Refresh();
         }
+
+        string display = text;
+        // Keep long invalid drafts from drawing outside the small input box.
+        if (display.Length > 6)
+            display = display.Substring(display.Length - 6);
+        if (focused && (blinkCounter / 20) % 2 == 0)
+            display += "|";
+        CalculatedStyle dimensions = GetDimensions();
+        Utils.DrawBorderString(spriteBatch, display,
+            new Vector2(dimensions.X, dimensions.Y), Color.White, 0.85f);
+    }
+
+    internal void Commit()
+    {
+        if (!focused)
+            return;
+
+        focused = false;
+        if ((float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) ||
+             float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value)) &&
+            float.IsFinite(value))
+            setValue(value);
+        Refresh();
     }
 }

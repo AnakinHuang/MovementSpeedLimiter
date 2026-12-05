@@ -1,33 +1,40 @@
 using Terraria;
 using Terraria.ModLoader;
+using MovementSpeedLimiter.Common.Diagnostics;
 using MovementSpeedLimiter.Players;
 
-namespace MovementSpeedLimiter.Common
+namespace MovementSpeedLimiter.Common;
+
+// Native wing hooks; observed values describe this hook stage, not later mods.
+public sealed class WingAdjustmentItem : GlobalItem
 {
-    // Use the native wing hooks rather than overriding player velocity.
-    public sealed class WingAdjustmentItem : GlobalItem
+    public override void HorizontalWingSpeeds(Item item, Player player, ref float speed, ref float acceleration)
     {
-        public override void HorizontalWingSpeeds(Item item, Player player, ref float speed, ref float acceleration)
+        if (player.mount.Active)
+            return;
+
+        float adjustment = player.GetModPlayer<MovementSpeedPlayer>().GetAdjustments().FlightSpeed;
+        if (adjustment != 0f)
         {
-            if (player.mount.Active)
-                return;
-            float adjustment = player.GetModPlayer<MovementSpeedPlayer>().GetAdjustments().FlightSpeed;
-            if (adjustment == 0f)
-                return;
             float factor = MovementAdjustments.Factor(adjustment);
             speed *= factor;
             acceleration *= factor;
         }
 
-        public override void VerticalWingSpeeds(Item item, Player player, ref float ascentWhenFalling,
-            ref float ascentWhenRising, ref float maxCanAscendMultiplier, ref float maxAscentMultiplier,
-            ref float constantAscend)
+        if (MovementDiagnostics.IsLocal(player))
+            MovementDiagnostics.CaptureHorizontalWing(speed, acceleration);
+    }
+
+    public override void VerticalWingSpeeds(Item item, Player player, ref float ascentWhenFalling,
+        ref float ascentWhenRising, ref float maxCanAscendMultiplier, ref float maxAscentMultiplier,
+        ref float constantAscend)
+    {
+        if (player.mount.Active)
+            return;
+
+        float adjustment = player.GetModPlayer<MovementSpeedPlayer>().GetAdjustments().FlightSpeed;
+        if (adjustment != 0f)
         {
-            if (player.mount.Active)
-                return;
-            float adjustment = player.GetModPlayer<MovementSpeedPlayer>().GetAdjustments().FlightSpeed;
-            if (adjustment == 0f)
-                return;
             float factor = MovementAdjustments.Factor(adjustment);
             ascentWhenFalling *= factor;
             ascentWhenRising *= factor;
@@ -35,5 +42,9 @@ namespace MovementSpeedLimiter.Common
             maxAscentMultiplier *= factor;
             constantAscend *= factor;
         }
+
+        if (MovementDiagnostics.IsLocal(player))
+            MovementDiagnostics.CaptureVerticalWing(ascentWhenFalling, ascentWhenRising,
+                maxCanAscendMultiplier, maxAscentMultiplier, constantAscend);
     }
 }

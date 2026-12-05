@@ -4,11 +4,15 @@ Sometimes, faster isn't better.
 
 Adjust six native movement attributes with precise input and sliders (-5.0 to 10.0, step 0.1; 0 leaves each attribute unchanged). Shared server or individual local settings, validated multiplayer synchronization and optional Live Mod Config integration. Required on both sides in multiplayer, English and Simplified Chinese, no additional dependencies.
 
+Local debug mode (off by default), on-demand chat statistics and a draggable live movement statistics window. Assign the two shortcuts in Controls.
+
 移动速度限制器
 你的速度，由你掌控。
 有时候，更快并不意味着更好。
 
 六项原生运动属性调节，支持精确输入及滑块（-5.0 至 10.0，步进 0.1，0 不调整）、服务端统一与本地独立控制、联机同步及可选 Live Mod Config 联动。联机双方均需安装，中英双语，无额外前置依赖。
+
+本地调试模式默认关闭；支持快捷键输出聊天统计及显示可拖动的实时运动属性窗口，请在控制设置绑定快捷键。
 
 Related mods / 相关模组 (optional / 可选):
 Live Mod Config: https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384

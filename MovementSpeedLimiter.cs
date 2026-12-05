@@ -4,61 +4,75 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using MovementSpeedLimiter.Players;
 using MovementSpeedLimiter.Common;
+using MovementSpeedLimiter.Common.Diagnostics;
 
-namespace MovementSpeedLimiter
+namespace MovementSpeedLimiter;
+
+public class MovementSpeedLimiterMod : Mod
 {
-    public class MovementSpeedLimiterMod : Mod
+    internal static MovementSpeedLimiterMod Instance;
+    private static MovementAdjustments? lastSent;
+
+    private enum PacketType : byte
     {
-        internal static MovementSpeedLimiterMod Instance;
+        // 0 was the v1 single-float message. Never interpret it as v2.
+        SyncLocalSettingsV2 = 1
+    }
 
-        private enum PacketType : byte
-        {
-            // 0 was the v1 single-float message. Never interpret it as v2.
-            SyncLocalSettingsV2 = 1
-        }
+    public override void Load()
+    {
+        Instance = this;
+    }
 
-        public override void Load()
-        {
-            Instance = this;
-        }
+    public override void Unload()
+    {
+        Instance = null;
+        lastSent = null;
+    }
 
-        public override void Unload()
-        {
-            Instance = null;
-        }
+    internal static void ResetLocalSync() => lastSent = null;
 
-        internal static void SendLocalSettings()
-        {
-            if (Main.netMode != NetmodeID.MultiplayerClient ||
-                Main.myPlayer < 0 || Main.myPlayer >= Main.maxPlayers || Instance == null)
-                return;
+    internal static void SendLocalSettings(bool force = false)
+    {
+        if (Main.netMode != NetmodeID.MultiplayerClient ||
+            Main.gameMenu || Main.myPlayer < 0 || Main.myPlayer >= Main.maxPlayers || Instance == null)
+            return;
 
-            MovementAdjustments settings = MovementAdjustments.From(
-                ModContent.GetInstance<MovementSpeedClientConfig>());
-            ModPacket packet = Instance.GetPacket();
-            packet.Write((byte)PacketType.SyncLocalSettingsV2);
-            settings.Write(packet);
-            packet.Send();
-        }
+        MovementAdjustments settings = MovementAdjustments.From(
+            ModContent.GetInstance<MovementSpeedClientConfig>());
+        if (!force && lastSent is MovementAdjustments previous && previous.SameAs(settings))
+            return;
+        ModPacket packet = Instance.GetPacket();
+        packet.Write((byte)PacketType.SyncLocalSettingsV2);
+        settings.Write(packet);
+        packet.Send();
+        lastSent = settings;
+    }
 
-        public override void HandlePacket(BinaryReader reader, int whoAmI)
-        {
-            if (Main.netMode != NetmodeID.Server ||
-                whoAmI < 0 || whoAmI >= Main.maxPlayers ||
-                reader.BaseStream.Length - reader.BaseStream.Position != 1 + MovementAdjustments.WireSize)
-                return;
+    public override object Call(params object[] args)
+    {
+        if (args is { Length: 1 } && args[0] is "GetMovementStatisticsRowsV1")
+            return MovementDiagnostics.GetRows();
+        return null;
+    }
 
-            if ((PacketType)reader.ReadByte() != PacketType.SyncLocalSettingsV2 ||
-                !MovementAdjustments.TryRead(reader, out MovementAdjustments settings))
-                return;
+    public override void HandlePacket(BinaryReader reader, int whoAmI)
+    {
+        if (Main.netMode != NetmodeID.Server ||
+            whoAmI < 0 || whoAmI >= Main.maxPlayers ||
+            reader.BaseStream.Length - reader.BaseStream.Position != 1 + MovementAdjustments.WireSize)
+            return;
 
-            Player player = Main.player[whoAmI];
-            if (player == null || !player.active)
-                return;
+        if ((PacketType)reader.ReadByte() != PacketType.SyncLocalSettingsV2 ||
+            !MovementAdjustments.TryRead(reader, out MovementAdjustments settings))
+            return;
 
-            // Cache even in Server mode, so switching to Local is immediate.
-            // Sender identity comes from tML, never from the packet payload.
-            player.GetModPlayer<MovementSpeedPlayer>().SetLocalAdjustments(settings);
-        }
+        Player player = Main.player[whoAmI];
+        if (player == null || !player.active)
+            return;
+
+        // Cache even in Server mode, so switching to Local is immediate.
+        // Sender identity comes from tML, never from the packet payload.
+        player.GetModPlayer<MovementSpeedPlayer>().SetLocalAdjustments(settings);
     }
 }

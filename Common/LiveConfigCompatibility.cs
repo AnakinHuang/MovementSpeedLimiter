@@ -1,29 +1,37 @@
 using System;
+using Terraria;
 using Terraria.ModLoader;
 using MovementSpeedLimiter.Common.UI;
 
-namespace MovementSpeedLimiter.Common
-{
-    // Optional, no assembly reference or dependency on Live Mod Config.
-    public sealed class LiveConfigCompatibility : ModSystem
-    {
-        public override void PostSetupContent()
-        {
-            if (!ModLoader.TryGetMod("LiveModConfig", out Mod liveConfig))
-                return;
+namespace MovementSpeedLimiter.Common;
 
-            try
-            {
-                if (liveConfig.Call("GetScalarEditorApiVersion") is int version && version == 1 &&
-                    liveConfig.Call("RegisterScalarEditor", Mod,
-                        typeof(MovementSpeedAdjustmentElement), typeof(float)) is not true)
-                    Mod.Logger.Warn("Live Mod Config did not accept scalar editor registration.");
-            }
-            catch (Exception ex)
-            {
-                // The optional editor must never prevent this mod from loading.
-                Mod.Logger.Warn($"Live Mod Config optional registration failed: {ex.GetType().Name}");
-            }
+// Optional integration, with no compile-time dependency on LMC.
+public sealed class LiveConfigCompatibility : ModSystem
+{
+    public override void PostSetupContent()
+    {
+        if (Main.dedServ || !ModLoader.TryGetMod("LiveModConfig", out Mod liveConfig))
+            return;
+
+        Register(liveConfig, "GetScalarEditorApiVersion", () =>
+            liveConfig.Call("RegisterScalarEditor", Mod, typeof(MovementSpeedAdjustmentElement), typeof(float)));
+        Register(liveConfig, "GetReadOnlyPanelApiVersion", () =>
+            liveConfig.Call("RegisterReadOnlyPanel", Mod, "MovementStatistics",
+                "Mods.MovementSpeedLimiter.Statistics.Title",
+                new[] { nameof(MovementSpeedClientConfig), nameof(MovementSpeedServerConfig) },
+                "GetMovementStatisticsRowsV1"));
+    }
+
+    private void Register(Mod liveConfig, string api, Func<object> registration)
+    {
+        try
+        {
+            if (liveConfig.Call(api) is int version && version == 1 && registration() is not true)
+                Mod.Logger.Warn($"Live Mod Config did not accept {api} registration.");
+        }
+        catch (Exception ex)
+        {
+            Mod.Logger.Warn($"Live Mod Config optional {api} registration failed: {ex.GetType().Name}");
         }
     }
 }

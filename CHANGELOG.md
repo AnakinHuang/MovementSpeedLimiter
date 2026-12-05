@@ -1,5 +1,19 @@
 # 📋 Changelog
 
+## 3.0.0 - Movement Diagnostics
+
+- Local debug mode (off by default), on-demand chat report and draggable live movement statistics window; bind both statistics keys in Controls.
+- Shared local-player snapshots with jump-context and wing-hook sampling; unavailable samples are marked N/A.
+- Optional versioned read-only panel provider for future Live Mod Config integration; existing scalar API retained.
+- Normalize C# conventions and avoid duplicate movement packets when only diagnostic settings change.
+
+### 🇨🇳 中文更新日志
+
+- 本地调试模式（默认关闭）、聊天栏详细统计和可拖动实时运动属性窗口；请在控制设置绑定两个统计快捷键。
+- 共享本地玩家运动快照，在跳跃上下文和翅膀 Hook 中采样，不可用数据明确标记。
+- 新增供后续 Live Mod Config 集成的可选版本化只读面板数据接口，保留原有标量接口。
+- 统一 C# 代码规范，避免仅修改诊断设置时重复发送运动同步包。
+
 ## 2.0.1 - Series Integration
 
 - Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed.

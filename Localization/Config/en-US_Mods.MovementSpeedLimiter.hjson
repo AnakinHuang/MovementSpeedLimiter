@@ -4,6 +4,11 @@ Configs: {
 	MovementSpeedClientConfig: {
 		DisplayName: Local Settings
 
+		DebugMode: {
+			Label: Debug Mode
+			Tooltip: "Print deduplicated local diagnostic messages without changing movement or networking. Both statistics keybinds work independently."
+		}
+
 		SpeedAdjustment: {
 			Label: Movement Speed Adjustment
 			Tooltip:
@@ -170,4 +175,67 @@ Configs: {
 
 		Tooltip: ""
 	}
+}
+
+Keybinds: {
+	PrintMovementStatistics.DisplayName: "Print Movement Statistics"
+	ToggleMovementStatistics.DisplayName: "Toggle Movement Statistics"
+}
+
+Statistics: {
+	Title: "Movement Statistics"
+	Unavailable: "N/A"
+	Yes: "Yes"
+	No: "No"
+	Local: "Local (Individual)"
+	Server: "Server (Shared)"
+	State: "State"
+	Status: "Sample"
+	Mode: "Control mode"
+	Mounted: "Mounted"
+	Wet: "Wet"
+	Grappling: "Grappling"
+	Wings: "Functional wings"
+	Motion: "Actual motion"
+	VelocityX: "Horizontal velocity"
+	VelocityY: "Vertical velocity"
+	VelocityTotal: "Velocity magnitude"
+	Ground: "Ground movement"
+	MoveSpeed: "Movement multiplier"
+	MaxRun: "Maximum run speed"
+	AccRun: "Accelerated run speed"
+	RunAcceleration: "Run acceleration"
+	RunSlowdown: "Run slowdown"
+	Jumping: "Jump and gravity"
+	JumpHeight: "Held-jump duration"
+	JumpBase: "Base jump speed"
+	JumpBoost: "Jump speed boost"
+	JumpRemaining: "Remaining jump duration"
+	Gravity: "Gravity"
+	GravityDirection: "Gravity direction"
+	MaxFall: "Maximum fall speed"
+	JumpTip: "Observed inside this player's native jump calculation."
+	Flight: "Flight (wing hook samples)"
+	WingTime: "Wing time (remaining / max)"
+	RocketTime: "Rocket time (remaining / max)"
+	WingSpeed: "Wing horizontal speed"
+	WingAcceleration: "Wing horizontal acceleration"
+	AscentFalling: "Ascent when falling"
+	AscentRising: "Ascent when rising"
+	MaxCanAscend: "Maximum ascent threshold multiplier"
+	MaxAscent: "Maximum ascent multiplier"
+	ConstantAscend: "Constant ascent"
+	WingTip: "Observed at the MSL hook during this update; later mods may change it."
+	Adjustments: "Effective MSL adjustments"
+	SpeedAdjustment: "Speed (additive)"
+	AccelerationAdjustment: "Acceleration"
+	JumpHeightAdjustment: "Jump duration"
+	JumpSpeedAdjustment: "Jump speed"
+	FlightHeightAdjustment: "Wing duration"
+	FlightSpeedAdjustment: "Wing speed"
+	DebugEnabled: "Debug mode enabled."
+	DebugDisabled: "Debug mode disabled."
+	Lock: "Lock"
+	Unlock: "Unlock"
+	Reset: "Reset layout"
 }

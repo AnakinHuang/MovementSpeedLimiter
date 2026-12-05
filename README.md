@@ -8,7 +8,7 @@
 
 *Sometimes, faster isn't better.*
 
-![Version](https://img.shields.io/badge/version-2.0.1-14b8a6)
+![Version](https://img.shields.io/badge/version-3.0.0-14b8a6)
 ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -31,6 +31,11 @@ I didn't want to remove the equipment bonuses I had earned, replace Terraria's m
 That's why I created Movement Speed Limiter.
 
 ## ✨ Features
+
+- Local debug mode (off by default), on-demand chat report and draggable live movement statistics window; bind both statistics keys in Controls.
+- Shared local-player snapshots with jump-context and wing-hook sampling; unavailable samples are marked N/A.
+- Optional versioned read-only panel provider for future Live Mod Config integration; existing scalar API retained.
+- Normalize C# conventions and avoid duplicate movement packets when only diagnostic settings change.
 
 - Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed. Inspired by the [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) player editor.
 - Optional [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration through its public scalar editor API.
@@ -171,3 +176,10 @@ Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/s
 献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。
 
 </div>
+
+## v3.0.0 运动诊断
+
+- 本地调试模式（默认关闭）、聊天栏详细统计和可拖动实时运动属性窗口；请在控制设置绑定两个统计快捷键。
+- 共享本地玩家运动快照，在跳跃上下文和翅膀 Hook 中采样，不可用数据明确标记。
+- 新增供后续 Live Mod Config 集成的可选版本化只读面板数据接口，保留原有标量接口。
+- 统一 C# 代码规范，避免仅修改诊断设置时重复发送运动同步包。

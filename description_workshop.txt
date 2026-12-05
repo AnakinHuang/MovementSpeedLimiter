@@ -13,6 +13,7 @@ Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=29397377
 [h2]✨ Features[/h2]
 [list]
 [*]Movement speed, run acceleration, jump height/duration, jump speed, wing duration and wing speed.
+[*]Local debug mode (off by default), chat statistics and a live movement window. Bind the two statistics shortcuts in Controls.
 [*]Native sliders and precise numeric input: -5.0 to 10.0, step 0.1, default 0.
 [*]Server Mode: shared settings. Local Mode: individual settings synchronized to the server.
 [*]Optional [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] integration.
@@ -73,3 +74,6 @@ Thanks to the tModLoader community and [url=https://steamcommunity.com/sharedfil
 
 [b]Made for players who want to enjoy Terraria at their own pace.[/b]
 [b]献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。[/b]
+
+[h2]v3.0.0 运动诊断[/h2]
+本地调试模式默认关闭；可通过自定义快捷键输出详细运动属性或显示实时统计窗口。LMC 内嵌只读统计面板需等待兼容的 LMC 版本。

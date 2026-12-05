@@ -1,10 +1,15 @@
-# Movement Speed Limiter v2.0.1 - Series Integration
+# Movement Speed Limiter v3.0.0 - Movement Diagnostics
 
 **Your speed. Your control.**
 
 *Sometimes, faster isn't better.*
 
 ## ✨ What's new
+
+- Local debug mode (off by default), on-demand chat report and draggable live movement statistics window; bind both statistics keys in Controls.
+- Shared local-player snapshots with jump-context and wing-hook sampling; unavailable samples are marked N/A.
+- Optional versioned read-only panel provider for future Live Mod Config integration; existing scalar API retained.
+- Normalize C# conventions and avoid duplicate movement packets when only diagnostic settings change.
 
 - Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed.
 - Shared server and individual local modes; all six values range from -5.0 to 10.0, step 0.1, default 0.
@@ -13,6 +18,11 @@
 - Updated series artwork, screenshots, bilingual documentation and release checks; no additional mod dependencies.
 
 ## 🇨🇳 中文更新日志
+
+- 本地调试模式（默认关闭）、聊天栏详细统计和可拖动实时运动属性窗口；请在控制设置绑定两个统计快捷键。
+- 共享本地玩家运动快照，在跳跃上下文和翅膀 Hook 中采样，不可用数据明确标记。
+- 新增供后续 Live Mod Config 集成的可选版本化只读面板数据接口，保留原有标量接口。
+- 统一 C# 代码规范，避免仅修改诊断设置时重复发送运动同步包。
 
 - 六项原生运动属性：移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。
 - 服务端统一与本地独立模式；全部范围 -5.0 至 10.0，步进 0.1，默认 0。
