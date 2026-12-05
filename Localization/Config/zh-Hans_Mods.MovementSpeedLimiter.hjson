@@ -162,63 +162,65 @@ Configs: {
 	}
 }
 
-Keybinds.PrintMovementStatistics.DisplayName: "输出运动属性统计"
-Keybinds.ToggleMovementStatistics.DisplayName: "显示/隐藏实时运动属性统计"
+Keybinds: {
+	PrintMovementStatistics.DisplayName: 输出运动属性统计
+	ToggleMovementStatistics.DisplayName: 显示/隐藏实时运动属性统计
+}
 
 Statistics: {
-	Title: "实时运动属性统计"
-	Unavailable: "不可用"
-	Yes: "是"
-	No: "否"
-	Local: "本地独立控制"
-	Server: "服务端统一控制"
-	State: "状态"
-	Status: "采样状态"
-	Mode: "控制模式"
-	Mounted: "坐骑"
-	Wet: "浸液"
-	Grappling: "钩爪"
-	Wings: "有效翅膀"
-	Motion: "实际运动"
-	VelocityX: "水平速度"
-	VelocityY: "垂直速度"
-	VelocityTotal: "合速度"
-	Ground: "地面运动"
-	MoveSpeed: "移动速度倍率"
-	MaxRun: "最大跑速"
-	AccRun: "加速跑速"
-	RunAcceleration: "跑动加速度"
-	RunSlowdown: "跑动减速度"
-	Jumping: "跳跃与重力"
-	JumpHeight: "持续起跳时间"
-	JumpBase: "基础跳速"
-	JumpBoost: "跳速加成"
-	JumpRemaining: "剩余起跳时间"
-	Gravity: "重力"
-	GravityDirection: "重力方向"
-	MaxFall: "最大下落速度"
-	JumpTip: "在当前玩家的原生跳跃计算中采样。"
-	Flight: "飞行（翅膀 Hook 采样）"
-	WingTime: "翅膀续航（剩余 / 最大）"
-	RocketTime: "火箭靴续航（剩余 / 最大）"
-	WingSpeed: "翅膀水平速度"
-	WingAcceleration: "翅膀水平加速度"
-	AscentFalling: "下落时上升参数"
-	AscentRising: "上升时上升参数"
-	MaxCanAscend: "最大可上升阈值倍率"
-	MaxAscent: "最大上升倍率"
-	ConstantAscend: "恒定上升参数"
-	WingTip: "本次更新中 MSL Hook 阶段的采样值；后续模组可能修改。"
-	Adjustments: "MSL 实际生效调整"
-	SpeedAdjustment: "移动速度（加法）"
-	AccelerationAdjustment: "加速度"
-	JumpHeightAdjustment: "跳跃持续时间"
-	JumpSpeedAdjustment: "跳跃速度"
-	FlightHeightAdjustment: "飞行续航"
-	FlightSpeedAdjustment: "飞行速度"
-	DebugEnabled: "调试模式已开启。"
-	DebugDisabled: "调试模式已关闭。"
-	Lock: "锁定"
-	Unlock: "解锁"
-	Reset: "重置布局"
+	Title: 实时运动属性统计
+	Unavailable: 不可用
+	Yes: 是
+	No: 否
+	Local: 本地独立控制
+	Server: 服务端统一控制
+	State: 状态
+	Status: 采样状态
+	Mode: 控制模式
+	Mounted: 坐骑
+	Wet: 浸液
+	Grappling: 钩爪
+	Wings: 有效翅膀
+	Motion: 实际运动
+	VelocityX: 水平速度
+	VelocityY: 垂直速度
+	VelocityTotal: 合速度
+	Ground: 地面运动
+	MoveSpeed: 移动速度倍率
+	MaxRun: 最大跑速
+	AccRun: 加速跑速
+	RunAcceleration: 跑动加速度
+	RunSlowdown: 跑动减速度
+	Jumping: 跳跃与重力
+	JumpHeight: 持续起跳时间
+	JumpBase: 基础跳速
+	JumpBoost: 跳速加成
+	JumpRemaining: 剩余起跳时间
+	Gravity: 重力
+	GravityDirection: 重力方向
+	MaxFall: 最大下落速度
+	JumpTip: 在当前玩家的原生跳跃计算中采样。
+	Flight: 飞行（翅膀 Hook 采样）
+	WingTime: 翅膀续航（剩余 / 最大）
+	RocketTime: 火箭靴续航（剩余 / 最大）
+	WingSpeed: 翅膀水平速度
+	WingAcceleration: 翅膀水平加速度
+	AscentFalling: 下落时上升参数
+	AscentRising: 上升时上升参数
+	MaxCanAscend: 最大可上升阈值倍率
+	MaxAscent: 最大上升倍率
+	ConstantAscend: 恒定上升参数
+	WingTip: 本次更新中 MSL Hook 阶段的采样值；后续模组可能修改。
+	Adjustments: MSL 实际生效调整
+	SpeedAdjustment: 移动速度（加法）
+	AccelerationAdjustment: 加速度
+	JumpHeightAdjustment: 跳跃持续时间
+	JumpSpeedAdjustment: 跳跃速度
+	FlightHeightAdjustment: 飞行续航
+	FlightSpeedAdjustment: 飞行速度
+	DebugEnabled: 调试模式已开启。
+	DebugDisabled: 调试模式已关闭。
+	Lock: 锁定
+	Unlock: 解锁
+	Reset: 重置布局
 }
