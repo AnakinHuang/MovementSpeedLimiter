@@ -2,7 +2,7 @@
 
 <img src="./icon.png" width="80" alt="Movement Speed Limiter icon">
 
-# Movement Speed Limiter
+# Movement Speed Limiter 移动速度限制器
 
 **Your speed. Your control.**
 

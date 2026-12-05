@@ -1,4 +1,4 @@
-DisplayName: "[c/6ED7B4:移动速度限制器]"
+DisplayName: "[c/6ED7B4:Movement Speed] [c/E3C989:Limiter] [c/6ED7B4:移动速度][c/E3C989:限制器]"
 
 Configs: {
 	MovementSpeedClientConfig: {

@@ -1,4 +1,4 @@
-displayName = Movement Speed Limiter
+displayName = [c/6ED7B4:Movement Speed] [c/E3C989:Limiter] [c/6ED7B4:移动速度][c/E3C989:限制器]
 author = Yuesong Huang
 version = 3.0.0
 homepage = https://github.com/AnakinHuang/MovementSpeedLimiter

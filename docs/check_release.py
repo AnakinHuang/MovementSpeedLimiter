@@ -32,6 +32,10 @@ def png_size(name):
     return struct.unpack(">II", h[16:24])
 
 build = dict(line.split(" = ", 1) for line in read("build.txt").splitlines() if " = " in line)
+expected_title = "[c/6ED7B4:Movement Speed] [c/E3C989:Limiter] [c/6ED7B4:移动速度][c/E3C989:限制器]"
+require(build.get("displayName") == expected_title, "Bilingual native title and collection suffix colors")
+clean_title = re.sub(r"\[c/[0-9A-Fa-f]{6}:([^\]]+)\]", r"\1", build.get("displayName", ""))
+require(clean_title == "Movement Speed Limiter 移动速度限制器" and len(clean_title.encode("utf-8")) < 128, "Clean Workshop title and UTF-8 limit")
 require(build.get("version") == "3.0.0", "Expected v3.0.0")
 require(build.get("side") == "Both", "Expected Both side")
 require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
@@ -48,7 +52,7 @@ for name in ("Client", "Server"):
 def keys(lang):
     data = read("Localization/Config/" + lang + "_Mods.MovementSpeedLimiter.hjson")
     require(data.endswith("\n"), lang + ": trailing newline")
-    require(any(line.startswith("DisplayName:") and "[c/6ED7B4:" in line for line in data.splitlines()), lang + ": localized mod title accent")
+    require(data.splitlines()[0] == 'DisplayName: "' + expected_title + '"', lang + ": identical bilingual native title")
     stack, result = [], []
     multiline = False
     for line in data.splitlines():
