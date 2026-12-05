@@ -143,9 +143,15 @@ internal sealed class MovementDiagnostics : ModSystem
     internal static string L(string key) =>
         Language.GetTextValue("Mods.MovementSpeedLimiter.Statistics." + key);
 
-    // Collection chat convention: identify each report/event once, not every line.
-    private static void Chat(string message, bool header = true) =>
-        Main.NewText(header ? "[MSL] " + message : message, new Color(110, 215, 180));
+    // Collection chat convention: the mod identifier occupies its own first line.
+    private static void Chat(string message, bool header = true)
+    {
+        var accent = new Color(110, 215, 180);
+        if (header)
+            Main.NewText("[MSL]", accent);
+
+        Main.NewText(message, accent);
+    }
 
     private static string Number(float value, string format = "0.###") =>
         float.IsFinite(value) ? value.ToString(format, CultureInfo.InvariantCulture) : L("Unavailable");
