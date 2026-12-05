@@ -6,7 +6,12 @@ Configs: {
 
 		DebugMode: {
 			Label: Debug Mode
-			Tooltip: "Print deduplicated local diagnostic messages without changing movement or networking. Both statistics keybinds work independently."
+			Tooltip:
+				'''
+				Print deduplicated local diagnostic messages
+				without changing movement or networking.
+				Both statistics keybinds work independently.
+				'''
 		}
 
 		SpeedAdjustment: {
@@ -223,7 +228,11 @@ Statistics: {
 	MaxCanAscend: "Maximum ascent threshold multiplier"
 	MaxAscent: "Maximum ascent multiplier"
 	ConstantAscend: "Constant ascent"
-	WingTip: "Observed at the MSL hook during this update; later mods may change it."
+	WingTip:
+		'''
+		Observed at the MSL hook during this update;
+		later mods may change it.
+		'''
 	Adjustments: "Effective MSL adjustments"
 	SpeedAdjustment: "Speed (additive)"
 	AccelerationAdjustment: "Acceleration"
