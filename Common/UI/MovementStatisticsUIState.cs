@@ -216,6 +216,12 @@ internal sealed class MovementStatisticsUIState : UIState
         if (rebuild)
         {
             entries.Clear();
+            if (rows.Length > 0)
+            {
+                var topInset = new UIElement { IgnoresMouseInteraction = true };
+                topInset.Height.Set(8, 0);
+                entries.Add(topInset);
+            }
             values.Clear();
             ids.Clear();
             string group = null;

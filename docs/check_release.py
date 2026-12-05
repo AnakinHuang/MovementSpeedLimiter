@@ -145,7 +145,8 @@ statistics_ui = read("Common/UI/MovementStatisticsUIState.cs")
 require('new UIText(group, 0.95f) { TextColor = Color.White }' in statistics_ui and "heading.Height.Set(29, 0)" in statistics_ui and 'new UIText("", 0.78f)' in statistics_ui, "Shared statistics Section typography")
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require(standard_hash == "5a2a41d26092d5ce31eb79520d2de456ce9835b0", "Canonical four-mod standard blob")
+require("topInset.Height.Set(8, 0)" in statistics_ui and "entries.Add(topInset)" in statistics_ui, "Statistics top clipping inset")
+require(standard_hash == "945865efbdb446292d1a7f3208497e374594eced", "Canonical four-mod standard blob")
 for error in errors:
     print("ERROR:", error)
 if errors:
