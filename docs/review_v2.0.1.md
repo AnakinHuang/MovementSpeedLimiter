@@ -1,6 +1,6 @@
 # Movement Speed Limiter v2.0.1 final source audit and release gate
 
-Reviewed integration baseline 6077e943ea6e00a7cab9ef77acd6eb9d8b1f6df6; accepted runtime baseline 174eaaf. All nine C# files, both HJSON files and project/launch settings inspected. We reported Movement Speed Limiter 12/12 plus three common checks in joint 27/27, [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) safety 19/19, [Projectile & Effect Opacity Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33, [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) reset and final UI accepted. No independent compilation or profiling performed here.
+Reviewed integration baseline 6077e943ea6e00a7cab9ef77acd6eb9d8b1f6df6; accepted runtime baseline 174eaaf. All nine C# files, both HJSON files and project/launch settings inspected. We reported Movement Speed Limiter 12/12 plus three common checks in joint 27/27, [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) safety 19/19, [Opacity & Transparency Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) 33/33, [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) reset and final UI accepted. No independent compilation or profiling performed here.
 
 | Area | Finding / disposition |
 | --- | --- |
