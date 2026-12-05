@@ -8,8 +8,8 @@ These are our reported results, not independent runtime/profiler tests. This int
 
 ## Final Movement Speed Limiter release candidate
 
-We reported 27/27 final release checks on `41870b3dc483bec6535365b3477518918a39dbb5`, after correcting the duplicate screenshot. Runtime sources, HJSON and artwork are frozen. Version 2.0.1 is accepted for series integration; only release text and typography refinements follow. Do not merge, tag or publish until coordinated series publication. See [final review](review-v2.0.1.md).
+We reported 27/27 final release checks on `41870b3dc483bec6535365b3477518918a39dbb5`, after correcting the duplicate screenshot. Runtime sources, HJSON and artwork are frozen. Version 2.0.1 is accepted for series integration; only release text and typography refinements follow. Do not merge, tag or publish until coordinated series publication. See [final review](review_v2.0.1.md).
 
 ## Final acceptance
 
-We passed the joint regression (31/31) and tooltip/publication checks (14/14). Final text-only polish follows; runtime and localization are frozen. Rebuild the final package before publication. See [joint release validation](joint-release-validation.md).
+We passed the joint regression (31/31) and tooltip/publication checks (14/14). Final text-only polish follows; runtime and localization are frozen. Rebuild the final package before publication. See [joint release validation](validation_joint_release.md).

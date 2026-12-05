@@ -47,7 +47,7 @@ internal sealed class MovementStatisticsUIState : UIState
         panel.SetPadding(8);
         Append(panel);
 
-        var title = new UIAutoScaleTextTextPanel<string>(L("Title"), 0.85f);
+        var title = new UIAutoScaleTextTextPanel<string>(L("Title"), 0.85f) { TextColor = new Color(110, 215, 180) };
         title.SetPadding(4);
         title.Width.Set(-40, 1);
         title.Height.Set(30, 0);

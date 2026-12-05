@@ -40,6 +40,7 @@ for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.m
 for name in ("Client", "Server"):
     config = read("Common/MovementSpeed" + name + "Config.cs")
     require("[BackgroundColor(32, 61, 57, 216)]" in config, name + ": native page theme")
+    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == 7 and config.count("[SliderColor(110, 215, 180)]") == 6, name + ": row and slider theme")
     for attribute in ("[Range(-5f, 10f)]", "[Increment(0.1f)]", "[DefaultValue(0f)]"):
         require(config.count(attribute) == 6, name + ": expected six " + attribute)
     for field in ("Speed", "Acceleration", "JumpHeight", "JumpSpeed", "FlightHeight", "FlightSpeed"):
@@ -47,6 +48,7 @@ for name in ("Client", "Server"):
 def keys(lang):
     data = read("Localization/Config/" + lang + "_Mods.MovementSpeedLimiter.hjson")
     require(data.endswith("\n"), lang + ": trailing newline")
+    require(any(line.startswith("DisplayName:") and "[c/6ED7B4:" in line for line in data.splitlines()), lang + ": localized mod title accent")
     stack, result = [], []
     multiline = False
     for line in data.splitlines():
@@ -84,7 +86,7 @@ readme = read("README.md")
 require("version-3.0.0-" in readme, "README version")
 require("MIT License" in read("LICENSE"), "Missing MIT license")
 require("## 3.0.0 " in read("CHANGELOG.md"), "Changelog version")
-for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review-v3.0.0.md", "docs/development-standard.md"):
+for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review_v3.0.0.md", "docs/development_standard.md"):
     require(bool(read(name).strip()), "Empty " + name)
 
 # Steam Workshop descriptions are limited to 8000 UTF-8 bytes, not characters.
@@ -108,7 +110,7 @@ for path in root.rglob("*"):
         require(chr(0xFFFD) not in data and not any(ord(c) < 32 and c not in "\t\n\r" for c in data),
                 "Corrupt text/control character: " + str(path.relative_to(root)))
 if args.final:
-    expected = [f"demo_{i}_{lang}.png" for i in (1,2,3) for lang in ("en","zh")] + [f"{scope}_settings_{lang}.png" for scope in ("local","server") for lang in ("en","zh")]
+    expected = [f"demo_{lang}_{i}.png" for i in (1,2,3) for lang in ("en","zh")] + [f"settings_{scope}_{lang}.png" for scope in ("local","server") for lang in ("en","zh")]
     seen = {}
     for name in expected:
         rel = "docs/screenshots/" + name
@@ -118,6 +120,19 @@ if args.final:
             if digest in seen:
                 require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
             seen[digest] = name
+# Shared file naming; framework/culture/version exceptions are intentional.
+for path in (root / "docs").rglob("*"):
+    if not path.is_file() or "__pycache__" in path.parts:
+        continue
+    require("-" not in path.name, "Nonstandard hyphenated documentation/resource name: " + str(path.relative_to(root)))
+    if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"}:
+        require(re.fullmatch(r"[a-z][a-z0-9]*(?:_[a-z0-9]+)*\.[a-z0-9]+", path.name) is not None,
+                "Nonstandard visual asset name: " + str(path.relative_to(root)))
+        require(re.search(r"_\d+_(?:en|zh)(?:_|\.)", path.name) is None,
+                "Image sequence must follow language: " + str(path.relative_to(root)))
+for path in root.iterdir():
+    if path.is_file() and path.suffix in {".md", ".txt", ".py", ".png"}:
+        require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 for error in errors:
     print("ERROR:", error)
 if errors:

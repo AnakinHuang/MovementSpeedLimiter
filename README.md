@@ -52,18 +52,18 @@ That's why I created Movement Speed Limiter.
 
 <table>
 <tr><th>English</th><th>简体中文</th></tr>
-<tr><td><img src="docs/screenshots/demo_1_en.png" width="400" alt="Demonstration 1, English file"></td><td><img src="docs/screenshots/demo_1_zh.png" width="400" alt="实机演示 1，中文文件"></td></tr>
-<tr><td><img src="docs/screenshots/demo_2_en.png" width="400" alt="Demonstration 2, English file"></td><td><img src="docs/screenshots/demo_2_zh.png" width="400" alt="实机演示 2，中文文件"></td></tr>
-<tr><td><img src="docs/screenshots/demo_3_en.png" width="400" alt="Demonstration 3, English file"></td><td><img src="docs/screenshots/demo_3_zh.png" width="400" alt="实机演示 3，中文文件"></td></tr>
+<tr><td><img src="docs/screenshots/demo_en_1.png" width="400" alt="Demonstration 1, English file"></td><td><img src="docs/screenshots/demo_zh_1.png" width="400" alt="实机演示 1，中文文件"></td></tr>
+<tr><td><img src="docs/screenshots/demo_en_2.png" width="400" alt="Demonstration 2, English file"></td><td><img src="docs/screenshots/demo_zh_2.png" width="400" alt="实机演示 2，中文文件"></td></tr>
+<tr><td><img src="docs/screenshots/demo_en_3.png" width="400" alt="Demonstration 3, English file"></td><td><img src="docs/screenshots/demo_zh_3.png" width="400" alt="实机演示 3，中文文件"></td></tr>
 </table>
 
 ### ⚙️ Native configuration / 原生设置
 
 <table>
 <tr><th>Server Settings</th><th>Local Settings</th></tr>
-<tr><td><img src="docs/screenshots/server_settings_en.png" width="400" alt="English server settings"></td><td><img src="docs/screenshots/local_settings_en.png" width="400" alt="English local settings"></td></tr>
+<tr><td><img src="docs/screenshots/settings_server_en.png" width="400" alt="English server settings"></td><td><img src="docs/screenshots/settings_local_en.png" width="400" alt="English local settings"></td></tr>
 <tr><th>服务端设置</th><th>本地设置</th></tr>
-<tr><td><img src="docs/screenshots/server_settings_zh.png" width="400" alt="中文服务端设置"></td><td><img src="docs/screenshots/local_settings_zh.png" width="400" alt="中文本地设置"></td></tr>
+<tr><td><img src="docs/screenshots/settings_server_zh.png" width="400" alt="中文服务端设置"></td><td><img src="docs/screenshots/settings_local_zh.png" width="400" alt="中文本地设置"></td></tr>
 </table>
 
 Screenshots supplied by us show the accepted movement implementation. Server Settings selects the control mode; Local Settings controls personal adjustments in Local mode.
@@ -102,7 +102,7 @@ All players joining a multiplayer world must have the mod enabled and use the sa
 
 ## ⚡ How it works
 
-The mod applies an additive offset to `Player.moveSpeed`, adjusts native `jumpSpeedBoost`, `runAcceleration`, held-jump ticks and wing parameters using native hooks and a scoped jump-height detour. It does not directly override velocity, impose a hard cap or grant wings. New adjustments skip mounts; special flight mechanisms may bypass native hooks. Actual results depend on equipment, buffs, other mods and hook ordering. [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)'s jump-speed meter does not measure held-jump duration. See [technical review](docs/review-v2.0.1.md).
+The mod applies an additive offset to `Player.moveSpeed`, adjusts native `jumpSpeedBoost`, `runAcceleration`, held-jump ticks and wing parameters using native hooks and a scoped jump-height detour. It does not directly override velocity, impose a hard cap or grant wings. New adjustments skip mounts; special flight mechanisms may bypass native hooks. Actual results depend on equipment, buffs, other mods and hook ordering. [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)'s jump-speed meter does not measure held-jump duration. See [technical review](docs/review_v2.0.1.md).
 
 We passed all 27 final v2.0.1 release-candidate checks, including dedicated-server, reconnect, slot-reuse and controlled invalid-packet tests. We also completed the three-mod joint regression and tooltip validation. No noticeable new performance issue was observed in a large modpack; no independent benchmark is claimed. Universal mod compatibility is not guaranteed.
 

@@ -54,4 +54,4 @@ We report previous candidate gameplay, native UI and [Live Mod Config](https://s
 
 ## Historical status
 
-This file records development decisions and historical test plans. The final Movement Speed Limiter v2.0.1 candidate passed our reported 27/27 final acceptance; see [final review](review-v2.0.1.md) for the current status. Publication remains pending coordinated series integration.
+This file records development decisions and historical test plans. The final Movement Speed Limiter v2.0.1 candidate passed our reported 27/27 final acceptance; see [final review](review_v2.0.1.md) for the current status. Publication remains pending coordinated series integration.
