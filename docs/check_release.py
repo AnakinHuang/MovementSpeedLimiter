@@ -86,6 +86,8 @@ def keys(lang):
                     lang + ": missing section " + name + "/" + section)
     return result
 require(keys("en-US") == keys("zh-Hans"), "Localization keys/order differ")
+require({p.relative_to(root).as_posix() for p in (root / "Localization").rglob("*.hjson")} == {"Localization/Config/en-US_Mods.MovementSpeedLimiter.hjson", "Localization/Config/zh-Hans_Mods.MovementSpeedLimiter.hjson"}, "Exact native localization paths; review and back up obsolete duplicates")
+require(root.name == "MovementSpeedLimiter", "Source folder must be MovementSpeedLimiter")
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
 readme = read("README.md")
@@ -141,6 +143,9 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 statistics_ui = read("Common/UI/MovementStatisticsUIState.cs")
 require('new UIText(group, 0.95f) { TextColor = Color.White }' in statistics_ui and "heading.Height.Set(29, 0)" in statistics_ui and 'new UIText("", 0.78f)' in statistics_ui, "Shared statistics Section typography")
+standard_bytes = (root / "docs/development_standard.md").read_bytes()
+standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
+require(standard_hash == "5a2a41d26092d5ce31eb79520d2de456ce9835b0", "Canonical four-mod standard blob")
 for error in errors:
     print("ERROR:", error)
 if errors:
