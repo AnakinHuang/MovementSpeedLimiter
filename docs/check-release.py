@@ -39,6 +39,7 @@ for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.m
     require(pattern in build.get("buildIgnore", "").split(", "), "Missing exclusion " + pattern)
 for name in ("Client", "Server"):
     config = read("Common/MovementSpeed" + name + "Config.cs")
+    require("[BackgroundColor(32, 61, 57, 216)]" in config, name + ": native page theme")
     for attribute in ("[Range(-5f, 10f)]", "[Increment(0.1f)]", "[DefaultValue(0f)]"):
         require(config.count(attribute) == 6, name + ": expected six " + attribute)
     for field in ("Speed", "Acceleration", "JumpHeight", "JumpSpeed", "FlightHeight", "FlightSpeed"):

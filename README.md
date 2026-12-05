@@ -183,3 +183,9 @@ Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/s
 - 共享本地玩家运动快照，在跳跃上下文和翅膀 Hook 中采样，不可用数据明确标记。
 - 新增供后续 Live Mod Config 集成的可选版本化只读面板数据接口，保留原有标量接口。
 - 统一 C# 代码规范，避免仅修改诊断设置时重复发送运动同步包。
+
+### Native configuration theme / 原生设置主题
+
+The native config page uses the series teal palette, themed setting rows and sliders, and localized vanilla item section icons. Configuration values, permissions and behavior remain unchanged. LMC v3.0.0 can mirror the eligible sections and native presentation metadata.
+
+原生设置采用系列青绿主题、对应设置行及滑块颜色，并使用原生物品图标作为双语分区标识。不改变配置值、权限或功能；LMC v3.0.0 可同步可编辑分区及原生样式。
