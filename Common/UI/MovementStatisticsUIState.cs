@@ -121,7 +121,7 @@ internal sealed class MovementStatisticsUIState : UIState
 
     private void ChangeOpacity(int delta)
     {
-        layout.Opacity = Math.Clamp(layout.Opacity + delta, 20, 100);
+        layout.Opacity = Math.Clamp(layout.Opacity + delta, 10, 100);
         ApplyAppearance();
         layout.Save(owner);
     }

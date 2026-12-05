@@ -27,7 +27,7 @@ internal sealed class MovementStatisticsWindowLayout
                 {
                     layout.X = float.IsFinite(layout.X) ? Math.Clamp(layout.X, -1, 10000) : -1;
                     layout.Y = float.IsFinite(layout.Y) ? Math.Clamp(layout.Y, -1, 10000) : -1;
-                    layout.Opacity = Math.Clamp(layout.Opacity, 20, 100);
+                    layout.Opacity = Math.Clamp(layout.Opacity, 10, 100);
                     return layout;
                 }
             }
