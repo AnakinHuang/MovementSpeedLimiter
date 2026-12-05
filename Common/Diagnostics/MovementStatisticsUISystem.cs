@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
@@ -39,7 +40,17 @@ internal sealed class MovementStatisticsUISystem : ModSystem
         if (ui.CurrentState != null)
             Close();
         else
-            ui.SetState(new MovementStatisticsUIState(Mod, Close, () => ui.MousePosition));
+        {
+            try
+            {
+                ui.SetState(new MovementStatisticsUIState(Mod, Close, () => ui.MousePosition));
+            }
+            catch (Exception ex)
+            {
+                Mod.Logger.Warn($"Statistics window could not open: {ex.GetType().Name}");
+                Close();
+            }
+        }
     }
 
     private void Close()

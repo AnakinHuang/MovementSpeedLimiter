@@ -125,9 +125,11 @@ internal sealed class FloatAdjustmentInput : UIElement
     public override void LeftClick(UIMouseEvent evt)
     {
         base.LeftClick(evt);
-        if (focused)
+        if (focused || (Main.CurrentInputTextTakerOverride != null &&
+            !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)))
             return;
 
+        Main.CurrentInputTextTakerOverride = this;
         Main.clrInput();
         Main.inputTextEnter = false;
         Main.inputTextEscape = false;
@@ -138,6 +140,9 @@ internal sealed class FloatAdjustmentInput : UIElement
 
     public override void Update(GameTime gameTime)
     {
+        if (focused && (!Main.hasFocus || !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)))
+            Cancel();
+
         if (focused && Main.mouseLeft &&
             !ContainsPoint(new Vector2(Main.mouseX, Main.mouseY)))
             Commit();
@@ -158,8 +163,7 @@ internal sealed class FloatAdjustmentInput : UIElement
             if (Main.inputTextEscape)
             {
                 Main.inputTextEscape = false;
-                focused = false;
-                Refresh();
+                Cancel();
             }
             else if (Main.inputTextEnter)
             {
@@ -186,12 +190,31 @@ internal sealed class FloatAdjustmentInput : UIElement
             new Vector2(dimensions.X, dimensions.Y), Color.White, 0.85f);
     }
 
+    private void ReleaseFocus()
+    {
+        focused = false;
+        if (ReferenceEquals(Main.CurrentInputTextTakerOverride, this))
+            Main.CurrentInputTextTakerOverride = null;
+    }
+
+    private void Cancel()
+    {
+        ReleaseFocus();
+        Refresh();
+    }
+
+    public override void OnDeactivate()
+    {
+        Cancel();
+        base.OnDeactivate();
+    }
+
     internal void Commit()
     {
         if (!focused)
             return;
 
-        focused = false;
+        ReleaseFocus();
         if ((float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) ||
              float.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value)) &&
             float.IsFinite(value))

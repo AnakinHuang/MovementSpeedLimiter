@@ -6,6 +6,7 @@ using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.GameInput;
 using Terraria.ModLoader;
+using Terraria.ModLoader.UI;
 using Terraria.UI;
 using MovementSpeedLimiter.Common.Diagnostics;
 
@@ -23,7 +24,7 @@ internal sealed class MovementStatisticsUIState : UIState
     private UIList entries;
     private UIScrollbar scrollbar;
     private UIText opacityText;
-    private UITextPanel<string> lockButton;
+    private UIAutoScaleTextTextPanel<string> lockButton;
     private bool dragging;
     private Vector2 offset;
     private ulong lastRefresh;
@@ -46,7 +47,7 @@ internal sealed class MovementStatisticsUIState : UIState
         panel.SetPadding(8);
         Append(panel);
 
-        var title = new UITextPanel<string>(L("Title"), 0.85f);
+        var title = new UIAutoScaleTextTextPanel<string>(L("Title"), 0.85f);
         title.SetPadding(4);
         title.Width.Set(-40, 1);
         title.Height.Set(30, 0);
@@ -103,9 +104,9 @@ internal sealed class MovementStatisticsUIState : UIState
         Refresh();
     }
 
-    private UITextPanel<string> Button(string label, float left, float width, Action action, float top = 36)
+    private UIAutoScaleTextTextPanel<string> Button(string label, float left, float width, Action action, float top = 36)
     {
-        var button = new UITextPanel<string>(label, 0.75f);
+        var button = new UIAutoScaleTextTextPanel<string>(label, 0.75f);
         button.SetPadding(3);
         button.Left.Set(left, 0);
         button.Top.Set(top, 0);
@@ -125,25 +126,32 @@ internal sealed class MovementStatisticsUIState : UIState
 
     private void ApplyAppearance()
     {
-        panel.BackgroundColor = new Color(43, 61, 92) * (layout.Opacity / 100f);
+        panel.BackgroundColor = new Color(23, 34, 56) * (layout.Opacity / 100f);
         opacityText.SetText(layout.Opacity + "%");
         lockButton.SetText(L(layout.Locked ? "Unlock" : "Lock"));
     }
 
+    private Vector2 ViewSize()
+    {
+        var area = GetDimensions();
+        return new Vector2(area.Width > 0 ? area.Width : Main.screenWidth / Main.UIScale,
+            area.Height > 0 ? area.Height : Main.screenHeight / Main.UIScale);
+    }
+
     private void ApplyBounds()
     {
-        var viewport = GetDimensions();
-        float w = Math.Min(480, Math.Max(1, viewport.Width));
-        float h = Math.Min(520, Math.Max(1, viewport.Height));
-        layout.X = Math.Clamp(layout.X < 0 ? viewport.Width - w - 30 : layout.X, 0, Math.Max(0, viewport.Width - w));
-        layout.Y = Math.Clamp(layout.Y < 0 ? 100 : layout.Y, 0, Math.Max(0, viewport.Height - h));
+        Vector2 viewport = ViewSize();
+        float w = Math.Min(480, Math.Max(1, viewport.X));
+        float h = Math.Min(520, Math.Max(1, viewport.Y));
+        layout.X = Math.Clamp(layout.X < 0 ? viewport.X - w - 30 : layout.X, 0, Math.Max(0, viewport.X - w));
+        layout.Y = Math.Clamp(layout.Y < 0 ? 100 : layout.Y, 0, Math.Max(0, viewport.Y - h));
         panel.Left.Set(layout.X, 0);
         panel.Top.Set(layout.Y, 0);
         panel.Width.Set(w, 0);
         panel.Height.Set(h, 0);
         panel.Recalculate();
-        previousWidth = viewport.Width;
-        previousHeight = viewport.Height;
+        previousWidth = viewport.X;
+        previousHeight = viewport.Y;
     }
 
     private void EndDrag()
@@ -162,8 +170,8 @@ internal sealed class MovementStatisticsUIState : UIState
 
     public override void Update(GameTime gameTime)
     {
-        var viewport = GetDimensions();
-        if (viewport.Width != previousWidth || viewport.Height != previousHeight)
+        Vector2 viewport = ViewSize();
+        if (viewport.X != previousWidth || viewport.Y != previousHeight)
             ApplyBounds();
         if (dragging)
         {

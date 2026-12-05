@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using MovementSpeedLimiter.Common;
+using MovementSpeedLimiter.Common.Diagnostics;
 
 namespace MovementSpeedLimiter.Players;
 
@@ -23,7 +24,7 @@ public class MovementSpeedPlayer : ModPlayer
     internal MovementAdjustments GetAdjustments()
     {
         MovementSpeedServerConfig server = ModContent.GetInstance<MovementSpeedServerConfig>();
-        if (server.ControlMode == MovementSpeedControlMode.Server)
+        if (server.ControlMode != MovementSpeedControlMode.Local)
             return MovementAdjustments.From(server);
 
         if (Main.netMode == NetmodeID.Server)
@@ -81,5 +82,7 @@ public class MovementSpeedPlayer : ModPlayer
         float adjustment = GetAdjustments().Acceleration;
         if (adjustment != 0f && !Player.mount.Active)
             Player.runAcceleration *= MovementAdjustments.Factor(adjustment);
+        if (MovementDiagnostics.IsLocal(Player))
+            MovementDiagnostics.CaptureGrappling(Player.grapCount > 0);
     }
 }

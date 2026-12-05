@@ -8,7 +8,7 @@ using MovementSpeedLimiter.Common.Diagnostics;
 
 namespace MovementSpeedLimiter;
 
-public class MovementSpeedLimiterMod : Mod
+public sealed class MovementSpeedLimiterMod : Mod
 {
     internal static MovementSpeedLimiterMod Instance;
     private static MovementAdjustments? lastSent;
@@ -35,7 +35,7 @@ public class MovementSpeedLimiterMod : Mod
     internal static void SendLocalSettings(bool force = false)
     {
         if (Main.netMode != NetmodeID.MultiplayerClient ||
-            Main.gameMenu || Main.myPlayer < 0 || Main.myPlayer >= Main.maxPlayers || Instance == null)
+            (!force && Main.gameMenu) || Main.myPlayer < 0 || Main.myPlayer >= Main.maxPlayers || Instance == null)
             return;
 
         MovementAdjustments settings = MovementAdjustments.From(

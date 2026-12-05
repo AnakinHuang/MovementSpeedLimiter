@@ -151,10 +151,8 @@ Configs: {
 	}
 }
 
-Keybinds: {
-	PrintMovementStatistics.DisplayName: "输出运动属性统计"
-	ToggleMovementStatistics.DisplayName: "显示/隐藏实时运动属性统计"
-}
+Keybinds.PrintMovementStatistics.DisplayName: "输出运动属性统计"
+Keybinds.ToggleMovementStatistics.DisplayName: "显示/隐藏实时运动属性统计"
 
 Statistics: {
 	Title: "实时运动属性统计"

@@ -25,7 +25,7 @@ internal sealed class MovementDiagnostics : ModSystem
         internal float WingTime, WingSpeed, WingAcceleration;
         internal float AscentFalling, AscentRising, MaxCanAscend, MaxAscent, ConstantAscend;
         internal Vector2 Velocity;
-        internal bool Mounted, Wet, Grappling, Wings;
+        internal bool Mounted, Wet, Grappling, GrapplingValid, Wings;
     }
 
     private static Snapshot building, latest, lastLogged;
@@ -75,6 +75,16 @@ internal sealed class MovementDiagnostics : ModSystem
         building.ConstantAscend = constant;
     }
 
+    // Vanilla clears grapCount near the end of Player.Update. Observe it before
+    // horizontal movement instead of reporting the reset value.
+    internal static void CaptureGrappling(bool grappling)
+    {
+        if (!sampling)
+            return;
+        building.GrapplingValid = true;
+        building.Grappling = grappling;
+    }
+
     internal static void Complete(Player p)
     {
         sampling = false;
@@ -89,7 +99,8 @@ internal sealed class MovementDiagnostics : ModSystem
         }
 
         building.Valid = true;
-        building.Mode = ModContent.GetInstance<MovementSpeedServerConfig>().ControlMode;
+        building.Mode = ModContent.GetInstance<MovementSpeedServerConfig>().ControlMode == MovementSpeedControlMode.Local
+            ? MovementSpeedControlMode.Local : MovementSpeedControlMode.Server;
         building.Adjustments = p.GetModPlayer<MovementSpeedPlayer>().GetAdjustments();
         building.Speed = p.moveSpeed;
         building.MaxRun = p.maxRunSpeed;
@@ -108,7 +119,6 @@ internal sealed class MovementDiagnostics : ModSystem
         building.Velocity = p.velocity;
         building.Mounted = p.mount.Active;
         building.Wet = p.wet;
-        building.Grappling = p.grapCount > 0;
         building.Wings = p.wingsLogic > 0;
         latest = building;
 
@@ -120,7 +130,15 @@ internal sealed class MovementDiagnostics : ModSystem
         }
     }
 
-    internal static void CancelSample() => sampling = false;
+    internal static void CancelSample()
+    {
+        if (sampling)
+        {
+            latest = default;
+            cachedRows = null;
+        }
+        sampling = false;
+    }
 
     internal static string L(string key) =>
         Language.GetTextValue("Mods.MovementSpeedLimiter.Statistics." + key);
@@ -161,10 +179,13 @@ internal sealed class MovementDiagnostics : ModSystem
         lastLogged = latest;
         logged = true;
         var a = latest.Adjustments;
-        Chat(Mode(latest.Mode) + " | " + L("Adjustments") + ": " +
-            Number(a.Speed) + " / " + Number(a.Acceleration) + " / " +
-            Number(a.JumpHeight) + " / " + Number(a.JumpSpeed) + " / " +
-            Number(a.FlightHeight) + " / " + Number(a.FlightSpeed));
+        Chat(L("Mode") + ": " + Mode(latest.Mode));
+        Chat(L("SpeedAdjustment") + ": " + Number(a.Speed) + " | " +
+            L("AccelerationAdjustment") + ": " + Number(a.Acceleration) + " | " +
+            L("JumpHeightAdjustment") + ": " + Number(a.JumpHeight));
+        Chat(L("JumpSpeedAdjustment") + ": " + Number(a.JumpSpeed) + " | " +
+            L("FlightHeightAdjustment") + ": " + Number(a.FlightHeight) + " | " +
+            L("FlightSpeedAdjustment") + ": " + Number(a.FlightSpeed));
     }
 
     internal static void RequestPrint()
@@ -204,7 +225,7 @@ internal sealed class MovementDiagnostics : ModSystem
     // mutate the cached UI data. Formatting is throttled, not game simulation.
     internal static string[][] GetRows()
     {
-        if (Main.dedServ || Main.gameMenu || !latest.Valid)
+        if (Main.dedServ || Main.netMode == NetmodeID.Server || Main.gameMenu || !latest.Valid)
             return new[] { new[] { "status", L("State"), L("Status"), L("Unavailable"), "" } };
         ulong now = Main.GameUpdateCount;
         if (cachedRows == null || now - rowTick >= 6)
@@ -235,7 +256,7 @@ internal sealed class MovementDiagnostics : ModSystem
         Add("State", "Mode", Mode(s.Mode));
         Add("State", "Mounted", YesNo(s.Mounted));
         Add("State", "Wet", YesNo(s.Wet));
-        Add("State", "Grappling", YesNo(s.Grappling));
+        Add("State", "Grappling", s.GrapplingValid ? YesNo(s.Grappling) : L("Unavailable"));
         Add("State", "Wings", YesNo(s.Wings));
         Add("Motion", "VelocityX", Speed(s.Velocity.X));
         Add("Motion", "VelocityY", Speed(s.Velocity.Y));

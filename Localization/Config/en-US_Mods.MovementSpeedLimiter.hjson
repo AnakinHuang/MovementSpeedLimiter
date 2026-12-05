@@ -177,10 +177,8 @@ Configs: {
 	}
 }
 
-Keybinds: {
-	PrintMovementStatistics.DisplayName: "Print Movement Statistics"
-	ToggleMovementStatistics.DisplayName: "Toggle Movement Statistics"
-}
+Keybinds.PrintMovementStatistics.DisplayName: "Print Movement Statistics"
+Keybinds.ToggleMovementStatistics.DisplayName: "Toggle Movement Statistics"
 
 Statistics: {
 	Title: "Movement Statistics"
