@@ -5,10 +5,10 @@ Configs: {
 		DisplayName: Local Settings
 
 		Headers: {
-			GroundMovement: Ground movement
-			Jumping: Jumping
-			Flight: Flight
-			Diagnostics: Diagnostics
+			GroundMovement: "[i:54] Ground movement"
+			Jumping: "[i:53] Jumping"
+			Flight: "[i:493] Flight"
+			Diagnostics: "[i:395] Diagnostics"
 		}
 
 		DebugMode: {
@@ -94,10 +94,10 @@ Configs: {
 		DisplayName: Server Settings
 
 		Headers: {
-			General: General
-			GroundMovement: Ground movement
-			Jumping: Jumping
-			Flight: Flight
+			General: "[i:509] General"
+			GroundMovement: "[i:54] Ground movement"
+			Jumping: "[i:53] Jumping"
+			Flight: "[i:493] Flight"
 		}
 
 		ControlMode: {

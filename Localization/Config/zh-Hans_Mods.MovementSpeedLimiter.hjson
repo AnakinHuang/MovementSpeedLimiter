@@ -5,10 +5,10 @@ Configs: {
 		DisplayName: 本地设置
 
 		Headers: {
-			GroundMovement: 地面移动
-			Jumping: 跳跃
-			Flight: 飞行
-			Diagnostics: 调试诊断
+			GroundMovement: "[i:54] 地面移动"
+			Jumping: "[i:53] 跳跃"
+			Flight: "[i:493] 飞行"
+			Diagnostics: "[i:395] 调试诊断"
 		}
 
 		DebugMode: {
@@ -88,10 +88,10 @@ Configs: {
 		DisplayName: 服务端设置
 
 		Headers: {
-			General: 常规设置
-			GroundMovement: 地面移动
-			Jumping: 跳跃
-			Flight: 飞行
+			General: "[i:509] 常规设置"
+			GroundMovement: "[i:54] 地面移动"
+			Jumping: "[i:53] 跳跃"
+			Flight: "[i:493] 飞行"
 		}
 
 		ControlMode: {

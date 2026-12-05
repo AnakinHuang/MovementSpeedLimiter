@@ -7,6 +7,7 @@ using MovementSpeedLimiter.Common.UI;
 
 namespace MovementSpeedLimiter.Common;
 
+[BackgroundColor(32, 61, 57, 216)]
 public class MovementSpeedClientConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
@@ -16,12 +17,16 @@ public class MovementSpeedClientConfig : ModConfig
     [Range(-5f, 10f)]
     [Increment(0.1f)]
     [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
     public float SpeedAdjustment;
 
     [DefaultValue(0f)]
     [Range(-5f, 10f)]
     [Increment(0.1f)]
     [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
     public float AccelerationAdjustment;
 
     [Header("Jumping")]
@@ -29,12 +34,16 @@ public class MovementSpeedClientConfig : ModConfig
     [Range(-5f, 10f)]
     [Increment(0.1f)]
     [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
     public float JumpHeightAdjustment;
 
     [DefaultValue(0f)]
     [Range(-5f, 10f)]
     [Increment(0.1f)]
     [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
     public float JumpSpeedAdjustment;
 
     [Header("Flight")]
@@ -42,16 +51,21 @@ public class MovementSpeedClientConfig : ModConfig
     [Range(-5f, 10f)]
     [Increment(0.1f)]
     [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
     public float FlightHeightAdjustment;
 
     [DefaultValue(0f)]
     [Range(-5f, 10f)]
     [Increment(0.1f)]
     [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
     public float FlightSpeedAdjustment;
 
     [Header("Diagnostics")]
     [DefaultValue(false)]
+    [BackgroundColor(49, 89, 79, 224)]
     public bool DebugMode;
 
     public override void OnChanged()
