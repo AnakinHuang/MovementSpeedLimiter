@@ -143,8 +143,9 @@ internal sealed class MovementDiagnostics : ModSystem
     internal static string L(string key) =>
         Language.GetTextValue("Mods.MovementSpeedLimiter.Statistics." + key);
 
-    private static void Chat(string message) =>
-        Main.NewText("[MSL] " + message, new Color(110, 215, 180));
+    // Collection chat convention: identify each report/event once, not every line.
+    private static void Chat(string message, bool header = true) =>
+        Main.NewText(header ? "[MSL] " + message : message, new Color(110, 215, 180));
 
     private static string Number(float value, string format = "0.###") =>
         float.IsFinite(value) ? value.ToString(format, CultureInfo.InvariantCulture) : L("Unavailable");
@@ -164,7 +165,8 @@ internal sealed class MovementDiagnostics : ModSystem
             return;
         }
 
-        if (!debugWasEnabled)
+        bool justEnabled = !debugWasEnabled;
+        if (justEnabled)
         {
             Chat(L("DebugEnabled"));
             debugWasEnabled = true;
@@ -179,13 +181,13 @@ internal sealed class MovementDiagnostics : ModSystem
         lastLogged = latest;
         logged = true;
         var a = latest.Adjustments;
-        Chat(L("Mode") + ": " + Mode(latest.Mode));
+        Chat(L("Mode") + ": " + Mode(latest.Mode), header: !justEnabled);
         Chat(L("SpeedAdjustment") + ": " + Number(a.Speed) + " | " +
             L("AccelerationAdjustment") + ": " + Number(a.Acceleration) + " | " +
-            L("JumpHeightAdjustment") + ": " + Number(a.JumpHeight));
+            L("JumpHeightAdjustment") + ": " + Number(a.JumpHeight), header: false);
         Chat(L("JumpSpeedAdjustment") + ": " + Number(a.JumpSpeed) + " | " +
             L("FlightHeightAdjustment") + ": " + Number(a.FlightHeight) + " | " +
-            L("FlightSpeedAdjustment") + ": " + Number(a.FlightSpeed));
+            L("FlightSpeedAdjustment") + ": " + Number(a.FlightSpeed), header: false);
     }
 
     internal static void RequestPrint()
@@ -208,7 +210,7 @@ internal sealed class MovementDiagnostics : ModSystem
             if (group != row[1] || line.Length > 120)
             {
                 if (line.Length > 0)
-                    Chat(line.ToString());
+                    Chat(line.ToString(), header: false);
                 line.Clear();
                 group = row[1];
                 line.Append(group).Append(": ");
@@ -218,7 +220,7 @@ internal sealed class MovementDiagnostics : ModSystem
             line.Append(row[2]).Append(' ').Append(row[3]);
         }
         if (line.Length > 0)
-            Chat(line.ToString());
+            Chat(line.ToString(), header: false);
     }
 
     // Public Mod.Call returns fresh row arrays so an external consumer cannot
