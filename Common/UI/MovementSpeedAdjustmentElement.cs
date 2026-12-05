@@ -53,7 +53,7 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
 
         void AddStepButton(string label, float delta, float left)
         {
-            var button = new UITextPanel<string>(label, 0.8f);
+            var button = new StepButton(label == "+");
             button.SetPadding(0f);
             button.Left.Set(left, 1f);
             button.Top.Set(2f, 0f);

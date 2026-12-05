@@ -106,7 +106,9 @@ internal sealed class MovementStatisticsUIState : UIState
 
     private UIAutoScaleTextTextPanel<string> Button(string label, float left, float width, Action action, float top = 36)
     {
-        var button = new UIAutoScaleTextTextPanel<string>(label, 0.75f);
+        UIAutoScaleTextTextPanel<string> button = label is "+" or "-"
+            ? new StepButton(label == "+")
+            : new UIAutoScaleTextTextPanel<string>(label, 0.75f);
         button.SetPadding(3);
         button.Left.Set(left, 0);
         button.Top.Set(top, 0);
