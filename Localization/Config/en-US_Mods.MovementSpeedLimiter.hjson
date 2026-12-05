@@ -4,6 +4,13 @@ Configs: {
 	MovementSpeedClientConfig: {
 		DisplayName: Local Settings
 
+		Headers: {
+			GroundMovement: Ground movement
+			Jumping: Jumping
+			Flight: Flight
+			Diagnostics: Diagnostics
+		}
+
 		DebugMode: {
 			Label: Debug Mode
 			Tooltip:
@@ -85,6 +92,13 @@ Configs: {
 
 	MovementSpeedServerConfig: {
 		DisplayName: Server Settings
+
+		Headers: {
+			General: General
+			GroundMovement: Ground movement
+			Jumping: Jumping
+			Flight: Flight
+		}
 
 		ControlMode: {
 			Label: Configuration Mode

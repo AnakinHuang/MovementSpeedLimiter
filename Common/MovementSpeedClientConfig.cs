@@ -11,6 +11,7 @@ public class MovementSpeedClientConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
+    [Header("GroundMovement")]
     [DefaultValue(0f)]
     [Range(-5f, 10f)]
     [Increment(0.1f)]
@@ -23,6 +24,7 @@ public class MovementSpeedClientConfig : ModConfig
     [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
     public float AccelerationAdjustment;
 
+    [Header("Jumping")]
     [DefaultValue(0f)]
     [Range(-5f, 10f)]
     [Increment(0.1f)]
@@ -35,6 +37,7 @@ public class MovementSpeedClientConfig : ModConfig
     [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
     public float JumpSpeedAdjustment;
 
+    [Header("Flight")]
     [DefaultValue(0f)]
     [Range(-5f, 10f)]
     [Increment(0.1f)]
@@ -47,6 +50,7 @@ public class MovementSpeedClientConfig : ModConfig
     [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
     public float FlightSpeedAdjustment;
 
+    [Header("Diagnostics")]
     [DefaultValue(false)]
     public bool DebugMode;
 

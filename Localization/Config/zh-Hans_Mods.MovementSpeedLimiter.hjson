@@ -4,6 +4,13 @@ Configs: {
 	MovementSpeedClientConfig: {
 		DisplayName: 本地设置
 
+		Headers: {
+			GroundMovement: 地面移动
+			Jumping: 跳跃
+			Flight: 飞行
+			Diagnostics: 调试诊断
+		}
+
 		DebugMode: {
 			Label: 调试模式
 			Tooltip:
@@ -79,6 +86,13 @@ Configs: {
 
 	MovementSpeedServerConfig: {
 		DisplayName: 服务端设置
+
+		Headers: {
+			General: 常规设置
+			GroundMovement: 地面移动
+			Jumping: 跳跃
+			Flight: 飞行
+		}
 
 		ControlMode: {
 			Label: 配置模式
