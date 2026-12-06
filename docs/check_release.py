@@ -147,7 +147,7 @@ require('new UIText(group, 0.95f) { TextColor = Color.White }' in statistics_ui 
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
 require("heading.Top.Set(4, 0)" in statistics_ui and "section.Height.Set(33, 0)" in statistics_ui and "section.Append(heading)" in statistics_ui and "entries.Add(section)" in statistics_ui and "topInset" not in statistics_ui, "Uniform statistics Section inset")
-require(standard_hash == "37fc7ae164ad6515d01b0d15ca99adfaa8ba2d5f", "Canonical four-mod standard blob")
+require(standard_hash == "b48ab3500716f04b782880de1a80548c87d6a39a", "Canonical four-mod standard blob")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
