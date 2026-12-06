@@ -70,14 +70,15 @@ internal sealed class MovementStatisticsUIState : UIState
         opacityText.Top.Set(43, 0);
         panel.Append(opacityText);
         Button("+", 118, 30, () => ChangeOpacity(5));
-        lockButton = Button("", 155, 94, () =>
+        lockButton = Button("", 0, 94, () =>
         {
             EndDrag();
             layout.Locked = !layout.Locked;
             ApplyAppearance();
             layout.Save(owner);
         });
-        Button(L("Reset"), 255, 94, () =>
+        lockButton.Left.Set(-194, 1);
+        var resetLayout = Button(L("Reset"), 0, 94, () =>
         {
             dragging = false;
             layout.X = layout.Y = -1;
@@ -87,6 +88,8 @@ internal sealed class MovementStatisticsUIState : UIState
             ApplyAppearance();
             layout.Save(owner);
         });
+
+        resetLayout.Left.Set(-94, 1);
 
         entries = new UIList { ListPadding = 4, ManualSortMethod = _ => { } };
         entries.Top.Set(76, 0);
