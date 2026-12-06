@@ -146,7 +146,7 @@ require('new UIText(group, 0.95f) { TextColor = Color.White }' in statistics_ui 
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
 require("heading.Top.Set(4, 0)" in statistics_ui and "section.Height.Set(33, 0)" in statistics_ui and "section.Append(heading)" in statistics_ui and "entries.Add(section)" in statistics_ui and "topInset" not in statistics_ui, "Uniform statistics Section inset")
-require(standard_hash == "a2f4bf1926815c3754003230f83d708daa0df24e", "Canonical four-mod standard blob")
+require(standard_hash == "ecb968e408c598817eb3ccf31b0f901d04fcc832", "Canonical four-mod standard blob")
 for error in errors:
     print("ERROR:", error)
 if errors:
