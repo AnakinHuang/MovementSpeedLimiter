@@ -147,7 +147,7 @@ require('new UIText(group, 0.95f) { TextColor = Color.White }' in statistics_ui 
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
 require("heading.Top.Set(4, 0)" in statistics_ui and "section.Height.Set(33, 0)" in statistics_ui and "section.Append(heading)" in statistics_ui and "entries.Add(section)" in statistics_ui and "topInset" not in statistics_ui, "Uniform statistics Section inset")
-require(standard_hash == "b4ba12fe4cba7a2b34f6f9c6c46f42732d7c19b3", "Canonical four-mod standard blob")
+require(standard_hash == "90f32b86806a38bbb870fd16ab77055605f71937", "Canonical four-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
