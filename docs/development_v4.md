@@ -31,3 +31,7 @@ Publication failure opts out via best-effort unregister for the current content 
 ### IV-D accepted 2026-12-08; IV-D-r1 candidate
 
 Maintainer 32/32, 47/47 policy, 48/48 normalizer, strict 8/8 at ed14f9b001ef1f607eeda027e68fb5c7ab9253f8. Log confirms registration index 2 and 72 rows. Follow-up: native-size read-only rows, gold section bands and rich native hover, relaxed status capacity policy. Shared DS revision deferred until visual acceptance. No change to API rows, movement, packets or original icon. Native visibility with Quality of Terraria unhidden is not yet conclusively diagnosed.
+
+### IV-D-r1-r2 compatibility correction
+
+Maintainer reported 15/29 after pull, with 566/566 policy/normalizer cases and three builds reported successful; Strict HJSON not signed. Pre-pull QoT matrix 10/10 is baseline only. Source review identifies the added MovementStatusBuff.PostDraw override as incompatible with SBM's existing unreviewed-buff admission gate, even with DebugMode off. Remove the override and callback state, retain bounded membership-only evidence; static checker now rejects provider drawing overrides. Preserve presentation, capacity policy, APIs, localization and frozen SBM gate. Recovery pending targeted build/reload and visual/compatibility acceptance.

@@ -177,6 +177,9 @@ status_system = read("Common/Status/MovementStatusSystem.cs")
 require("Main.buffNoSave[Type] = true;" in status and "Main.buffNoTimeDisplay[Type] = true;" in status and
         "public override bool RightClick(int buffIndex)" in status and "return false;" in status,
         "Native status lifetime and cancellation veto")
+# SBM\'s frozen native admission rejects any ModBuff drawing override, even a passive one.
+require(not re.search(r"\boverride\s+\w+\s+(?:PreDraw|PostDraw)\s*\(", status) and
+        "ObserveNativeDraw" not in status_system, "Status provider inherits native drawing for SBM compatibility")
 require("public bool ShowStatusBuff = true;" in read("Common/MovementSpeedClientConfig.cs") and
         "ShowStatusBuff" not in read("Common/MovementSpeedServerConfig.cs"), "Local default-on status switch")
 require('sbm.Call("RegisterStatusBuffV1", Mod, buffType, true, 2, true)' in status_system and

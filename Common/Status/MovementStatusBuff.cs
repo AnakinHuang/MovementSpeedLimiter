@@ -1,6 +1,4 @@
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ModLoader;
 using MovementSpeedLimiter.Common.Diagnostics;
 
@@ -27,12 +25,8 @@ public sealed class MovementStatusBuff : ModBuff
             "[c/E3C989:" + MovementDiagnostics.L("StatusSource") + "]\n" + Mod.DisplayName;
     }
 
-    public override void PostDraw(SpriteBatch spriteBatch, int buffIndex, BuffDrawParams drawParams)
-    {
-        if (ModContent.GetInstance<MovementSpeedClientConfig>().DebugMode &&
-            MovementDiagnostics.TryLocalPlayer(out _))
-            ModContent.GetInstance<MovementStatusSystem>().ObserveNativeDraw(buffIndex, drawParams);
-    }
+    // Keep native drawing inherited: SBM rejects unreviewed PreDraw/PostDraw
+    // overrides even if they are passive diagnostics or disabled at runtime.
 
     public override bool RightClick(int buffIndex)
     {
