@@ -1,6 +1,6 @@
 # MSL public statistics and HUD V1
 
-IV-B candidate; target compilation and runtime validation pending.
+Accepted V1 development contract at IV-D-r1-r2 runtime f2653db9167d5b32bd76cba77678c8c03d147517. Maintainer accepted IV-D and r2; see final_global_audit.md. Core freeze does not authorize public release.
 
 | Call | Return |
 | --- | --- |
