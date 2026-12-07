@@ -261,4 +261,72 @@ Statistics: {
 	Lock: Lock
 	Unlock: Unlock
 	Reset: Reset layout
+	Survival: Survivability
+	CombatDamage: Class damage modifiers
+	CombatCrit: Class critical chance
+	CombatSpeed: Class attack speed
+	CombatPenetration: Class armor penetration
+	Summoning: Summoning
+	Utility: Utility and native states
+	Health: Life (current / max)
+	Mana: Mana (current / max)
+	Defense: Defense
+	DefenseFactor: Defense effectiveness
+	DamageReduction: Damage reduction (endurance)
+	LifeRegen: Life regeneration (nominal)
+	ManaRegen: Mana regeneration parameter
+	ManaCost: Mana cost multiplier
+	KnockbackImmune: Knockback immunity flag
+	FallDamageImmune: Fall damage immunity flag
+	MeleeDamage: Melee damage
+	RangedDamage: Ranged damage
+	MagicDamage: Magic damage
+	SummonDamage: Summon damage
+	MeleeCrit: Melee critical chance
+	RangedCrit: Ranged critical chance
+	MagicCrit: Magic critical chance
+	MeleeAttackSpeed: Melee attack speed
+	RangedAttackSpeed: Ranged attack speed
+	MagicAttackSpeed: Magic attack speed
+	WhipAttackSpeed: Whip attack speed
+	MeleeArmorPen: Melee armor penetration
+	RangedArmorPen: Ranged armor penetration
+	MagicArmorPen: Magic armor penetration
+	SummonArmorPen: Summon armor penetration
+	MinionSlots: Minion slots (used / max)
+	NativeMinionCount: Native minion count
+	SentryCapacity: Maximum sentries
+	Luck: Luck
+	FishingSkill: Fishing skill bonus
+	MiningTiming: Mining timing multiplier
+	TilePlacementTiming: Tile placement timing factor
+	WallPlacementTiming: Wall placement timing factor
+	ExtraBlockRange: Extra block placement range
+	Aggro: Aggro offset
+	NativeStealth: Native stealth field
+	Invisibility: Native invisibility flag
+	HealthTip: Current and effective maximum after equipment and Buffs.
+	DefenseTip: Native defense value at the end of the local player update.
+	DefenseEffectivenessTip: Native defense factor for incoming damage; not a damage reduction percentage.
+	EnduranceTip: Native endurance field; other hit modifiers may change actual damage.
+	LifeRegenTip: Nominal lifeRegen / 2 HP per second at 60 updates per second; not measured healing.
+	ManaRegenTip: Native manaRegen parameter, not measured mana restored per second.
+	ManaCostTip: Native mana cost multiplier; item-specific modifiers may differ.
+	NativeFlagTip: Observed native flag only; special modded mechanics may differ.
+	ClassDamageTip: Class modifier: (weapon base + Base) × multiplier + Flat. Excludes item and hit-specific effects.
+	ClassCritTip: Inherited class critical chance, before item and hit-specific modifiers.
+	ClassSpeedTip: Inherited class attack speed multiplier, not a weapon's actual use time.
+	ClassPenTip: Inherited class armor penetration, excluding item and hit-specific bonuses.
+	MinionSlotsTip: Native occupied slot value / capacity; fractional slots are possible.
+	MinionCountTip: Native numMinions counter; not a logical summon count or slot total.
+	SentryTip: Native maximum sentries; no active sentry scan is performed.
+	LuckTip: Native luck observation, not a universal probability bonus.
+	FishingSkillTip: Native fishingSkill bonus only; excludes pole, bait, environment and fishing hooks.
+	MiningTip: Native mining timing multiplier; lower normally means faster.
+	PlacementTip: Observed post-update native placement timing factor; not measured blocks per second.
+	BlockRangeTip: Extra block placement range, not total reach; item and base ranges excluded.
+	AggroTip: Native aggro offset, not a fixed targeting probability.
+	StealthTip: Native stealth field (1 = ordinary visibility baseline); not Calamity Rogue stealth.
+	DamageBase: Base
+	DamageFlat: Flat
 }

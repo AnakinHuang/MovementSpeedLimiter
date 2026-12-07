@@ -45,6 +45,26 @@ internal static class MovementStatisticsPolicy
     internal static string HudState(bool enabled, bool visible, bool suspended) =>
         !enabled ? "Disabled" : visible ? "Visible" : suspended ? "Suspended" : "Hidden";
 
+    internal static bool NeedsRowsRefresh(bool cached, ulong last, ulong now, bool sameCulture,
+        bool cachedFresh, bool currentFresh) =>
+        !cached || RefreshDue(last, now) || !sameCulture || cachedFresh != currentFresh;
+
+    // Keep extreme finite modded values bounded for the 128-character V1 value field.
+    internal static string FiniteText(float value, bool signed = false) => value.ToString(
+        Math.Abs(value) >= 1e9f ? (signed ? "+0.###E+0;-0.###E+0;0" : "0.###E+0") :
+        (signed ? "+0.###;-0.###;0" : "0.###"), CultureInfo.InvariantCulture);
+
+    internal static string DamageText(float additive, float multiplicative, float basis, float flat,
+        string baseLabel, string flatLabel, string unavailable)
+    {
+        float percent = additive * multiplicative * 100f;
+        if (!float.IsFinite(percent) || !float.IsFinite(basis) || !float.IsFinite(flat)) return unavailable;
+        string result = FiniteText(percent) + "%";
+        if (basis != 0f) result += " | " + baseLabel + " " + FiniteText(basis, true);
+        if (flat != 0f) result += " | " + flatLabel + " " + FiniteText(flat, true);
+        return result;
+    }
+
     internal static string[][] CopyRows(string[][] rows)
     {
         var copy = new string[rows.Length][];
@@ -52,4 +72,30 @@ internal static class MovementStatisticsPolicy
             copy[i] = (string[])rows[i].Clone();
         return copy;
     }
+}
+
+// A short demand lease prevents idle class-inheritance queries. No timers,
+// background work, or draw-time sampling. Reset with world/sample lifecycle.
+internal struct StatisticsDemand
+{
+    private bool requested, captured;
+    private ulong requestTick, sampleTick;
+
+    internal void Request(ulong now)
+    {
+        requested = true;
+        requestTick = now;
+    }
+
+    internal bool ShouldCapture(ulong now, bool force) =>
+        force || (requested && now >= requestTick && now - requestTick <= 12UL &&
+            (!captured || MovementStatisticsPolicy.RefreshDue(sampleTick, now)));
+
+    internal void Captured(ulong now)
+    {
+        captured = true;
+        sampleTick = now;
+    }
+
+    internal bool Fresh(ulong now) => captured && now >= sampleTick && now - sampleTick <= 6UL;
 }

@@ -36,6 +36,7 @@ internal sealed class MovementDiagnostics : ModSystem
     private static string[][] cachedRows;
     private static ulong rowTick, sampleTick;
     private static string rowCulture;
+    private static bool cachedPlayerSampleFresh;
 
     internal static bool IsLocal(Player player) =>
         !Main.dedServ && Main.netMode != NetmodeID.Server && !Main.gameMenu &&
@@ -104,6 +105,7 @@ internal sealed class MovementDiagnostics : ModSystem
         {
             latest = default;
             cachedRows = null;
+            PlayerStatistics.Invalidate();
             if (pendingPrint)
                 Chat(L("Unavailable"));
             pendingPrint = false;
@@ -134,6 +136,8 @@ internal sealed class MovementDiagnostics : ModSystem
         building.Wings = p.wingsLogic > 0;
         latest = building;
         sampleTick = Main.GameUpdateCount;
+        if (PlayerStatistics.Observe(p, sampleTick, pendingPrint))
+            cachedRows = null;
 
         UpdateDebug();
         if (pendingPrint)
@@ -149,6 +153,7 @@ internal sealed class MovementDiagnostics : ModSystem
         {
             latest = default;
             cachedRows = null;
+            PlayerStatistics.Invalidate();
         }
         sampling = false;
     }
@@ -221,7 +226,11 @@ internal sealed class MovementDiagnostics : ModSystem
 
     private static void Print()
     {
-        string[][] rows = BuildRows();
+        cachedRows = BuildRows();
+        rowTick = Main.GameUpdateCount;
+        rowCulture = Language.ActiveCulture.Name;
+        cachedPlayerSampleFresh = PlayerStatistics.HasFresh(rowTick);
+        string[][] rows = cachedRows;
         string title = L("Title");
         Chat(title);
         string group = null;
@@ -238,7 +247,7 @@ internal sealed class MovementDiagnostics : ModSystem
             Main.NewText(line, Color.White);
             text.Append('\n').Append(line);
         }
-        MovementSpeedLimiterMod.Instance?.Logger.Info("[MSL][STATISTICS] schema=IV-A-v1 mvid=" +
+        MovementSpeedLimiterMod.Instance?.Logger.Info("[MSL][STATISTICS] schema=IV-B-v1 mvid=" +
             typeof(MovementDiagnostics).Module.ModuleVersionId + " rows=" + rows.Length + "\n" + text);
     }
 
@@ -251,12 +260,16 @@ internal sealed class MovementDiagnostics : ModSystem
             return legacyUnavailable
                 ? new[] { new[] { "status", L("State"), L("Status"), L("Unavailable"), "" } }
                 : Array.Empty<string[]>();
+        PlayerStatistics.Request(now);
         string culture = Language.ActiveCulture.Name;
-        if (cachedRows == null || MovementStatisticsPolicy.RefreshDue(rowTick, now) || rowCulture != culture)
+        bool playerSampleFresh = PlayerStatistics.HasFresh(now);
+        if (MovementStatisticsPolicy.NeedsRowsRefresh(cachedRows != null, rowTick, now,
+            rowCulture == culture, cachedPlayerSampleFresh, playerSampleFresh))
         {
             cachedRows = BuildRows();
             rowTick = now;
             rowCulture = culture;
+            cachedPlayerSampleFresh = playerSampleFresh;
         }
         return MovementStatisticsPolicy.CopyRows(cachedRows);
     }
@@ -264,7 +277,7 @@ internal sealed class MovementDiagnostics : ModSystem
     private static string[][] BuildRows()
     {
         var s = latest;
-        var rows = new List<string[]>();
+        var rows = new List<string[]>(72);
         void Add(string group, string key, string value, string tip = "") =>
             rows.Add(new[] { group + "." + key, L(group), L(key), value, tip.Length == 0 ? "" : L(tip) });
         string F(float v) => Number(v);
@@ -310,6 +323,7 @@ internal sealed class MovementDiagnostics : ModSystem
         Add("Adjustments", "JumpSpeedAdjustment", Adjustment(s.Adjustments.JumpSpeed));
         Add("Adjustments", "FlightHeightAdjustment", Adjustment(s.Adjustments.FlightHeight));
         Add("Adjustments", "FlightSpeedAdjustment", Adjustment(s.Adjustments.FlightSpeed));
+        PlayerStatistics.AppendRows(Add, Main.GameUpdateCount);
         return rows.ToArray();
     }
 
@@ -320,6 +334,8 @@ internal sealed class MovementDiagnostics : ModSystem
         cachedRows = null;
         rowTick = sampleTick = lastLog = lastPrint = 0;
         rowCulture = null;
+        cachedPlayerSampleFresh = false;
+        PlayerStatistics.Reset();
         MovementSpeedLimiterMod.ResetLocalSync();
     }
 

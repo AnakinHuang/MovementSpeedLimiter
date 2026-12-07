@@ -32,3 +32,32 @@ Check("nested copies", original[0][3] == "value" && !ReferenceEquals(original[0]
 Check("empty copy", MovementStatisticsPolicy.CopyRows(Array.Empty<string[]>()).Length == 0);
 Console.WriteLine($"MSL statistics policy: {passed}/15 PASS");
 if (passed != 15) throw new Exception("Unexpected case count");
+
+passed = 0;
+var demand = new StatisticsDemand();
+Check("no idle capture", !demand.ShouldCapture(100, false) && !demand.Fresh(100));
+demand.Request(100);
+Check("first request", demand.ShouldCapture(100, false));
+demand.Captured(100);
+Check("six tick capture", !demand.ShouldCapture(105, false) && demand.ShouldCapture(106, false));
+Check("sample freshness", demand.Fresh(106) && !demand.Fresh(107) && !demand.Fresh(99));
+Check("lease expiry", demand.ShouldCapture(112, false) && !demand.ShouldCapture(113, false));
+Check("print forces capture", demand.ShouldCapture(200, true));
+demand = default;
+Check("world reset", !demand.ShouldCapture(0, false) && !demand.Fresh(0));
+demand.Request(100);
+demand.Captured(100);
+Check("clock reversal", !demand.ShouldCapture(99, false) && !demand.Fresh(99));
+string D(float a, float m, float basis, float flat) =>
+    MovementStatisticsPolicy.DamageText(a, m, basis, flat, "Base", "Flat", "N/A");
+Check("damage default", D(1, 1, 0, 0) == "100%");
+Check("damage multiplier", D(1.5f, 2, 0, 0) == "300%");
+Check("damage base flat", D(1.5f, 1, 2, -3) == "150% | Base +2 | Flat -3");
+Check("damage invalid", D(float.NaN, 1, 0, 0) == "N/A" && D(1, 1, 0, float.PositiveInfinity) == "N/A");
+Check("damage overflow", D(float.MaxValue, 2, 0, 0) == "N/A");
+Check("bounded large damage", D(1e10f, 1, 1e30f, -1e30f).Length < 128);
+Check("expired cache invalidated", MovementStatisticsPolicy.NeedsRowsRefresh(true, 105, 107, true, true, false));
+Check("first valid cache invalidated", MovementStatisticsPolicy.NeedsRowsRefresh(true, 100, 101, true, false, true));
+Check("unchanged fresh cache", !MovementStatisticsPolicy.NeedsRowsRefresh(true, 100, 101, true, true, true));
+Console.WriteLine($"MSL expanded statistics policy: {passed}/17 PASS");
+if (passed != 17) throw new Exception("Unexpected expansion case count");

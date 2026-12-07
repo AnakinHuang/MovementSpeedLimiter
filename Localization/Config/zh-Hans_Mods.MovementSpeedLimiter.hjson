@@ -237,4 +237,72 @@ Statistics: {
 	Lock: 锁定
 	Unlock: 解锁
 	Reset: 重置布局
+	Survival: 生存属性
+	CombatDamage: 职业伤害修正
+	CombatCrit: 职业暴击率
+	CombatSpeed: 职业攻击速度
+	CombatPenetration: 职业护甲穿透
+	Summoning: 召唤属性
+	Utility: 实用属性与原生状态
+	Health: 生命值（当前 / 最大）
+	Mana: 魔力值（当前 / 最大）
+	Defense: 防御
+	DefenseFactor: 防御效能
+	DamageReduction: 伤害减免（endurance）
+	LifeRegen: 生命恢复（理论值）
+	ManaRegen: 魔力恢复参数
+	ManaCost: 魔力消耗倍率
+	KnockbackImmune: 免疫击退标志
+	FallDamageImmune: 免疫摔落伤害标志
+	MeleeDamage: 近战伤害
+	RangedDamage: 远程伤害
+	MagicDamage: 魔法伤害
+	SummonDamage: 召唤伤害
+	MeleeCrit: 近战暴击率
+	RangedCrit: 远程暴击率
+	MagicCrit: 魔法暴击率
+	MeleeAttackSpeed: 近战攻击速度
+	RangedAttackSpeed: 远程攻击速度
+	MagicAttackSpeed: 魔法攻击速度
+	WhipAttackSpeed: 鞭类攻击速度
+	MeleeArmorPen: 近战护甲穿透
+	RangedArmorPen: 远程护甲穿透
+	MagicArmorPen: 魔法护甲穿透
+	SummonArmorPen: 召唤护甲穿透
+	MinionSlots: 召唤栏位（已用 / 最大）
+	NativeMinionCount: 原生召唤物计数
+	SentryCapacity: 哨兵上限
+	Luck: 幸运值
+	FishingSkill: 渔力加成
+	MiningTiming: 挖掘时间倍率
+	TilePlacementTiming: 方块放置时间系数
+	WallPlacementTiming: 墙壁放置时间系数
+	ExtraBlockRange: 额外方块放置距离
+	Aggro: 仇恨偏移
+	NativeStealth: 原生潜行参数
+	Invisibility: 原生隐身标志
+	HealthTip: 装备与 Buff 生效后的当前值及最大值。
+	DefenseTip: 本地玩家更新结束时的原生防御值。
+	DefenseEffectivenessTip: 原生防御对伤害的折算系数，并非伤害减免百分比。
+	EnduranceTip: 原生伤害减免参数；其他受击修正可能改变实际伤害。
+	LifeRegenTip: 按每秒 60 次更新折算 lifeRegen / 2；并非实测回血速度。
+	ManaRegenTip: 原生 manaRegen 参数，并非实测每秒回蓝量。
+	ManaCostTip: 原生魔力消耗倍率；具体物品可能另有修正。
+	NativeFlagTip: 仅表示原生状态标志；模组特殊机制可能不同。
+	ClassDamageTip: 职业修正公式：（武器基础伤害 + 基础加成）× 倍率 + 固定加成。未计入物品及命中特殊效果。
+	ClassCritTip: 含继承加成的职业暴击率，未计入物品与命中特殊修正。
+	ClassSpeedTip: 含继承加成的职业攻速倍率，并非武器实际使用时间。
+	ClassPenTip: 含继承加成的职业护甲穿透，未计入物品及命中特殊加成。
+	MinionSlotsTip: 原生已占用栏位 / 容量；允许小数栏位。
+	MinionCountTip: 原生 numMinions 计数；并非逻辑召唤物数量或栏位总数。
+	SentryTip: 原生哨兵上限；不额外扫描当前哨兵实体。
+	LuckTip: 原生幸运值，并非通用概率加成。
+	FishingSkillTip: 仅原生 fishingSkill 加成；不包含鱼竿、鱼饵、环境及钓鱼 Hook。
+	MiningTip: 原生挖掘时间倍率；通常越低越快。
+	PlacementTip: 更新结束时的原生放置时间系数；并非实测每秒放置量。
+	BlockRangeTip: 额外方块放置距离，并非总距离；不包含物品及基础距离。
+	AggroTip: 原生仇恨偏移量，并非固定被选中概率。
+	StealthTip: 原生 stealth 参数（1 为普通可见性基准）；不是灾厄盗贼潜行值。
+	DamageBase: 基础加成
+	DamageFlat: 固定加成
 }

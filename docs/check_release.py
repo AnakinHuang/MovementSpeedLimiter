@@ -150,6 +150,26 @@ standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0
 require("heading.Top.Set(4, 0)" in statistics_ui and "section.Height.Set(33, 0)" in statistics_ui and "section.Append(heading)" in statistics_ui and "entries.Add(section)" in statistics_ui and "topInset" not in statistics_ui, "Uniform statistics Section inset")
 require(standard_hash == "f2d19a2ce4c8c4535fdad926f89921391e346b05", "Canonical four-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
+# IV-B: keep the original row IDs in the original order; expanded rows use the same schema.
+movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
+player_statistics = read("Common/Diagnostics/PlayerStatistics.cs")
+legacy_rows = re.findall(r'\bAdd\("([^"]+)", "([^"]+)"', movement_statistics)
+extra_rows = re.findall(r'\badd\("([^"]+)", "([^"]+)"', player_statistics)
+all_rows = legacy_rows + extra_rows
+require(len(legacy_rows) == 35 and len(extra_rows) == 37 and len(set(all_rows)) == 72,
+        "Statistics unique stable row catalog")
+require("PlayerStatistics.AppendRows(Add, Main.GameUpdateCount)" in movement_statistics and
+        "PlayerStatistics.Observe(p, sampleTick, pendingPrint)" in movement_statistics and
+        "PlayerStatistics.Request(now)" in movement_statistics, "Shared demand-based statistics path")
+require("GetFishingConditions(" not in player_statistics and "GetWeaponDamage(" not in player_statistics,
+        "No extra fishing or weapon hook probes")
+for lang in ("en-US", "zh-Hans"):
+    loc_keys = set(keys(lang))
+    for group, field in all_rows:
+        require("Statistics." + group in loc_keys and "Statistics." + field in loc_keys,
+                lang + ": missing statistics row " + group + "." + field)
+    for tip in re.findall(r'\badd\("[^"]+", "[^"]+", .*?, "([^"]+)"\);', player_statistics):
+        require("Statistics." + tip in loc_keys, lang + ": missing statistics tooltip " + tip)
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):

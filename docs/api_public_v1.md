@@ -1,6 +1,6 @@
 # MSL public statistics and HUD V1
 
-IV-A candidate; target compilation and runtime validation pending.
+IV-B candidate; target compilation and runtime validation pending.
 
 | Call | Return |
 | --- | --- |
@@ -11,4 +11,5 @@ IV-A candidate; target compilation and runtime validation pending.
 | GetHudSurfaceIdsV1 | fresh string[] containing Statistics |
 | GetHudStateV1, string surfaceId | Unavailable, Hidden, Suspended or Visible; unknown ID null |
 
-Exact arity and case-sensitive IDs. Unknown/malformed calls null. No game or configuration mutation. Game thread, local alive player, fresh completed sample; rows have stable ID, localized section, label, formatted value and tooltip. Existing 35 row IDs and relative order unchanged. Each returned row is a fresh copy, six-tick formatted cache with culture invalidation. Visible requires recent actual committed draw and current context, not merely an open UI state. Window is not a gameplay setting; no fake Disabled state or StatusBuff surface until implemented. Retain unbound keybind IDs, saved layout path and legacy LMC registration. No public command to open another mod's window. Domain numeric API, extra observations and status consumer addressed in later scoped commits.
+Exact arity and case-sensitive IDs. Unknown/malformed calls null. No game or configuration mutation. Game thread, local alive player, fresh completed sample; rows have stable ID, localized section, label, formatted value and tooltip. Existing 35 row IDs and relative order unchanged. Each returned row is a fresh copy, six-tick formatted cache with culture invalidation. Visible requires recent actual committed draw and current context, not merely an open UI state. Window is not a gameplay setting; no fake Disabled state or StatusBuff surface until implemented. Retain unbound keybind IDs, saved layout path and legacy LMC registration. No public command to open another mod's window. IV-B appends 37 read-only player observations (72 total) to both aliases; existing 35 IDs and order unchanged. New sections: Survival, CombatDamage, CombatCrit, CombatSpeed, CombatPenetration, Summoning, Utility. Requesting either API leases demand for 12 update ticks; the optional sample is captured after the next completed local Player.Update and no faster than every six ticks (explicit print can force capture). First query or expired/unavailable optional sample retains stable rows with localized N/A. Legacy base sample unavailable behavior is unchanged. An optional sampling exception disables the expansion until world reset and logs once; base movement remains available. No new numeric domain API in this candidate; use the documented display schema rather than parsing values. Native status consumer follows IV-C.
+Optional sample freshness is tracked separately from formatted rows; expiration or first availability invalidates that cache even within its six-tick interval. Large finite numeric observations use scientific notation.
