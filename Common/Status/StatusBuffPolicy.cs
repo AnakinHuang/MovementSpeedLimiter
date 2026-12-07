@@ -2,8 +2,8 @@ namespace MovementSpeedLimiter.Common.Status;
 
 internal enum StatusBuffAction { None, Add, Refresh, Remove }
 
-// Native capacity policy: reserve one free slot at insertion and relinquish
-// our slot under pressure. Never use the policy to evict another Buff.
+// Native capacity policy: allow the last free slot, never force insertion
+// into a full array. An existing status follows native overflow rules.
 internal static class StatusBuffPolicy
 {
     internal const int Duration = 180;
@@ -15,10 +15,10 @@ internal static class StatusBuffPolicy
     {
         if (ownIndex >= 0)
         {
-            if (!enabled || !alive || free <= 0) return StatusBuffAction.Remove;
+            if (!enabled || !alive) return StatusBuffAction.Remove;
             return timeLeft <= RefreshThreshold ? StatusBuffAction.Refresh : StatusBuffAction.None;
         }
-        return enabled && alive && free >= 2 && retryDue ? StatusBuffAction.Add : StatusBuffAction.None;
+        return enabled && alive && free >= 1 && retryDue ? StatusBuffAction.Add : StatusBuffAction.None;
     }
 
     internal static bool Due(bool attempted, ulong last, ulong now, ulong interval) =>

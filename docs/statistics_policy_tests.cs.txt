@@ -69,13 +69,13 @@ StatusBuffAction Decide(bool enabled, bool alive, int own, int free, int time = 
 Check("status absent disabled", Decide(false, true, -1, 5) == StatusBuffAction.None);
 Check("status dead", Decide(true, false, -1, 5) == StatusBuffAction.None);
 Check("status full", Decide(true, true, -1, 0) == StatusBuffAction.None);
-Check("status preserve last free slot", Decide(true, true, -1, 1) == StatusBuffAction.None);
+Check("status may use last free slot", Decide(true, true, -1, 1) == StatusBuffAction.Add);
 Check("status add", Decide(true, true, -1, 2) == StatusBuffAction.Add);
 Check("status bounded retry", Decide(true, true, -1, 2, due: false) == StatusBuffAction.None);
 Check("status disable removes own", Decide(false, true, 3, 5) == StatusBuffAction.Remove);
 Check("status death removes own", Decide(true, false, 3, 5) == StatusBuffAction.Remove);
-Check("status yields at full capacity", Decide(true, true, 3, 0, 1) == StatusBuffAction.Remove);
-Check("status stable with reserve", Decide(true, true, 3, 1) == StatusBuffAction.None);
+Check("status remains at full capacity", Decide(true, true, 3, 0, 1) == StatusBuffAction.Refresh);
+Check("status stable at full capacity", Decide(true, true, 3, 0) == StatusBuffAction.None);
 Check("status refresh threshold", Decide(true, true, 3, 1, 61) == StatusBuffAction.None &&
     Decide(true, true, 3, 1, 60) == StatusBuffAction.Refresh);
 Check("status first publish", StatusBuffPolicy.Due(false, 0, 0, StatusBuffPolicy.PublishTicks));

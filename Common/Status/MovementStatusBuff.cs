@@ -1,4 +1,6 @@
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ModLoader;
 using MovementSpeedLimiter.Common.Diagnostics;
 
@@ -20,7 +22,16 @@ public sealed class MovementStatusBuff : ModBuff
     public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare)
     {
         if (!MovementDiagnostics.TryLocalPlayer(out _)) return;
-        tip = MovementDiagnostics.StatusSummary() + "\n" + tip;
+        tip = "[c/6ED7B4:" + MovementDiagnostics.L("Title") + "]\n" +
+            MovementDiagnostics.StatusSummary() + "\n" + tip + "\n" +
+            "[c/E3C989:" + MovementDiagnostics.L("StatusSource") + "]\n" + Mod.DisplayName;
+    }
+
+    public override void PostDraw(SpriteBatch spriteBatch, int buffIndex, BuffDrawParams drawParams)
+    {
+        if (ModContent.GetInstance<MovementSpeedClientConfig>().DebugMode &&
+            MovementDiagnostics.TryLocalPlayer(out _))
+            ModContent.GetInstance<MovementStatusSystem>().ObserveNativeDraw(buffIndex, drawParams);
     }
 
     public override bool RightClick(int buffIndex)

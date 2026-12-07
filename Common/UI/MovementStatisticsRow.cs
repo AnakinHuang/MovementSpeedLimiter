@@ -10,16 +10,16 @@ namespace MovementSpeedLimiter.Common.UI;
 
 internal sealed class MovementStatisticsRow : UIElement
 {
-    private readonly UIText name = new("", .78f) { IgnoresMouseInteraction = true };
-    private readonly UIText value = new("", .78f) { IgnoresMouseInteraction = true, TextColor = new Color(179, 231, 213) };
+    private readonly UIText name = new("", 1f) { IgnoresMouseInteraction = true };
+    private readonly UIText value = new("", 1f) { IgnoresMouseInteraction = true, TextColor = new Color(179, 231, 213) };
     private string label = "", formatted = "", tip = "";
     private float lastWidth = -1;
 
     internal MovementStatisticsRow()
     {
         Width.Set(0, 1);
-        Height.Set(44, 0);
-        value.Top.Set(21, 0);
+        Height.Set(54, 0);
+        value.Top.Set(27, 0);
         Append(name);
         Append(value);
     }
@@ -34,7 +34,7 @@ internal sealed class MovementStatisticsRow : UIElement
     private void RefreshText()
     {
         lastWidth = GetInnerDimensions().Width;
-        float width = Math.Max(1, lastWidth / .78f);
+        float width = Math.Max(1, lastWidth);
         float Measure(string text) => FontAssets.MouseText.Value.MeasureString(text).X;
         name.SetText(MovementStatisticsPolicy.FitText(label, width, Measure));
         value.SetText(MovementStatisticsPolicy.FitText(formatted, width, Measure));
@@ -46,8 +46,10 @@ internal sealed class MovementStatisticsRow : UIElement
         if (lastWidth != GetInnerDimensions().Width) RefreshText();
     }
 
+    private static string Plain(string text) => text.Replace('[', '［').Replace(']', '］');
+
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
-        if (IsMouseHovering) HudTooltipText.Show(label + ": " + formatted + "\n" + tip);
+        if (IsMouseHovering) HudTooltipText.Show("[c/E3C989:" + Plain(label) + "]\n" + Plain(formatted) + (string.IsNullOrEmpty(tip) ? "" : "\n" + Plain(tip)));
     }
 }

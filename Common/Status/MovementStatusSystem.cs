@@ -1,5 +1,7 @@
 using System;
 using Terraria;
+using Terraria.DataStructures;
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 using MovementSpeedLimiter.Common.Diagnostics;
@@ -13,7 +15,11 @@ internal sealed class MovementStatusSystem : ModSystem
     private Mod sbm;
     private int buffType;
     private bool registered, addAttempted, published, panelWasOpen, wasEnabled;
-    private ulong lastAdd, lastPublish;
+    private ulong lastAdd, lastPublish, lastEvidence;
+    private bool evidenceSeen, callbackSeen;
+    private int callbackSlot;
+    private Vector2 callbackPosition;
+    private Rectangle callbackHitbox;
 
     public override void PostSetupContent()
     {
@@ -85,6 +91,10 @@ internal sealed class MovementStatusSystem : ModSystem
                 break;
         }
 
+        if (ModContent.GetInstance<MovementSpeedClientConfig>().DebugMode)
+            ReportEvidence(now, enabled, own, free);
+        else evidenceSeen = callbackSeen = false;
+
         if (!enabled || p.dead || own < 0 || own >= length ||
             p.buffType[own] != buffType || p.buffTime[own] <= 0)
         {
@@ -92,6 +102,28 @@ internal sealed class MovementStatusSystem : ModSystem
             return;
         }
         Publish(now);
+    }
+
+    // Passive callback evidence, not a committed visibility assertion.
+    // No position changes, draw replacement or input interception.
+    internal void ObserveNativeDraw(int slot, BuffDrawParams draw)
+    {
+        callbackSeen = true;
+        callbackSlot = slot;
+        callbackPosition = draw.Position;
+        callbackHitbox = draw.MouseRectangle;
+    }
+
+    private void ReportEvidence(ulong now, bool enabled, int own, int free)
+    {
+        if (evidenceSeen && now >= lastEvidence && now - lastEvidence < 120UL) return;
+        string callback = callbackSeen
+            ? $"slot={callbackSlot} position={callbackPosition} hitbox={callbackHitbox}"
+            : "not-observed";
+        Mod.Logger.Info($"[MSL][STATUS][OBS] enabled={enabled} present={own >= 0} slot={own} freeBefore={free} inventory={Main.playerInventory} screen={Main.screenWidth}x{Main.screenHeight} uiScale={Main.UIScale} nativeCallback={callback}");
+        evidenceSeen = true;
+        lastEvidence = now;
+        callbackSeen = false;
     }
 
     private void Publish(ulong now)
@@ -157,7 +189,11 @@ internal sealed class MovementStatusSystem : ModSystem
     {
         ResetPanel();
         addAttempted = wasEnabled = false;
-        lastAdd = 0;
+        lastAdd = lastEvidence = 0;
+        evidenceSeen = callbackSeen = false;
+        callbackSlot = -1;
+        callbackPosition = default;
+        callbackHitbox = default;
     }
 
     public override void OnWorldLoad() => ResetWorld();

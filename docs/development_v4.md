@@ -27,3 +27,7 @@ Expired optional data invalidates formatted cache immediately on query, includin
 
 Implemented native status lifetime and optional frozen SBM V1 consumer; see status_buff_consumer.md for decisions and limits. Added 15 pure status-policy cases (47 total MSL policy cases). Existing movement logic, packets, SBM, LMC and OTC remain unchanged. Native asset copied from exact root icon_small blob; no image editing. IV-D combined target gate next.
 Publication failure opts out via best-effort unregister for the current content load; explicit native window access remains usable even if foreign cleanup fails.
+
+### IV-D accepted 2026-12-08; IV-D-r1 candidate
+
+Maintainer 32/32, 47/47 policy, 48/48 normalizer, strict 8/8 at ed14f9b001ef1f607eeda027e68fb5c7ab9253f8. Log confirms registration index 2 and 72 rows. Follow-up: native-size read-only rows, gold section bands and rich native hover, relaxed status capacity policy. Shared DS revision deferred until visual acceptance. No change to API rows, movement, packets or original icon. Native visibility with Quality of Terraria unhidden is not yet conclusively diagnosed.

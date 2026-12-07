@@ -89,7 +89,7 @@ Configs: {
 			Tooltip:
 				'''
 				以状态 Buff 显示本地 MSL 统计快捷入口。
-				原生 Buff 栏位满载时让出自身栏位。
+				占用一个原生栏位；栏位已满时不会强制添加。
 				右键查看详细统计。
 				'''
 		}
@@ -316,11 +316,12 @@ Statistics: {
 	StealthTip: 原生 stealth 参数（1 为普通可见性基准）；不是灾厄盗贼潜行值。
 	DamageBase: 基础加成
 	DamageFlat: 固定加成
+	StatusSource: 所属模组
 }
 
 Buffs: {
 	MovementStatusBuff: {
-		DisplayName: 移动速度限制器
+		DisplayName: "[c/6ED7B4:移动速度][c/E3C989:限制器]"
 		Description: 右键查看详细统计。
 	}
 }

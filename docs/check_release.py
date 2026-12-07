@@ -144,10 +144,11 @@ for path in root.iterdir():
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 statistics_ui = read("Common/UI/MovementStatisticsUIState.cs")
 statistics_row = read("Common/UI/MovementStatisticsRow.cs")
-require('new UIText(group, 0.95f) { TextColor = Color.White }' in statistics_ui and "heading.Height.Set(29, 0)" in statistics_ui and 'new("", .78f)' in statistics_row, "Shared statistics Section typography")
+section = read("Common/UI/ReadOnlySection.cs")
+require("new ReadOnlySection(group)" in statistics_ui and 'new("", 1f)' in statistics_row and "Height.Set(54, 0)" in statistics_row and "Height.Set(34, 0)" in section, "Read-only section band and native-size text")
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require("heading.Top.Set(4, 0)" in statistics_ui and "section.Height.Set(33, 0)" in statistics_ui and "section.Append(heading)" in statistics_ui and "entries.Add(section)" in statistics_ui and "topInset" not in statistics_ui, "Uniform statistics Section inset")
+require("heading.Top.Set(4, 0)" in section and "heading.Left.Set(8, 0)" in section and "Append(heading)" in section, "Read-only section inset")
 require(standard_hash == "f2d19a2ce4c8c4535fdad926f89921391e346b05", "Canonical four-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B: keep the original row IDs in the original order; expanded rows use the same schema.

@@ -95,7 +95,7 @@ Configs: {
 			Tooltip:
 				'''
 				Show the local MSL statistics shortcut as a status Buff.
-				It yields its own slot when native Buff capacity is full.
+				Uses one native slot; cannot add when all slots are occupied.
 				Right-click for detailed statistics.
 				'''
 		}
@@ -340,11 +340,12 @@ Statistics: {
 	StealthTip: Native stealth field (1 = ordinary visibility baseline); not Calamity Rogue stealth.
 	DamageBase: Base
 	DamageFlat: Flat
+	StatusSource: Source Mod
 }
 
 Buffs: {
 	MovementStatusBuff: {
-		DisplayName: Movement Speed Limiter
+		DisplayName: "[c/6ED7B4:Movement Speed] [c/E3C989:Limiter]"
 		Description: Right-click to view detailed statistics.
 	}
 }

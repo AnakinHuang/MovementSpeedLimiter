@@ -284,9 +284,13 @@ internal sealed class MovementDiagnostics : ModSystem
             !MovementStatisticsPolicy.Recent(latest.Valid, sampleTick, Main.GameUpdateCount))
             return L("Unavailable");
         var s = latest;
-        return L("Mode") + ": " + Mode(s.Mode) + "\n" +
-            L("MoveSpeed") + ": " + Number(s.Speed * 100f, "0.0") + "%\n" +
-            L("WingTime") + ": " + Number(s.WingTime) + " / " + Number(s.WingMax) + " t";
+        string Line(string key, string value) => "[c/E3C989:" + L(key) + ":] " + value;
+        return Line("Mode", Mode(s.Mode)) + "\n" +
+            Line("MoveSpeed", Number(s.Speed * 100f, "0.0") + "%") + "\n" +
+            Line("MaxRun", Number(s.MaxRun) + " px/t") + "\n" +
+            Line("RunAcceleration", Number(s.Acceleration)) + "\n" +
+            Line("JumpBoost", Number(s.JumpBoost) + " px/t") + "\n" +
+            Line("WingTime", Number(s.WingTime) + " / " + Number(s.WingMax) + " t");
     }
 
     private static string[][] BuildRows()
