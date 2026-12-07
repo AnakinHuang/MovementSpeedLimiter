@@ -18,6 +18,9 @@ internal sealed class MovementStatusSystem : ModSystem
     private ulong lastAdd, lastPublish, lastEvidence;
     private bool evidenceSeen, callbackSeen;
     private int callbackSlot;
+    private ulong callbackTick;
+    private bool callbackInventory;
+    private float callbackUIScale;
     private Vector2 callbackPosition;
     private Rectangle callbackHitbox;
 
@@ -92,7 +95,8 @@ internal sealed class MovementStatusSystem : ModSystem
         }
 
         if (ModContent.GetInstance<MovementSpeedClientConfig>().DebugMode)
-            ReportEvidence(now, enabled, own, free);
+            ReportEvidence(now, enabled, !p.dead, own, free, length,
+                own >= 0 && own < length ? p.buffTime[own] : 0, action);
         else evidenceSeen = callbackSeen = false;
 
         if (!enabled || p.dead || own < 0 || own >= length ||
@@ -110,17 +114,21 @@ internal sealed class MovementStatusSystem : ModSystem
     {
         callbackSeen = true;
         callbackSlot = slot;
+        callbackTick = Main.GameUpdateCount;
+        callbackInventory = Main.playerInventory;
+        callbackUIScale = Main.UIScale;
         callbackPosition = draw.Position;
         callbackHitbox = draw.MouseRectangle;
     }
 
-    private void ReportEvidence(ulong now, bool enabled, int own, int free)
+    private void ReportEvidence(ulong now, bool enabled, bool alive, int own, int free,
+        int capacity, int timeAfter, StatusBuffAction action)
     {
         if (evidenceSeen && now >= lastEvidence && now - lastEvidence < 120UL) return;
         string callback = callbackSeen
-            ? $"slot={callbackSlot} position={callbackPosition} hitbox={callbackHitbox}"
+            ? $"slot={callbackSlot} tick={callbackTick} inventory={callbackInventory} uiScale={callbackUIScale} position={callbackPosition} hitbox={callbackHitbox}"
             : "not-observed";
-        Mod.Logger.Info($"[MSL][STATUS][OBS] enabled={enabled} present={own >= 0} slot={own} freeBefore={free} inventory={Main.playerInventory} screen={Main.screenWidth}x{Main.screenHeight} uiScale={Main.UIScale} nativeCallback={callback}");
+        Mod.Logger.Info($"[MSL][STATUS][OBS] tick={now} enabled={enabled} alive={alive} capacity={capacity} usedBefore={capacity - free} freeBefore={free} action={action} present={own >= 0 && timeAfter > 0} slot={own} timeAfter={timeAfter} inventory={Main.playerInventory} screen={Main.screenWidth}x{Main.screenHeight} uiScale={Main.UIScale} nativeCallback={callback}");
         evidenceSeen = true;
         lastEvidence = now;
         callbackSeen = false;
@@ -192,6 +200,9 @@ internal sealed class MovementStatusSystem : ModSystem
         lastAdd = lastEvidence = 0;
         evidenceSeen = callbackSeen = false;
         callbackSlot = -1;
+        callbackTick = 0;
+        callbackInventory = false;
+        callbackUIScale = 0;
         callbackPosition = default;
         callbackHitbox = default;
     }
