@@ -9,6 +9,7 @@ Configs: {
 			Jumping: "[i:53] Jumping"
 			Flight: "[i:493] Flight"
 			Diagnostics: "[i:395] Diagnostics"
+			StatusDisplay: "[i:395] Status display"
 		}
 
 		DebugMode: {
@@ -86,6 +87,16 @@ Configs: {
 				Positive x uses 1 + x;
 				negative x uses 1 / (1 - x);
 				0 is unchanged.
+				'''
+		}
+
+		ShowStatusBuff: {
+			Label: Show Status Buff
+			Tooltip:
+				'''
+				Show the local MSL statistics shortcut as a status Buff.
+				It yields its own slot when native Buff capacity is full.
+				Right-click for detailed statistics.
 				'''
 		}
 	}
@@ -329,4 +340,11 @@ Statistics: {
 	StealthTip: Native stealth field (1 = ordinary visibility baseline); not Calamity Rogue stealth.
 	DamageBase: Base
 	DamageFlat: Flat
+}
+
+Buffs: {
+	MovementStatusBuff: {
+		DisplayName: Movement Speed Limiter
+		Description: Right-click to view detailed statistics.
+	}
 }

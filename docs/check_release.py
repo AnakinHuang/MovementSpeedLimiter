@@ -47,7 +47,7 @@ require((root / ".gitattributes").is_file() and "* text=auto eol=lf" in read(".g
 for name in ("Client", "Server"):
     config = read("Common/MovementSpeed" + name + "Config.cs")
     require("[BackgroundColor(32, 61, 57, 216)]" in config, name + ": native page theme")
-    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == 7 and config.count("[SliderColor(110, 215, 180)]") == 6, name + ": row and slider theme")
+    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == (8 if name == "Client" else 7) and config.count("[SliderColor(110, 215, 180)]") == 6, name + ": row and slider theme")
     for attribute in ("[Range(-5f, 10f)]", "[Increment(0.1f)]", "[DefaultValue(0f)]"):
         require(config.count(attribute) == 6, name + ": expected six " + attribute)
     for field in ("Speed", "Acceleration", "JumpHeight", "JumpSpeed", "FlightHeight", "FlightSpeed"):
@@ -80,7 +80,7 @@ def keys(lang):
             result.append(".".join(stack + [key]))
     require(not stack and not multiline, lang + ": unclosed group/string")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for name, sections in (("Client", ("GroundMovement", "Jumping", "Flight", "Diagnostics")),
+    for name, sections in (("Client", ("GroundMovement", "Jumping", "Flight", "Diagnostics", "StatusDisplay")),
                            ("Server", ("General", "GroundMovement", "Jumping", "Flight"))):
         for section in sections:
             require("Configs.MovementSpeed" + name + "Config.Headers." + section in result,
@@ -170,6 +170,26 @@ for lang in ("en-US", "zh-Hans"):
                 lang + ": missing statistics row " + group + "." + field)
     for tip in re.findall(r'\badd\("[^"]+", "[^"]+", .*?, "([^"]+)"\);', player_statistics):
         require("Statistics." + tip in loc_keys, lang + ": missing statistics tooltip " + tip)
+# Native status icon and optional consumer: protect scope and source asset identity.
+status = read("Common/Status/MovementStatusBuff.cs")
+status_system = read("Common/Status/MovementStatusSystem.cs")
+require("Main.buffNoSave[Type] = true;" in status and "Main.buffNoTimeDisplay[Type] = true;" in status and
+        "public override bool RightClick(int buffIndex)" in status and "return false;" in status,
+        "Native status lifetime and cancellation veto")
+require("public bool ShowStatusBuff = true;" in read("Common/MovementSpeedClientConfig.cs") and
+        "ShowStatusBuff" not in read("Common/MovementSpeedServerConfig.cs"), "Local default-on status switch")
+require('sbm.Call("RegisterStatusBuffV1", Mod, buffType, true, 2, true)' in status_system and
+        "IsStatusBuffPanelOpenV1" in status_system and "PublishStatusBuffRowsV1" in status_system,
+        "Optional status provider registration and gated publication")
+require(png_size("Common/Status/MovementStatusBuff.png") == (30, 30) and
+        (root / "Common/Status/MovementStatusBuff.png").read_bytes() == (root / "icon_small.png").read_bytes(),
+        "Native status uses exact small icon")
+for lang in ("en-US", "zh-Hans"):
+    k = set(keys(lang))
+    require({"Configs.MovementSpeedClientConfig.ShowStatusBuff.Label",
+             "Configs.MovementSpeedClientConfig.ShowStatusBuff.Tooltip",
+             "Buffs.MovementStatusBuff.DisplayName", "Buffs.MovementStatusBuff.Description"} <= k,
+            lang + ": status localization")
 # Shared canonical localization lint (read-only, never rewrite translations).
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):

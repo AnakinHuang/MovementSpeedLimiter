@@ -172,7 +172,9 @@ internal sealed class MovementDiagnostics : ModSystem
     }
 
     private static string Number(float value, string format = "0.###") =>
-        float.IsFinite(value) ? value.ToString(format, CultureInfo.InvariantCulture) : L("Unavailable");
+        float.IsFinite(value) ? (Math.Abs(value) >= 1e9f
+            ? MovementStatisticsPolicy.FiniteText(value, format.StartsWith("+", StringComparison.Ordinal))
+            : value.ToString(format, CultureInfo.InvariantCulture)) : L("Unavailable");
 
     private static string YesNo(bool value) => L(value ? "Yes" : "No");
     private static string Mode(MovementSpeedControlMode value) =>
@@ -272,6 +274,19 @@ internal sealed class MovementDiagnostics : ModSystem
             cachedPlayerSampleFresh = playerSampleFresh;
         }
         return MovementStatisticsPolicy.CopyRows(cachedRows);
+    }
+
+    // Native hover is a compact view of the same movement sample; it does
+    // not request the expanded catalog or allocate public row arrays.
+    internal static string StatusSummary()
+    {
+        if (!TryLocalPlayer(out _) ||
+            !MovementStatisticsPolicy.Recent(latest.Valid, sampleTick, Main.GameUpdateCount))
+            return L("Unavailable");
+        var s = latest;
+        return L("Mode") + ": " + Mode(s.Mode) + "\n" +
+            L("MoveSpeed") + ": " + Number(s.Speed * 100f, "0.0") + "%\n" +
+            L("WingTime") + ": " + Number(s.WingTime) + " / " + Number(s.WingMax) + " t";
     }
 
     private static string[][] BuildRows()

@@ -68,6 +68,11 @@ public class MovementSpeedClientConfig : ModConfig
     [BackgroundColor(49, 89, 79, 224)]
     public bool DebugMode;
 
+    [Header("StatusDisplay")]
+    [DefaultValue(true)]
+    [BackgroundColor(49, 89, 79, 224)]
+    public bool ShowStatusBuff = true;
+
     public override void OnChanged()
     {
         if (Main.netMode == NetmodeID.MultiplayerClient)

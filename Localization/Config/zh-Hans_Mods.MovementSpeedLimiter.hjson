@@ -9,6 +9,7 @@ Configs: {
 			Jumping: "[i:53] 跳跃"
 			Flight: "[i:493] 飞行"
 			Diagnostics: "[i:395] 调试诊断"
+			StatusDisplay: "[i:395] 状态显示"
 		}
 
 		DebugMode: {
@@ -80,6 +81,16 @@ Configs: {
 				特殊飞行机制可能不受影响。
 				正数 x 使用 1 + x，
 				负数 x 使用 1 / (1 - x)，0 不调整。
+				'''
+		}
+
+		ShowStatusBuff: {
+			Label: 显示状态 Buff
+			Tooltip:
+				'''
+				以状态 Buff 显示本地 MSL 统计快捷入口。
+				原生 Buff 栏位满载时让出自身栏位。
+				右键查看详细统计。
 				'''
 		}
 	}
@@ -305,4 +316,11 @@ Statistics: {
 	StealthTip: 原生 stealth 参数（1 为普通可见性基准）；不是灾厄盗贼潜行值。
 	DamageBase: 基础加成
 	DamageFlat: 固定加成
+}
+
+Buffs: {
+	MovementStatusBuff: {
+		DisplayName: 移动速度限制器
+		Description: 右键查看详细统计。
+	}
 }
