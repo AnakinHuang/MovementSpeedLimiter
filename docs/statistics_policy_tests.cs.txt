@@ -1,0 +1,34 @@
+using System;
+using MovementSpeedLimiter.Common.UI;
+
+int passed = 0;
+void Check(string name, bool ok)
+{
+    if (!ok) throw new Exception(name);
+    passed++;
+}
+Check("recent same tick", MovementStatisticsPolicy.Recent(true, 10, 10));
+Check("recent boundary", MovementStatisticsPolicy.Recent(true, 10, 12));
+Check("stale", !MovementStatisticsPolicy.Recent(true, 10, 13));
+Check("clock reset", !MovementStatisticsPolicy.Recent(true, 10, 9));
+Check("never committed", !MovementStatisticsPolicy.Recent(false, 10, 10));
+Check("refresh cadence", !MovementStatisticsPolicy.RefreshDue(10, 15) && MovementStatisticsPolicy.RefreshDue(10, 16));
+Check("refresh reset", MovementStatisticsPolicy.RefreshDue(10, 9));
+Check("states", MovementStatisticsPolicy.HudState(true, true, false) == "Visible" &&
+    MovementStatisticsPolicy.HudState(true, false, true) == "Suspended" &&
+    MovementStatisticsPolicy.HudState(true, false, false) == "Hidden" &&
+    MovementStatisticsPolicy.HudState(false, true, false) == "Disabled");
+Check("viewport", MovementStatisticsPolicy.Fits(380, 200) && !MovementStatisticsPolicy.Fits(379, 200) &&
+    !MovementStatisticsPolicy.Fits(float.NaN, 520));
+var b = MovementStatisticsPolicy.Bounds(800, 600, -1, -1);
+Check("default bounds", b == (290f, 80f, 480f, 520f));
+Check("opacity", MovementStatisticsPolicy.Opacity(5) == 10 && MovementStatisticsPolicy.Opacity(105) == 100);
+Check("text fit", MovementStatisticsPolicy.FitText("abcdef", 5, s => s.Length) == "ab...");
+Check("text full", MovementStatisticsPolicy.FitText("abc", 5, s => s.Length) == "abc");
+var original = new[] { new[] { "id", "section", "label", "value", "" } };
+var clone = MovementStatisticsPolicy.CopyRows(original);
+clone[0][3] = "changed";
+Check("nested copies", original[0][3] == "value" && !ReferenceEquals(original[0], clone[0]));
+Check("empty copy", MovementStatisticsPolicy.CopyRows(Array.Empty<string[]>()).Length == 0);
+Console.WriteLine($"MSL statistics policy: {passed}/15 PASS");
+if (passed != 15) throw new Exception("Unexpected case count");

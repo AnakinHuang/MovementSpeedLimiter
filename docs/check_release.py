@@ -143,7 +143,8 @@ for path in root.iterdir():
     if path.is_file() and path.suffix in {".md", ".txt", ".py", ".png"}:
         require("-" not in path.name, "Nonstandard hyphenated root file: " + path.name)
 statistics_ui = read("Common/UI/MovementStatisticsUIState.cs")
-require('new UIText(group, 0.95f) { TextColor = Color.White }' in statistics_ui and "heading.Height.Set(29, 0)" in statistics_ui and 'new UIText("", 0.78f)' in statistics_ui, "Shared statistics Section typography")
+statistics_row = read("Common/UI/MovementStatisticsRow.cs")
+require('new UIText(group, 0.95f) { TextColor = Color.White }' in statistics_ui and "heading.Height.Set(29, 0)" in statistics_ui and 'new("", .78f)' in statistics_row, "Shared statistics Section typography")
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
 require("heading.Top.Set(4, 0)" in statistics_ui and "section.Height.Set(33, 0)" in statistics_ui and "section.Append(heading)" in statistics_ui and "entries.Add(section)" in statistics_ui and "topInset" not in statistics_ui, "Uniform statistics Section inset")

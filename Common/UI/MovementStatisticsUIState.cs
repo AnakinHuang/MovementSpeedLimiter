@@ -14,12 +14,14 @@ namespace MovementSpeedLimiter.Common.UI;
 
 internal sealed class MovementStatisticsUIState : UIState
 {
-    private readonly Mod owner;
+    private readonly Mod modOwner;
     private readonly Action close;
     private readonly Func<Vector2> pointer;
     private readonly MovementStatisticsWindowLayout layout;
-    private readonly List<UIText> values = new();
+    private readonly List<MovementStatisticsRow> values = new();
     private readonly List<string> ids = new();
+    private readonly List<string> sections = new();
+    private string cultureName;
     private UIPanel panel;
     private UIList entries;
     private UIScrollbar scrollbar;
@@ -28,16 +30,19 @@ internal sealed class MovementStatisticsUIState : UIState
     private bool dragging;
     private Vector2 offset;
     private ulong lastRefresh;
+    private UIAutoScaleTextTextPanel<string> titleButton, resetButton;
     private float previousWidth = -1, previousHeight = -1;
 
-    internal MovementStatisticsUIState(Mod owner, Action close, Func<Vector2> pointer)
+    internal MovementStatisticsUIState(Mod modOwner, Action close, Func<Vector2> pointer)
     {
-        this.owner = owner;
+        this.modOwner = modOwner;
         this.close = close;
         this.pointer = pointer;
-        layout = MovementStatisticsWindowLayout.Load(owner);
+        layout = MovementStatisticsWindowLayout.Load(modOwner);
     }
 
+    internal bool FitsViewport => MovementStatisticsPolicy.Fits(Main.screenWidth / Math.Max(.1f, Main.UIScale),
+        Main.screenHeight / Math.Max(.1f, Main.UIScale));
     internal bool OwnsPointer => panel != null && (dragging || panel.ContainsPoint(pointer()));
     private static string L(string key) => MovementDiagnostics.L(key);
 
@@ -47,7 +52,7 @@ internal sealed class MovementStatisticsUIState : UIState
         panel.SetPadding(8);
         Append(panel);
 
-        var title = new UIAutoScaleTextTextPanel<string>(L("Title"), 1f) { TextColor = new Color(110, 215, 180) };
+        var title = titleButton = new UIAutoScaleTextTextPanel<string>(L("Title"), 1f) { TextColor = new Color(110, 215, 180) };
         title.SetPadding(3);
         title.Width.Set(-40, 1);
         title.Height.Set(30, 0);
@@ -75,10 +80,10 @@ internal sealed class MovementStatisticsUIState : UIState
             EndDrag();
             layout.Locked = !layout.Locked;
             ApplyAppearance();
-            layout.Save(owner);
+            layout.Save(modOwner);
         });
         lockButton.Left.Set(-194, 1);
-        var resetLayout = Button(L("Reset"), 0, 94, () =>
+        var resetLayout = resetButton = Button(L("Reset"), 0, 94, () =>
         {
             dragging = false;
             layout.X = layout.Y = -1;
@@ -86,7 +91,7 @@ internal sealed class MovementStatisticsUIState : UIState
             layout.Locked = false;
             ApplyBounds();
             ApplyAppearance();
-            layout.Save(owner);
+            layout.Save(modOwner);
         });
 
         resetLayout.Left.Set(-94, 1);
@@ -104,6 +109,7 @@ internal sealed class MovementStatisticsUIState : UIState
         entries.SetScrollbar(scrollbar);
         ApplyAppearance();
         ApplyBounds();
+        lastRefresh = Main.GameUpdateCount;
         Refresh();
     }
 
@@ -124,9 +130,9 @@ internal sealed class MovementStatisticsUIState : UIState
 
     private void ChangeOpacity(int delta)
     {
-        layout.Opacity = Math.Clamp(layout.Opacity + delta, 10, 100);
+        layout.Opacity = MovementStatisticsPolicy.Opacity(layout.Opacity + delta);
         ApplyAppearance();
-        layout.Save(owner);
+        layout.Save(modOwner);
     }
 
     private void ApplyAppearance()
@@ -138,18 +144,17 @@ internal sealed class MovementStatisticsUIState : UIState
 
     private Vector2 ViewSize()
     {
-        var area = GetDimensions();
-        return new Vector2(area.Width > 0 ? area.Width : Main.screenWidth / Main.UIScale,
-            area.Height > 0 ? area.Height : Main.screenHeight / Main.UIScale);
+        float scale = Math.Max(.1f, Main.UIScale);
+        return new Vector2(Main.screenWidth / scale, Main.screenHeight / scale);
     }
 
     private void ApplyBounds()
     {
         Vector2 viewport = ViewSize();
-        float w = Math.Min(480, Math.Max(1, viewport.X));
-        float h = Math.Min(520, Math.Max(1, viewport.Y));
-        layout.X = Math.Clamp(layout.X < 0 ? viewport.X - w - 30 : layout.X, 0, Math.Max(0, viewport.X - w));
-        layout.Y = Math.Clamp(layout.Y < 0 ? 100 : layout.Y, 0, Math.Max(0, viewport.Y - h));
+        var bounds = MovementStatisticsPolicy.Bounds(viewport.X, viewport.Y, layout.X, layout.Y);
+        float w = bounds.Width, h = bounds.Height;
+        layout.X = bounds.X;
+        layout.Y = bounds.Y;
         panel.Left.Set(layout.X, 0);
         panel.Top.Set(layout.Y, 0);
         panel.Width.Set(w, 0);
@@ -164,14 +169,16 @@ internal sealed class MovementStatisticsUIState : UIState
         if (!dragging)
             return;
         dragging = false;
-        layout.Save(owner);
+        layout.Save(modOwner);
     }
 
     internal void Persist()
     {
         dragging = false;
-        layout.Save(owner);
+        layout.Save(modOwner);
     }
+
+    internal void Suspend() => EndDrag();
 
     public override void Update(GameTime gameTime)
     {
@@ -197,7 +204,7 @@ internal sealed class MovementStatisticsUIState : UIState
         }
 
         ulong now = Main.GameUpdateCount;
-        if (now - lastRefresh >= 6)
+        if (MovementStatisticsPolicy.RefreshDue(lastRefresh, now) || cultureName != Terraria.Localization.Language.ActiveCulture.Name)
         {
             lastRefresh = now;
             Refresh();
@@ -208,10 +215,19 @@ internal sealed class MovementStatisticsUIState : UIState
     private void Refresh()
     {
         string[][] rows = MovementDiagnostics.GetRows();
-        bool rebuild = rows.Length != ids.Count;
+        string culture = Terraria.Localization.Language.ActiveCulture.Name;
+        bool cultureChanged = culture != cultureName;
+        if (cultureChanged)
+        {
+            cultureName = culture;
+            titleButton.SetText(L("Title"));
+            resetButton.SetText(L("Reset"));
+            ApplyAppearance();
+        }
+        bool rebuild = cultureChanged || rows.Length != ids.Count;
         if (!rebuild)
             for (int i = 0; i < rows.Length; i++)
-                if (rows[i][0] != ids[i])
+                if (rows[i][0] != ids[i] || rows[i][1] != sections[i])
                 {
                     rebuild = true;
                     break;
@@ -221,6 +237,7 @@ internal sealed class MovementStatisticsUIState : UIState
             entries.Clear();
             values.Clear();
             ids.Clear();
+            sections.Clear();
             string group = null;
             foreach (string[] row in rows)
             {
@@ -236,14 +253,14 @@ internal sealed class MovementStatisticsUIState : UIState
                     section.Append(heading);
                     entries.Add(section);
                 }
-                var text = new UIText("", 0.78f) { TextColor = new Color(179, 231, 213) };
-                text.Height.Set(21, 0);
+                var text = new MovementStatisticsRow();
                 entries.Add(text);
                 values.Add(text);
                 ids.Add(row[0]);
+                sections.Add(row[1]);
             }
         }
         for (int i = 0; i < rows.Length; i++)
-            values[i].SetText(rows[i][2] + ": " + rows[i][3]);
+            values[i].SetRow(rows[i]);
     }
 }

@@ -7,6 +7,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using MovementSpeedLimiter.Players;
+using MovementSpeedLimiter.Common.UI;
 
 namespace MovementSpeedLimiter.Common.Diagnostics;
 
@@ -33,11 +34,22 @@ internal sealed class MovementDiagnostics : ModSystem
     private static ulong lastLog, lastPrint;
     private static bool printed;
     private static string[][] cachedRows;
-    private static ulong rowTick;
+    private static ulong rowTick, sampleTick;
+    private static string rowCulture;
 
     internal static bool IsLocal(Player player) =>
         !Main.dedServ && Main.netMode != NetmodeID.Server && !Main.gameMenu &&
-        player.whoAmI == Main.myPlayer && player.active;
+        player != null && player.whoAmI == Main.myPlayer && player.active;
+
+    internal static bool TryLocalPlayer(out Player player)
+    {
+        player = null;
+        if (Main.dedServ || Main.netMode == NetmodeID.Server || Main.gameMenu ||
+            Main.myPlayer < 0 || Main.myPlayer >= Main.maxPlayers)
+            return false;
+        player = Main.LocalPlayer;
+        return IsLocal(player) && !player.dead;
+    }
 
     internal static void Begin()
     {
@@ -121,6 +133,7 @@ internal sealed class MovementDiagnostics : ModSystem
         building.Wet = p.wet;
         building.Wings = p.wingsLogic > 0;
         latest = building;
+        sampleTick = Main.GameUpdateCount;
 
         UpdateDebug();
         if (pendingPrint)
@@ -208,43 +221,44 @@ internal sealed class MovementDiagnostics : ModSystem
 
     private static void Print()
     {
-        Chat(L("Title"));
+        string[][] rows = BuildRows();
+        string title = L("Title");
+        Chat(title);
         string group = null;
-        var line = new System.Text.StringBuilder();
-        foreach (string[] row in BuildRows())
+        var text = new System.Text.StringBuilder("[MSL]\n").Append(title);
+        foreach (string[] row in rows)
         {
-            if (group != row[1] || line.Length > 120)
+            if (group != row[1])
             {
-                if (line.Length > 0)
-                    Chat(line.ToString(), header: false);
-                line.Clear();
                 group = row[1];
-                line.Append(group).Append(": ");
+                Chat(group, header: false);
+                text.Append('\n').Append(group);
             }
-            else
-                line.Append(" | ");
-            line.Append(row[2]).Append(' ').Append(row[3]);
+            string line = row[2] + ": " + row[3];
+            Main.NewText(line, Color.White);
+            text.Append('\n').Append(line);
         }
-        if (line.Length > 0)
-            Chat(line.ToString(), header: false);
+        MovementSpeedLimiterMod.Instance?.Logger.Info("[MSL][STATISTICS] schema=IV-A-v1 mvid=" +
+            typeof(MovementDiagnostics).Module.ModuleVersionId + " rows=" + rows.Length + "\n" + text);
     }
 
     // Public Mod.Call returns fresh row arrays so an external consumer cannot
     // mutate the cached UI data. Formatting is throttled, not game simulation.
-    internal static string[][] GetRows()
+    internal static string[][] GetRows(bool legacyUnavailable = true)
     {
-        if (Main.dedServ || Main.netMode == NetmodeID.Server || Main.gameMenu || !latest.Valid)
-            return new[] { new[] { "status", L("State"), L("Status"), L("Unavailable"), "" } };
         ulong now = Main.GameUpdateCount;
-        if (cachedRows == null || now - rowTick >= 6)
+        if (!TryLocalPlayer(out _) || !MovementStatisticsPolicy.Recent(latest.Valid, sampleTick, now))
+            return legacyUnavailable
+                ? new[] { new[] { "status", L("State"), L("Status"), L("Unavailable"), "" } }
+                : Array.Empty<string[]>();
+        string culture = Language.ActiveCulture.Name;
+        if (cachedRows == null || MovementStatisticsPolicy.RefreshDue(rowTick, now) || rowCulture != culture)
         {
             cachedRows = BuildRows();
             rowTick = now;
+            rowCulture = culture;
         }
-        var copy = new string[cachedRows.Length][];
-        for (int i = 0; i < copy.Length; i++)
-            copy[i] = (string[])cachedRows[i].Clone();
-        return copy;
+        return MovementStatisticsPolicy.CopyRows(cachedRows);
     }
 
     private static string[][] BuildRows()
@@ -304,7 +318,8 @@ internal sealed class MovementDiagnostics : ModSystem
         building = latest = lastLogged = default;
         sampling = pendingPrint = debugWasEnabled = logged = printed = false;
         cachedRows = null;
-        rowTick = lastLog = lastPrint = 0;
+        rowTick = sampleTick = lastLog = lastPrint = 0;
+        rowCulture = null;
         MovementSpeedLimiterMod.ResetLocalSync();
     }
 

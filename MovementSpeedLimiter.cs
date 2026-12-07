@@ -51,8 +51,20 @@ public sealed class MovementSpeedLimiterMod : Mod
 
     public override object Call(params object[] args)
     {
-        if (args is { Length: 1 } && args[0] is "GetMovementStatisticsRowsV1")
-            return MovementDiagnostics.GetRows();
+        if (args is { Length: 1 } && args[0] is string call)
+        {
+            return call switch
+            {
+                "GetStatisticsApiVersion" or "GetMovementStatisticsApiVersion" or "GetHudApiVersion" => 1,
+                "GetStatisticsRowsV1" => MovementDiagnostics.GetRows(legacyUnavailable: false),
+                "GetMovementStatisticsRowsV1" => MovementDiagnostics.GetRows(),
+                "GetHudSurfaceIdsV1" => new[] { "Statistics" },
+                _ => null
+            };
+        }
+        if (args is { Length: 2 } && args[0] is "GetHudStateV1" && args[1] is "Statistics")
+            return MovementDiagnostics.TryLocalPlayer(out _)
+                ? ModContent.GetInstance<MovementStatisticsUISystem>().PublicState : "Unavailable";
         return null;
     }
 
