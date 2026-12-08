@@ -338,14 +338,14 @@ Buffs: {
 }
 
 Welcome: {
-	Title: "[c/6ED7B4:MSL] · [c/6ED7B4:移动速度][c/E3C989:限制器]"
+	Title: "[c/6ED7B4:［MSL］移动速度][c/E3C989:限制器]"
 	Greeting: "欢迎使用！"
 	Separator: "；"
 	End: "。"
-	Status: "右键状态 Buff 开关统计窗口"
-	Toggle: "按 {0} 开关统计窗口"
-	Print: "按 {0} 打印统计"
-	Settings: "在模组设置中调整移动属性"
+	Status: 右键状态 Buff 开关统计窗口
+	Toggle: 按 {0} 开关统计窗口
+	Print: 按 {0} 打印统计
+	Settings: 在模组设置中调整移动属性
 }
 
 Authority.HostOnly: 仅房主可执行此服务端设置修改。
