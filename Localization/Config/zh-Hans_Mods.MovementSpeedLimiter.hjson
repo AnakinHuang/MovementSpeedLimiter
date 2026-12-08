@@ -322,6 +322,6 @@ Statistics: {
 Buffs: {
 	MovementStatusBuff: {
 		DisplayName: "[c/6ED7B4:移动速度][c/E3C989:限制器]"
-		Description: 右键查看详细统计。
+		Description: 右键打开或关闭运动属性统计窗口。
 	}
 }

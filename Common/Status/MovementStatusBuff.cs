@@ -8,6 +8,9 @@ namespace MovementSpeedLimiter.Common.Status;
 // the series small icon, packaged as a normal tML asset.
 public sealed class MovementStatusBuff : ModBuff
 {
+    // Local presentation capability, not a public Mod.Call API version.
+    internal const int SeriesTooltipContract = 1;
+
     public override void SetStaticDefaults()
     {
         Main.buffNoSave[Type] = true;
@@ -20,9 +23,7 @@ public sealed class MovementStatusBuff : ModBuff
     public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare)
     {
         if (!MovementDiagnostics.TryLocalPlayer(out _)) return;
-        tip = "[c/6ED7B4:" + MovementDiagnostics.L("Title") + "]\n" +
-            MovementDiagnostics.StatusSummary() + "\n" + tip + "\n" +
-            "[c/E3C989:" + MovementDiagnostics.L("StatusSource") + "]\n" + Mod.DisplayName;
+        tip = MovementDiagnostics.StatusSummary() + (string.IsNullOrEmpty(tip) ? "" : "\n" + tip);
     }
 
     // Keep native drawing inherited: SBM rejects unreviewed PreDraw/PostDraw

@@ -347,6 +347,6 @@ Statistics: {
 Buffs: {
 	MovementStatusBuff: {
 		DisplayName: "[c/6ED7B4:Movement Speed] [c/E3C989:Limiter]"
-		Description: Right-click to view detailed statistics.
+		Description: Right-click to open or close movement statistics.
 	}
 }
