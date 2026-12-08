@@ -149,7 +149,7 @@ require("new ReadOnlySection(group)" in statistics_ui and 'new("", 1f)' in stati
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
 require("heading.Top.Set(4, 0)" in section and "heading.Left.Set(8, 0)" in section and "Append(heading)" in section, "Read-only section inset")
-require(standard_hash == "2a48fc4d06ebd98b18cbcf121b23286369e75ffc", "Canonical four-mod standard blob")
+require(standard_hash == "58e8e6e658c69a4e2d82419b106b98eab56a2ebc", "Canonical four-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B: keep the original row IDs in the original order; expanded rows use the same schema.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
@@ -198,6 +198,14 @@ for lang in ("en-US", "zh-Hans"):
 for loc in sorted((root / "Localization").rglob("*.hjson")):
     for issue in localization_issues(loc.read_bytes()):
         require(False, f"{loc.relative_to(root)}: {issue}")
+
+# Shared configuration order and icons.
+ordered_config = read("Common/MovementSpeedClientConfig.cs")
+require(ordered_config.rfind('[Header("StatusDisplay")]') < ordered_config.rfind('[Header("Diagnostics")]') and ordered_config.rfind('[Header("Diagnostics")]') == ordered_config.rfind("[Header(") and ordered_config.index("public bool DebugMode") > ordered_config.index("public bool ShowStatusBuff"), "Shared final status and diagnostics sections")
+for lang in ("en-US", "zh-Hans"):
+    loc = read("Localization/Config/" + lang + "_Mods.MovementSpeedLimiter.hjson")
+    require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc, lang + ": shared icons")
+
 for error in errors:
     print("ERROR:", error)
 if errors:

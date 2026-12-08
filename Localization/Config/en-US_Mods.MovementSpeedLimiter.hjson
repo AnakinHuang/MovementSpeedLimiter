@@ -8,18 +8,8 @@ Configs: {
 			GroundMovement: "[i:54] Ground movement"
 			Jumping: "[i:53] Jumping"
 			Flight: "[i:493] Flight"
-			Diagnostics: "[i:395] Diagnostics"
 			StatusDisplay: "[i:395] Status display"
-		}
-
-		DebugMode: {
-			Label: Debug Mode
-			Tooltip:
-				'''
-				Print deduplicated local diagnostic messages
-				without changing movement or networking.
-				Both statistics keybinds work independently.
-				'''
+			Diagnostics: "[i:3099] Diagnostics"
 		}
 
 		SpeedAdjustment: {
@@ -97,6 +87,16 @@ Configs: {
 				Show the local MSL statistics shortcut as a status Buff.
 				Uses one native slot; waits for a free slot when full.
 				Right-click to open or close the statistics window.
+				'''
+		}
+
+		DebugMode: {
+			Label: Debug Mode
+			Tooltip:
+				'''
+				Print deduplicated local diagnostic messages
+				without changing movement or networking.
+				Both statistics keybinds work independently. Off by default.
 				'''
 		}
 	}

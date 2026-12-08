@@ -63,15 +63,15 @@ public class MovementSpeedClientConfig : ModConfig
     [SliderColor(110, 215, 180)]
     public float FlightSpeedAdjustment;
 
-    [Header("Diagnostics")]
-    [DefaultValue(false)]
-    [BackgroundColor(49, 89, 79, 224)]
-    public bool DebugMode;
-
     [Header("StatusDisplay")]
     [DefaultValue(true)]
     [BackgroundColor(49, 89, 79, 224)]
     public bool ShowStatusBuff = true;
+
+    [Header("Diagnostics")]
+    [DefaultValue(false)]
+    [BackgroundColor(49, 89, 79, 224)]
+    public bool DebugMode;
 
     public override void OnChanged()
     {

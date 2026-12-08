@@ -8,18 +8,8 @@ Configs: {
 			GroundMovement: "[i:54] 地面移动"
 			Jumping: "[i:53] 跳跃"
 			Flight: "[i:493] 飞行"
-			Diagnostics: "[i:395] 调试诊断"
 			StatusDisplay: "[i:395] 状态显示"
-		}
-
-		DebugMode: {
-			Label: 调试模式
-			Tooltip:
-				'''
-				在本地聊天栏输出去重后的调试信息，
-				不影响运动或联机。
-				两个统计快捷键始终可用。
-				'''
+			Diagnostics: "[i:3099] 调试诊断"
 		}
 
 		SpeedAdjustment: {
@@ -91,6 +81,16 @@ Configs: {
 				以状态 Buff 显示本地 MSL 统计快捷入口。
 				占用一个原生栏位；满栏时等待空位。
 				右键打开或关闭统计窗口。
+				'''
+		}
+
+		DebugMode: {
+			Label: 调试模式
+			Tooltip:
+				'''
+				在本地聊天栏输出去重后的调试信息，
+				不影响运动或联机。
+				两个统计快捷键始终可用。默认关闭。
 				'''
 		}
 	}
