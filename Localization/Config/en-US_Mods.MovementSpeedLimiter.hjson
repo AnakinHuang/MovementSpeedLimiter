@@ -95,8 +95,8 @@ Configs: {
 			Tooltip:
 				'''
 				Show the local MSL statistics shortcut as a status Buff.
-				Uses one native slot; cannot add when all slots are occupied.
-				Right-click for detailed statistics.
+				Uses one native slot; waits for a free slot when full.
+				Right-click to open or close the statistics window.
 				'''
 		}
 	}
