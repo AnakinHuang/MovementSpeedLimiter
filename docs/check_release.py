@@ -47,7 +47,7 @@ require((root / ".gitattributes").is_file() and "* text=auto eol=lf" in read(".g
 for name in ("Client", "Server"):
     config = read("Common/MovementSpeed" + name + "Config.cs")
     require("[BackgroundColor(32, 61, 57, 216)]" in config, name + ": native page theme")
-    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == (8 if name == "Client" else 7) and config.count("[SliderColor(110, 215, 180)]") == 6, name + ": row and slider theme")
+    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == (9 if name == "Client" else 8) and config.count("[SliderColor(110, 215, 180)]") == 6, name + ": row and slider theme")
     for attribute in ("[Range(-5f, 10f)]", "[Increment(0.1f)]", "[DefaultValue(0f)]"):
         require(config.count(attribute) == 6, name + ": expected six " + attribute)
     for field in ("Speed", "Acceleration", "JumpHeight", "JumpSpeed", "FlightHeight", "FlightSpeed"):
@@ -209,6 +209,9 @@ for lang in ("en-US", "zh-Hans"):
 require(all(t in movement_statistics for t in ("[MSL][DEBUG] state=enabled", "[MSL][DEBUG] state=disabled", "[MSL][DEBUG] event=adjustments", "now - lastLog < 30", "SameAs(lastLogged.Adjustments)")), "Bounded MSL debug chat and file evidence")
 require("StatusSummary()" in read("Common/Status/MovementStatusBuff.cs") and "Mod.DisplayName" not in read("Common/Status/MovementStatusBuff.cs") and 'L("Title")' not in read("Common/Status/MovementStatusBuff.cs"), "Compact status summary without redundant subtitle or self footer")
 require("internal const int SeriesTooltipContract = 1;" in read("Common/Status/MovementStatusBuff.cs"), "Reviewed local tooltip presentation capability")
+# VII-A-r1 shared settings are ordinary themed rows, not movement attributes.
+require("public bool ShowWelcomeMessage = true;" in read("Common/MovementSpeedClientConfig.cs"), "Default local welcome")
+require("public bool RestrictServerConfigChanges = true;" in read("Common/MovementSpeedServerConfig.cs") and "AcceptClientChanges" in read("Common/MovementSpeedServerConfig.cs"), "Default server restriction")
 for error in errors:
     print("ERROR:", error)
 if errors:
