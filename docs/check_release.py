@@ -149,7 +149,7 @@ require("new ReadOnlySection(group)" in statistics_ui and 'new("", 1f)' in stati
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
 require("heading.Top.Set(4, 0)" in section and "heading.Left.Set(8, 0)" in section and "Append(heading)" in section, "Read-only section inset")
-require(standard_hash == "58e8e6e658c69a4e2d82419b106b98eab56a2ebc", "Canonical four-mod standard blob")
+require(standard_hash == "92167d690ae9726e42bf0260192a7da316955f47", "Canonical four-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B: keep the original row IDs in the original order; expanded rows use the same schema.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
@@ -206,6 +206,7 @@ for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.MovementSpeedLimiter.hjson")
     require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc, lang + ": shared icons")
 
+require(all(t in movement_statistics for t in ("[MSL][DEBUG] state=enabled", "[MSL][DEBUG] state=disabled", "[MSL][DEBUG] event=adjustments", "now - lastLog < 30", "SameAs(lastLogged.Adjustments)")), "Bounded MSL debug chat and file evidence")
 for error in errors:
     print("ERROR:", error)
 if errors:

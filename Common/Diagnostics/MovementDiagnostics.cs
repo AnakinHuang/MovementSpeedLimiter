@@ -186,7 +186,10 @@ internal sealed class MovementDiagnostics : ModSystem
         if (!enabled)
         {
             if (debugWasEnabled)
+            {
                 Chat(L("DebugDisabled"));
+                MovementSpeedLimiterMod.Instance?.Logger.Info("[MSL][DEBUG] state=disabled");
+            }
             debugWasEnabled = logged = false;
             return;
         }
@@ -195,6 +198,7 @@ internal sealed class MovementDiagnostics : ModSystem
         if (justEnabled)
         {
             Chat(L("DebugEnabled"));
+            MovementSpeedLimiterMod.Instance?.Logger.Info("[MSL][DEBUG] state=enabled");
             debugWasEnabled = true;
         }
 
@@ -207,6 +211,8 @@ internal sealed class MovementDiagnostics : ModSystem
         lastLogged = latest;
         logged = true;
         var a = latest.Adjustments;
+        MovementSpeedLimiterMod.Instance?.Logger.Info(FormattableString.Invariant(
+            $"[MSL][DEBUG] event=adjustments mode={latest.Mode} speed={a.Speed} acceleration={a.Acceleration} jumpHeight={a.JumpHeight} jumpSpeed={a.JumpSpeed} flightHeight={a.FlightHeight} flightSpeed={a.FlightSpeed}"));
         Chat(L("Mode") + ": " + Mode(latest.Mode), header: !justEnabled);
         Chat(L("SpeedAdjustment") + ": " + Number(a.Speed) + " | " +
             L("AccelerationAdjustment") + ": " + Number(a.Acceleration) + " | " +

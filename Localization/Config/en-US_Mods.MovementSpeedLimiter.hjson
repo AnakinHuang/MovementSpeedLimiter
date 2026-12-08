@@ -94,9 +94,10 @@ Configs: {
 			Label: Debug Mode
 			Tooltip:
 				'''
-				Print deduplicated local diagnostic messages
-				without changing movement or networking.
-				Both statistics keybinds work independently. Off by default.
+				Default off. Report effective control mode and six
+				adjustments on change in local chat and client.log.
+				Deduplicated; both statistics keybinds work independently.
+				Does not change movement or networking.
 				'''
 		}
 	}
