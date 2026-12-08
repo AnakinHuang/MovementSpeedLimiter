@@ -12,6 +12,11 @@ public class MovementSpeedClientConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
+    [Header("General")]
+    [DefaultValue(true)]
+    [BackgroundColor(49, 89, 79, 224)]
+    public bool ShowWelcomeMessage = true;
+
     [Header("GroundMovement")]
     [DefaultValue(0f)]
     [Range(-5f, 10f)]

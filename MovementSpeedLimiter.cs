@@ -51,6 +51,10 @@ public sealed class MovementSpeedLimiterMod : Mod
 
     public override object Call(params object[] args)
     {
+        // Read-only capability for the series editor; never grants server authority.
+        if (args is { Length: 2 } && args[0] is "GetServerConfigGuestEditV1" &&
+            args[1] is nameof(MovementSpeedServerConfig))
+            return MovementSpeedServerConfig.GuestEditsAllowed;
         if (args is { Length: 1 } && args[0] is string call)
         {
             return call switch

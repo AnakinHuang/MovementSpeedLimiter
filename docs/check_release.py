@@ -80,7 +80,7 @@ def keys(lang):
             result.append(".".join(stack + [key]))
     require(not stack and not multiline, lang + ": unclosed group/string")
     require(len(set(result)) == len(result), lang + ": unique keys")
-    for name, sections in (("Client", ("GroundMovement", "Jumping", "Flight", "Diagnostics", "StatusDisplay")),
+    for name, sections in (("Client", ("General", "GroundMovement", "Jumping", "Flight", "Diagnostics", "StatusDisplay")),
                            ("Server", ("General", "GroundMovement", "Jumping", "Flight"))):
         for section in sections:
             require("Configs.MovementSpeed" + name + "Config.Headers." + section in result,

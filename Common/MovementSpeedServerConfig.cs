@@ -1,4 +1,8 @@
 using System.ComponentModel;
+using Terraria;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 using MovementSpeedLimiter.Common.UI;
 
@@ -16,6 +20,10 @@ public class MovementSpeedServerConfig : ModConfig
     public override ConfigScope Mode => ConfigScope.ServerSide;
 
     [Header("General")]
+    [DefaultValue(true)]
+    [BackgroundColor(49, 89, 79, 224)]
+    public bool RestrictServerConfigChanges = true;
+
     [DefaultValue(MovementSpeedControlMode.Server)]
     [BackgroundColor(49, 89, 79, 224)]
     public MovementSpeedControlMode ControlMode;
@@ -70,4 +78,23 @@ public class MovementSpeedServerConfig : ModConfig
     [BackgroundColor(49, 89, 79, 224)]
     [SliderColor(110, 215, 180)]
     public float FlightSpeedAdjustment;
+
+    internal static bool GuestEditsAllowed =>
+        ModContent.GetInstance<MovementSpeedServerConfig>()?.RestrictServerConfigChanges == false;
+
+    public override bool AcceptClientChanges(ModConfig pendingConfig, int whoAmI, ref NetworkText message)
+    {
+        if (Main.netMode == NetmodeID.Server && pendingConfig is MovementSpeedServerConfig pending &&
+            whoAmI >= 0 && whoAmI < Main.maxPlayers && whoAmI < Main.player.Length &&
+            Main.player[whoAmI].active)
+        {
+            bool host = whoAmI < Main.countsAsHostForGameplay.Length && Main.countsAsHostForGameplay[whoAmI];
+            var current = ModContent.GetInstance<MovementSpeedServerConfig>();
+            if (current != null && (host || (!current.RestrictServerConfigChanges &&
+                pending.RestrictServerConfigChanges == current.RestrictServerConfigChanges)))
+                return base.AcceptClientChanges(pendingConfig, whoAmI, ref message);
+        }
+        message = NetworkText.FromKey("Mods.MovementSpeedLimiter.Authority.HostOnly");
+        return false;
+    }
 }

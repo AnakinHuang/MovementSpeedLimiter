@@ -5,11 +5,17 @@ Configs: {
 		DisplayName: 本地设置
 
 		Headers: {
+			General: "[i:509] 常规设置"
 			GroundMovement: "[i:54] 地面移动"
 			Jumping: "[i:53] 跳跃"
 			Flight: "[i:493] 飞行"
 			StatusDisplay: "[i:395] 状态显示"
 			Diagnostics: "[i:3099] 调试诊断"
+		}
+
+		ShowWelcomeMessage: {
+			Label: 显示欢迎语
+			Tooltip: 默认开启；进入世界时显示简短操作指南，独立于调试模式。
 		}
 
 		SpeedAdjustment: {
@@ -103,6 +109,11 @@ Configs: {
 			GroundMovement: "[i:54] 地面移动"
 			Jumping: "[i:53] 跳跃"
 			Flight: "[i:493] 飞行"
+		}
+
+		RestrictServerConfigChanges: {
+			Label: 仅允许房主修改服务端设置
+			Tooltip: 默认开启；关闭后普通玩家可申请修改普通服务端设置。仅房主或离线服务器管理员可修改此限制。
 		}
 
 		ControlMode: {
@@ -325,3 +336,16 @@ Buffs: {
 		Description: 右键打开或关闭运动属性统计窗口。
 	}
 }
+
+Welcome: {
+	Title: "[c/6ED7B4:MSL] · [c/6ED7B4:移动速度][c/E3C989:限制器]"
+	Greeting: "欢迎使用！"
+	Separator: "；"
+	End: "。"
+	Status: "右键状态 Buff 开关统计窗口"
+	Toggle: "按 {0} 开关统计窗口"
+	Print: "按 {0} 打印统计"
+	Settings: "在模组设置中调整移动属性"
+}
+
+Authority.HostOnly: 仅房主可执行此服务端设置修改。
