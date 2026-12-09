@@ -156,7 +156,7 @@ require("new ReadOnlySection(group)" in statistics_ui and 'new("", 1f)' in stati
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
 require("heading.Top.Set(4, 0)" in section and "heading.Left.Set(8, 0)" in section and "Append(heading)" in section, "Read-only section inset")
-require(standard_hash == "888860f948860e26efd535728479ee37fbd92fba", "Canonical five-mod standard blob")
+require(standard_hash == "3c607d630646b8a0c0f1929ae69d2d3446e83ad3", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B / D.1: retain the existing row IDs; new global rows append after PlayerStatistics.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
@@ -231,6 +231,7 @@ for lang in ("en-US", "zh-Hans"):
     server_loc = loc.split("MovementSpeedServerConfig: {", 1)[1].split("\\n\\t}", 1)[0]
     require("ServerSettings:" in server_loc and server_loc.index("ServerSettings:") < server_loc.index("General:"), lang + ": Server Settings header order")
     require(("禁止客户端修改服务端设置" in server_loc) if lang == "zh-Hans" else ("Prevent clients from modifying server-side settings" in server_loc), lang + ": shared server permission label")
+require('[c/E3C989:{L("Greeting")}]' in read("Common/WelcomePlayer.cs"), "Collection-gold welcome greeting")
 for error in errors:
     print("ERROR:", error)
 if errors:
