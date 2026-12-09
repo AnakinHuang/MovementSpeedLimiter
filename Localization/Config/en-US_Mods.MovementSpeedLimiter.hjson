@@ -15,7 +15,11 @@ Configs: {
 
 		ShowWelcomeMessage: {
 			Label: Show welcome message
-			Tooltip: Default on. Show a short entry guide on entering a world, independently of Debug Mode.
+			Tooltip:
+				'''
+				Default on. Show a short entry guide on entering a world.
+				Independent of debug mode.
+				'''
 		}
 
 		SyncGlobalMovement: {
@@ -85,9 +89,12 @@ Configs: {
 			Label: Movement speed adjustment
 			Tooltip:
 				'''
-				Adds this value to your character's movement speed multiplier.
-				Use 0 for no change;
-				negative values slow you down and positive values speed you up.
+				Range −5.0 to 10.0, default 0.0, step 0.1.
+				Adds this value to the character's movement speed multiplier.
+				Negative values slow movement; positive values speed it up.
+				Zero makes no adjustment.
+				Applies in Local (Individual) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -95,10 +102,12 @@ Configs: {
 			Label: Movement acceleration adjustment
 			Tooltip:
 				'''
+				Range −5.0 to 10.0, default 0.0, step 0.1.
 				Scales native run acceleration after ordinary speed effects.
-				Positive x uses 1 + x;
-				negative x uses 1 / (1 - x);
-				0 is unchanged.
+				Positive x uses 1 + x; negative x uses 1 / (1 - x).
+				Zero makes no adjustment.
+				Applies in Local (Individual) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -106,10 +115,12 @@ Configs: {
 			Label: Jump height adjustment
 			Tooltip:
 				'''
+				Range −5.0 to 10.0, default 0.0, step 0.1.
 				Scales native held-jump duration, not an exact height in tiles.
-				Positive x uses 1 + x;
-				negative x uses 1 / (1 - x);
-				0 is unchanged.
+				Positive x uses 1 + x; negative x uses 1 / (1 - x).
+				Zero makes no adjustment.
+				Applies in Local (Individual) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -117,11 +128,13 @@ Configs: {
 			Label: Jump speed adjustment
 			Tooltip:
 				'''
-				Adjusts the native jump speed boost based on the current base
+				Range −5.0 to 10.0, default 0.0, step 0.1.
+				Adjusts native jump speed boost based on the current base
 				speed plus equipment boost, without changing gravity.
-				Positive x uses 1 + x;
-				negative x uses 1 / (1 - x);
-				0 is unchanged.
+				Positive x uses 1 + x; negative x uses 1 / (1 - x).
+				Zero makes no adjustment.
+				Applies in Local (Individual) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -129,11 +142,13 @@ Configs: {
 			Label: Flight height / duration adjustment
 			Tooltip:
 				'''
-				Scales maximum wing flight time without granting wings or
-				infinite flight.
-				Positive x uses 1 + x;
-				negative x uses 1 / (1 - x);
-				0 is unchanged.
+				Range −5.0 to 10.0, default 0.0, step 0.1.
+				Scales maximum wing flight time without granting wings
+				or infinite flight.
+				Positive x uses 1 + x; negative x uses 1 / (1 - x).
+				Zero makes no adjustment.
+				Applies in Local (Individual) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -141,11 +156,13 @@ Configs: {
 			Label: Flight speed adjustment
 			Tooltip:
 				'''
+				Range −5.0 to 10.0, default 0.0, step 0.1.
 				Scales native wing horizontal speed and ascent parameters;
 				special flight mechanisms may differ.
-				Positive x uses 1 + x;
-				negative x uses 1 / (1 - x);
-				0 is unchanged.
+				Positive x uses 1 + x; negative x uses 1 / (1 - x).
+				Zero makes no adjustment.
+				Applies in Local (Individual) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -153,9 +170,11 @@ Configs: {
 			Label: Show status Buff
 			Tooltip:
 				'''
-				Show the local MSL statistics shortcut as a status Buff.
-				Uses one native slot; waits for a free slot when full.
+				Default on. Show a status Buff shortcut
+				to local movement statistics.
+				Uses one native Buff slot; waits for a free slot when full.
 				Right-click to open or close the statistics window.
+				Provides no gameplay bonuses.
 				'''
 		}
 
@@ -185,15 +204,24 @@ Configs: {
 
 		RestrictServerConfigChanges: {
 			Label: Prevent clients from modifying server-side settings
-			Tooltip: Default on. Prevents clients from modifying server-side settings; only the host can change them. When off, connected clients may request ordinary server-setting changes through native server validation. Only the host or offline server operator can change this protection.
+			Tooltip:
+				'''
+				Default on. Prevents clients from modifying
+				server-side settings; only the host can change them.
+				When off, connected clients may request ordinary
+				server-side changes through native server validation.
+				Only the host or offline server operator
+				can change this protection.
+				'''
 		}
 
 		ControlMode: {
 			Label: Configuration mode
 			Tooltip:
 				'''
-				Choose whether the server controls every player or each player
-				uses their own local setting.
+				Default: Server (Shared). The server applies the same
+				movement adjustments to all players in this mode.
+				Local (Individual) uses each player's own local settings.
 				'''
 		}
 
@@ -264,8 +292,12 @@ Configs: {
 			Label: Movement speed adjustment
 			Tooltip:
 				'''
-				Adds this value to every player's movement speed multiplier when
-				Server mode is selected.
+				Range −5.0 to 10.0, default 0.0, step 0.1.
+				Adds this value to the character's movement speed multiplier.
+				Negative values slow movement; positive values speed it up.
+				Zero makes no adjustment.
+				Applies in Server (Shared) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -273,10 +305,12 @@ Configs: {
 			Label: Movement acceleration adjustment
 			Tooltip:
 				'''
+				Range −5.0 to 10.0, default 0.0, step 0.1.
 				Scales native run acceleration after ordinary speed effects.
-				Positive x uses 1 + x;
-				negative x uses 1 / (1 - x);
-				0 is unchanged.
+				Positive x uses 1 + x; negative x uses 1 / (1 - x).
+				Zero makes no adjustment.
+				Applies in Server (Shared) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -284,10 +318,12 @@ Configs: {
 			Label: Jump height adjustment
 			Tooltip:
 				'''
+				Range −5.0 to 10.0, default 0.0, step 0.1.
 				Scales native held-jump duration, not an exact height in tiles.
-				Positive x uses 1 + x;
-				negative x uses 1 / (1 - x);
-				0 is unchanged.
+				Positive x uses 1 + x; negative x uses 1 / (1 - x).
+				Zero makes no adjustment.
+				Applies in Server (Shared) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -295,11 +331,13 @@ Configs: {
 			Label: Jump speed adjustment
 			Tooltip:
 				'''
-				Adjusts the native jump speed boost based on the current base
+				Range −5.0 to 10.0, default 0.0, step 0.1.
+				Adjusts native jump speed boost based on the current base
 				speed plus equipment boost, without changing gravity.
-				Positive x uses 1 + x;
-				negative x uses 1 / (1 - x);
-				0 is unchanged.
+				Positive x uses 1 + x; negative x uses 1 / (1 - x).
+				Zero makes no adjustment.
+				Applies in Server (Shared) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -307,11 +345,13 @@ Configs: {
 			Label: Flight height / duration adjustment
 			Tooltip:
 				'''
-				Scales maximum wing flight time without granting wings or
-				infinite flight.
-				Positive x uses 1 + x;
-				negative x uses 1 / (1 - x);
-				0 is unchanged.
+				Range −5.0 to 10.0, default 0.0, step 0.1.
+				Scales maximum wing flight time without granting wings
+				or infinite flight.
+				Positive x uses 1 + x; negative x uses 1 / (1 - x).
+				Zero makes no adjustment.
+				Applies in Server (Shared) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -319,11 +359,13 @@ Configs: {
 			Label: Flight speed adjustment
 			Tooltip:
 				'''
+				Range −5.0 to 10.0, default 0.0, step 0.1.
 				Scales native wing horizontal speed and ascent parameters;
 				special flight mechanisms may differ.
-				Positive x uses 1 + x;
-				negative x uses 1 / (1 - x);
-				0 is unchanged.
+				Positive x uses 1 + x; negative x uses 1 / (1 - x).
+				Zero makes no adjustment.
+				Applies in Server (Shared) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 	}
@@ -348,8 +390,8 @@ Configs: {
 }
 
 Keybinds: {
-	PrintMovementStatistics.DisplayName: Print Movement Statistics
-	ToggleMovementStatistics.DisplayName: Toggle Movement Statistics
+	PrintMovementStatistics.DisplayName: Print movement statistics
+	ToggleMovementStatistics.DisplayName: Toggle movement statistics window
 }
 
 Statistics: {
@@ -400,10 +442,10 @@ Statistics: {
 		Observed at the MSL hook during this update;
 		later mods may change it.
 		'''
-	SyncGlobalMovement: Synchronize global movement adjustments
+	SyncGlobalMovement: Global synchronization
 	GlobalMovementAdjustment: Global movement adjustment
-	ScaleGlobalMovement: Scale global movement adjustments
-	GlobalMovementScale: Global movement adjustment scale (%)
+	ScaleGlobalMovement: Overall scaling
+	GlobalMovementScale: Overall movement adjustment scale (%)
 	Adjustments: Effective MSL adjustments
 	SpeedAdjustment: Speed (additive)
 	AccelerationAdjustment: Acceleration
@@ -496,13 +538,13 @@ Buffs: {
 
 Welcome: {
 	Title: "[c/6ED7B4:［MSL］ Movement Speed] [c/E3C989:Limiter]"
-	Greeting: "Welcome! "
+	Greeting: Welcome!
 	Separator: "; "
 	End: "."
-	Status: Right-click the Status Buff to toggle statistics
-	Toggle: Press {0} to toggle statistics
+	Status: Right-click the status Buff to toggle the statistics window
+	Toggle: Press {0} to toggle the statistics window
 	Print: Press {0} to print statistics
-	Settings: adjust movement attributes in Mod Configuration
+	Settings: Adjust movement attributes in Mod Configuration
 }
 
 Authority.HostOnly: Only the host can modify server-side settings.
