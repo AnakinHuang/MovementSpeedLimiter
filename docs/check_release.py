@@ -149,7 +149,7 @@ require("new ReadOnlySection(group)" in statistics_ui and 'new("", 1f)' in stati
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
 require("heading.Top.Set(4, 0)" in section and "heading.Left.Set(8, 0)" in section and "Append(heading)" in section, "Read-only section inset")
-require(standard_hash == "b3524bf71b317dd1cb01977d52721b456a51c1da", "Canonical five-mod standard blob")
+require(standard_hash == "c7512afa7368b482e7a30795777f15c113a28ea6", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B: keep the original row IDs in the original order; expanded rows use the same schema.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
