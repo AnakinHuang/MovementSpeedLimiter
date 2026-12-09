@@ -19,7 +19,7 @@ Configs: {
 		}
 
 		SyncGlobalMovement: {
-			Label: 全局运动属性同步调整
+			Label: 启用全局同步调整
 			Tooltip:
 				'''
 				默认关闭。开启时，将六项基准调整量统一设为全局值。
@@ -45,7 +45,7 @@ Configs: {
 		}
 
 		ScaleGlobalMovement: {
-			Label: 全局百分比缩放
+			Label: 启用整体倍率缩放
 			Tooltip:
 				'''
 				默认关闭。按全局缩放百分比调整各项基准值。
@@ -59,7 +59,7 @@ Configs: {
 		}
 
 		GlobalMovementScale: {
-			Label: 全局缩放倍率（%）
+			Label: 整体运动属性倍率（%）
 			Tooltip:
 				'''
 				范围 0–200%，默认 100%，步长 1%。
@@ -145,7 +145,7 @@ Configs: {
 		}
 
 		DebugMode: {
-			Label: 调试模式
+			Label: 启用调试模式
 			Tooltip:
 				'''
 				默认关闭。控制模式、全局设置或六项调整量变化时，
@@ -182,7 +182,7 @@ Configs: {
 		}
 
 		SyncGlobalMovement: {
-			Label: 全局运动属性同步调整
+			Label: 启用全局同步调整
 			Tooltip:
 				'''
 				默认关闭。开启时，将六项基准调整量统一设为全局值。
@@ -208,7 +208,7 @@ Configs: {
 		}
 
 		ScaleGlobalMovement: {
-			Label: 全局百分比缩放
+			Label: 启用整体倍率缩放
 			Tooltip:
 				'''
 				默认关闭。按全局缩放百分比调整各项基准值。
@@ -222,7 +222,7 @@ Configs: {
 		}
 
 		GlobalMovementScale: {
-			Label: 全局缩放倍率（%）
+			Label: 整体运动属性倍率（%）
 			Tooltip:
 				'''
 				范围 0–200%，默认 100%，步长 1%。

@@ -19,7 +19,7 @@ Configs: {
 		}
 
 		SyncGlobalMovement: {
-			Label: Synchronize global movement adjustments
+			Label: Enable global synchronization
 			Tooltip:
 				'''
 				Default off. On sets all six base adjustments
@@ -49,7 +49,7 @@ Configs: {
 		}
 
 		ScaleGlobalMovement: {
-			Label: Scale global movement adjustments
+			Label: Enable overall scaling
 			Tooltip:
 				'''
 				Default off. Scale each base adjustment
@@ -66,7 +66,7 @@ Configs: {
 		}
 
 		GlobalMovementScale: {
-			Label: Global movement adjustment scale (%)
+			Label: Overall movement adjustment scale (%)
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
@@ -82,7 +82,7 @@ Configs: {
 		}
 
 		SpeedAdjustment: {
-			Label: Movement Speed Adjustment
+			Label: Movement speed adjustment
 			Tooltip:
 				'''
 				Adds this value to your character's movement speed multiplier.
@@ -92,7 +92,7 @@ Configs: {
 		}
 
 		AccelerationAdjustment: {
-			Label: Movement Acceleration Adjustment
+			Label: Movement acceleration adjustment
 			Tooltip:
 				'''
 				Scales native run acceleration after ordinary speed effects.
@@ -103,7 +103,7 @@ Configs: {
 		}
 
 		JumpHeightAdjustment: {
-			Label: Jump Height Adjustment
+			Label: Jump height adjustment
 			Tooltip:
 				'''
 				Scales native held-jump duration, not an exact height in tiles.
@@ -114,7 +114,7 @@ Configs: {
 		}
 
 		JumpSpeedAdjustment: {
-			Label: Jump Speed Adjustment
+			Label: Jump speed adjustment
 			Tooltip:
 				'''
 				Adjusts the native jump speed boost based on the current base
@@ -126,7 +126,7 @@ Configs: {
 		}
 
 		FlightHeightAdjustment: {
-			Label: Flight Height / Duration Adjustment
+			Label: Flight height / duration adjustment
 			Tooltip:
 				'''
 				Scales maximum wing flight time without granting wings or
@@ -138,7 +138,7 @@ Configs: {
 		}
 
 		FlightSpeedAdjustment: {
-			Label: Flight Speed Adjustment
+			Label: Flight speed adjustment
 			Tooltip:
 				'''
 				Scales native wing horizontal speed and ascent parameters;
@@ -150,7 +150,7 @@ Configs: {
 		}
 
 		ShowStatusBuff: {
-			Label: Show Status Buff
+			Label: Show status Buff
 			Tooltip:
 				'''
 				Show the local MSL statistics shortcut as a status Buff.
@@ -160,7 +160,7 @@ Configs: {
 		}
 
 		DebugMode: {
-			Label: Debug Mode
+			Label: Enable debug mode
 			Tooltip:
 				'''
 				Default off. Log the effective control mode, global settings
@@ -189,7 +189,7 @@ Configs: {
 		}
 
 		ControlMode: {
-			Label: Configuration Mode
+			Label: Configuration mode
 			Tooltip:
 				'''
 				Choose whether the server controls every player or each player
@@ -198,7 +198,7 @@ Configs: {
 		}
 
 		SyncGlobalMovement: {
-			Label: Synchronize global movement adjustments
+			Label: Enable global synchronization
 			Tooltip:
 				'''
 				Default off. On sets all six base adjustments
@@ -228,7 +228,7 @@ Configs: {
 		}
 
 		ScaleGlobalMovement: {
-			Label: Scale global movement adjustments
+			Label: Enable overall scaling
 			Tooltip:
 				'''
 				Default off. Scale each base adjustment
@@ -245,7 +245,7 @@ Configs: {
 		}
 
 		GlobalMovementScale: {
-			Label: Global movement adjustment scale (%)
+			Label: Overall movement adjustment scale (%)
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
@@ -261,7 +261,7 @@ Configs: {
 		}
 
 		SpeedAdjustment: {
-			Label: Movement Speed Adjustment
+			Label: Movement speed adjustment
 			Tooltip:
 				'''
 				Adds this value to every player's movement speed multiplier when
@@ -270,7 +270,7 @@ Configs: {
 		}
 
 		AccelerationAdjustment: {
-			Label: Movement Acceleration Adjustment
+			Label: Movement acceleration adjustment
 			Tooltip:
 				'''
 				Scales native run acceleration after ordinary speed effects.
@@ -281,7 +281,7 @@ Configs: {
 		}
 
 		JumpHeightAdjustment: {
-			Label: Jump Height Adjustment
+			Label: Jump height adjustment
 			Tooltip:
 				'''
 				Scales native held-jump duration, not an exact height in tiles.
@@ -292,7 +292,7 @@ Configs: {
 		}
 
 		JumpSpeedAdjustment: {
-			Label: Jump Speed Adjustment
+			Label: Jump speed adjustment
 			Tooltip:
 				'''
 				Adjusts the native jump speed boost based on the current base
@@ -304,7 +304,7 @@ Configs: {
 		}
 
 		FlightHeightAdjustment: {
-			Label: Flight Height / Duration Adjustment
+			Label: Flight height / duration adjustment
 			Tooltip:
 				'''
 				Scales maximum wing flight time without granting wings or
@@ -316,7 +316,7 @@ Configs: {
 		}
 
 		FlightSpeedAdjustment: {
-			Label: Flight Speed Adjustment
+			Label: Flight speed adjustment
 			Tooltip:
 				'''
 				Scales native wing horizontal speed and ascent parameters;

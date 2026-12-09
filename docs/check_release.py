@@ -156,7 +156,7 @@ require("new ReadOnlySection(group)" in statistics_ui and 'new("", 1f)' in stati
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
 require("heading.Top.Set(4, 0)" in section and "heading.Left.Set(8, 0)" in section and "Append(heading)" in section, "Read-only section inset")
-require(standard_hash == "476a205a198dfc9eca3bbb5780c1168fb833f3ea", "Canonical five-mod standard blob")
+require(standard_hash == "46bb7f1bd42ab31f206ac002cbb6bdc178ba704d", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B / D.1: retain the existing row IDs; new global rows append after PlayerStatistics.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
@@ -237,6 +237,9 @@ require("ReadOnlyStatisticsLayout.GroupRows" in statistics_ui and "ReadOnlyStati
 typed_raw = (root / "Common/UI/StatisticsRows.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(typed_raw)).encode() + b"\0" + typed_raw).hexdigest() == "ad5ac30f1b7da341b78a1c86550a9796f988ac37", "Shared V2 statistics source")
 require("GetStatisticsApiVersionV2" in read("MovementSpeedLimiter.cs") and "GetStatisticsRowsV2" in read("MovementSpeedLimiter.cs"), "Additive V2 statistics")
+precision_label_raw = (root / "Common/UI/NativePrecisionLabel.cs").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(precision_label_raw)).encode() + b"\0" + precision_label_raw).hexdigest() == "dbf18e2f02b432643682bf3c832f4f0651710c9b", "Shared measured precision label")
+require("NativePrecisionLabel.Draw" in read("Common/UI/MovementSpeedAdjustmentElement.cs"), "Native precision header fits the reserved input area")
 for error in errors:
     print("ERROR:", error)
 if errors:

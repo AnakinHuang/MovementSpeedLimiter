@@ -1,3 +1,4 @@
+using AnakinsQoL.Internal;
 using System;
 using System.Globalization;
 using Microsoft.Xna.Framework;
@@ -19,6 +20,7 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
     public override void OnBind()
     {
         base.OnBind();
+        DrawLabel = false;
         Height.Set(66f, 0f);
 
         float min = RangeAttribute?.Min is float minValue ? minValue : 0f;
@@ -79,6 +81,12 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
         slider.Height.Set(30f, 0f);
         slider.Width.Set(0f, 1f);
         Append(slider);
+    }
+
+    protected override void DrawSelf(SpriteBatch spriteBatch)
+    {
+        base.DrawSelf(spriteBatch);
+        NativePrecisionLabel.Draw(spriteBatch, GetDimensions(), TextDisplayFunction(), MemberInfo.CanWrite, ReloadRequired && ValueChanged);
     }
 
     private sealed class AdjustmentSlider : FloatElement
