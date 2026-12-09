@@ -1,3 +1,4 @@
+using AnakinsQoL.Internal;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -265,7 +266,7 @@ internal sealed class MovementDiagnostics : ModSystem
                 text.Append('\n').Append(group);
             }
             string line = row[2] + ": " + row[3];
-            Main.NewText(line, Color.White);
+            Main.NewText(row[2] + ": [c/" + StatisticsRows.Hex(row, "FFFFFF") + ":" + row[3] + "]", Color.White);
             text.Append('\n').Append(line);
         }
         MovementSpeedLimiterMod.Instance?.Logger.Info("[MSL][STATISTICS] schema=IV-B-v1 mvid=" +
@@ -274,12 +275,16 @@ internal sealed class MovementDiagnostics : ModSystem
 
     // Public Mod.Call returns fresh row arrays so an external consumer cannot
     // mutate the cached UI data. Formatting is throttled, not game simulation.
-    internal static string[][] GetRows(bool legacyUnavailable = true)
+    internal static string[][] GetRows(bool legacyUnavailable = true) => StatisticsRows.V1(Rows(legacyUnavailable));
+
+    internal static string[][] GetRowsV2(bool legacyUnavailable = false) => StatisticsRows.Copy(Rows(legacyUnavailable));
+
+    private static string[][] Rows(bool legacyUnavailable)
     {
         ulong now = Main.GameUpdateCount;
         if (!TryLocalPlayer(out _) || !MovementStatisticsPolicy.Recent(latest.Valid, sampleTick, now))
             return legacyUnavailable
-                ? new[] { new[] { "status", L("State"), L("Status"), L("Unavailable"), "" } }
+                ? new[] { StatisticsRows.Row("status", L("State"), L("Status"), L("Unavailable"), "", StatisticsValueState.Unavailable) }
                 : Array.Empty<string[]>();
         PlayerStatistics.Request(now);
         string culture = Language.ActiveCulture.Name;
@@ -292,7 +297,7 @@ internal sealed class MovementDiagnostics : ModSystem
             rowCulture = culture;
             cachedPlayerSampleFresh = playerSampleFresh;
         }
-        return MovementStatisticsPolicy.CopyRows(cachedRows);
+        return cachedRows;
     }
 
     // Native hover is a compact view of the same movement sample; it does
@@ -316,8 +321,8 @@ internal sealed class MovementDiagnostics : ModSystem
     {
         var s = latest;
         var rows = new List<string[]>(76);
-        void Add(string group, string key, string value, string tip = "") =>
-            rows.Add(new[] { group + "." + key, L(group), L(key), value, tip.Length == 0 ? "" : L(tip) });
+        void Add(string group, string key, string value, string tip = "", StatisticsValueState state = StatisticsValueState.Normal) =>
+            rows.Add(StatisticsRows.Row(group + "." + key, L(group), L(key), value, tip.Length == 0 ? "" : L(tip), state));
         string F(float v) => Number(v);
         string Speed(float v) => F(v) + " px/t";
         string Tick(float v) => F(v) + " t";
@@ -329,32 +334,32 @@ internal sealed class MovementDiagnostics : ModSystem
         Add("State", "Mode", Mode(s.Mode));
         Add("State", "Mounted", YesNo(s.Mounted));
         Add("State", "Wet", YesNo(s.Wet));
-        Add("State", "Grappling", s.GrapplingValid ? YesNo(s.Grappling) : L("Unavailable"));
+        Add("State", "Grappling", s.GrapplingValid ? YesNo(s.Grappling) : L("Unavailable"), state: StatisticsRows.Available(s.GrapplingValid));
         Add("State", "Wings", YesNo(s.Wings));
-        Add("Motion", "VelocityX", Speed(s.Velocity.X));
-        Add("Motion", "VelocityY", Speed(s.Velocity.Y));
-        Add("Motion", "VelocityTotal", Speed(s.Velocity.Length()));
-        Add("Ground", "MoveSpeed", Number(s.Speed * 100f, "0.0") + "%");
-        Add("Ground", "MaxRun", Speed(s.MaxRun));
-        Add("Ground", "AccRun", Speed(s.AccRun));
-        Add("Ground", "RunAcceleration", F(s.Acceleration));
-        Add("Ground", "RunSlowdown", F(s.Slowdown));
-        Add("Jumping", "JumpHeight", Observed(s.JumpValid, s.JumpHeight, " t"), "JumpTip");
-        Add("Jumping", "JumpBase", Observed(s.JumpValid, s.JumpBase, " px/t"), "JumpTip");
-        Add("Jumping", "JumpBoost", Speed(s.JumpBoost));
-        Add("Jumping", "JumpRemaining", Tick(s.JumpRemaining));
-        Add("Jumping", "Gravity", F(s.Gravity));
-        Add("Jumping", "GravityDirection", F(s.GravityDirection));
-        Add("Jumping", "MaxFall", Speed(s.MaxFall));
-        Add("Flight", "WingTime", F(s.WingTime) + " / " + F(s.WingMax) + " t");
-        Add("Flight", "RocketTime", F(s.Rocket) + " / " + F(s.RocketMax) + " t");
-        Add("Flight", "WingSpeed", Observed(s.HorizontalValid, s.WingSpeed, " px/t"), "WingTip");
-        Add("Flight", "WingAcceleration", Observed(s.HorizontalValid, s.WingAcceleration), "WingTip");
-        Add("Flight", "AscentFalling", Observed(s.VerticalValid, s.AscentFalling), "WingTip");
-        Add("Flight", "AscentRising", Observed(s.VerticalValid, s.AscentRising), "WingTip");
-        Add("Flight", "MaxCanAscend", Observed(s.VerticalValid, s.MaxCanAscend), "WingTip");
-        Add("Flight", "MaxAscent", Observed(s.VerticalValid, s.MaxAscent), "WingTip");
-        Add("Flight", "ConstantAscend", Observed(s.VerticalValid, s.ConstantAscend), "WingTip");
+        Add("Motion", "VelocityX", Speed(s.Velocity.X), state: StatisticsRows.Available(float.IsFinite(s.Velocity.X)));
+        Add("Motion", "VelocityY", Speed(s.Velocity.Y), state: StatisticsRows.Available(float.IsFinite(s.Velocity.Y)));
+        Add("Motion", "VelocityTotal", Speed(s.Velocity.Length()), state: StatisticsRows.Available(float.IsFinite(s.Velocity.Length())));
+        Add("Ground", "MoveSpeed", Number(s.Speed * 100f, "0.0") + "%", state: StatisticsRows.Available(float.IsFinite(s.Speed * 100f)));
+        Add("Ground", "MaxRun", Speed(s.MaxRun), state: StatisticsRows.Available(float.IsFinite(s.MaxRun)));
+        Add("Ground", "AccRun", Speed(s.AccRun), state: StatisticsRows.Available(float.IsFinite(s.AccRun)));
+        Add("Ground", "RunAcceleration", F(s.Acceleration), state: StatisticsRows.Available(float.IsFinite(s.Acceleration)));
+        Add("Ground", "RunSlowdown", F(s.Slowdown), state: StatisticsRows.Available(float.IsFinite(s.Slowdown)));
+        Add("Jumping", "JumpHeight", Observed(s.JumpValid, s.JumpHeight, " t"), "JumpTip", StatisticsRows.Available(s.JumpValid && float.IsFinite(s.JumpHeight)));
+        Add("Jumping", "JumpBase", Observed(s.JumpValid, s.JumpBase, " px/t"), "JumpTip", StatisticsRows.Available(s.JumpValid && float.IsFinite(s.JumpBase)));
+        Add("Jumping", "JumpBoost", Speed(s.JumpBoost), state: StatisticsRows.Available(float.IsFinite(s.JumpBoost)));
+        Add("Jumping", "JumpRemaining", Tick(s.JumpRemaining), state: StatisticsRows.Available(float.IsFinite(s.JumpRemaining)));
+        Add("Jumping", "Gravity", F(s.Gravity), state: StatisticsRows.Available(float.IsFinite(s.Gravity)));
+        Add("Jumping", "GravityDirection", F(s.GravityDirection), state: StatisticsRows.Available(float.IsFinite(s.GravityDirection)));
+        Add("Jumping", "MaxFall", Speed(s.MaxFall), state: StatisticsRows.Available(float.IsFinite(s.MaxFall)));
+        Add("Flight", "WingTime", F(s.WingTime) + " / " + F(s.WingMax) + " t", state: StatisticsRows.Available(float.IsFinite(s.WingTime) && float.IsFinite(s.WingMax)));
+        Add("Flight", "RocketTime", F(s.Rocket) + " / " + F(s.RocketMax) + " t", state: StatisticsRows.Available(float.IsFinite(s.Rocket) && float.IsFinite(s.RocketMax)));
+        Add("Flight", "WingSpeed", Observed(s.HorizontalValid, s.WingSpeed, " px/t"), "WingTip", StatisticsRows.Available(s.HorizontalValid && float.IsFinite(s.WingSpeed)));
+        Add("Flight", "WingAcceleration", Observed(s.HorizontalValid, s.WingAcceleration), "WingTip", StatisticsRows.Available(s.HorizontalValid && float.IsFinite(s.WingAcceleration)));
+        Add("Flight", "AscentFalling", Observed(s.VerticalValid, s.AscentFalling), "WingTip", StatisticsRows.Available(s.VerticalValid && float.IsFinite(s.AscentFalling)));
+        Add("Flight", "AscentRising", Observed(s.VerticalValid, s.AscentRising), "WingTip", StatisticsRows.Available(s.VerticalValid && float.IsFinite(s.AscentRising)));
+        Add("Flight", "MaxCanAscend", Observed(s.VerticalValid, s.MaxCanAscend), "WingTip", StatisticsRows.Available(s.VerticalValid && float.IsFinite(s.MaxCanAscend)));
+        Add("Flight", "MaxAscent", Observed(s.VerticalValid, s.MaxAscent), "WingTip", StatisticsRows.Available(s.VerticalValid && float.IsFinite(s.MaxAscent)));
+        Add("Flight", "ConstantAscend", Observed(s.VerticalValid, s.ConstantAscend), "WingTip", StatisticsRows.Available(s.VerticalValid && float.IsFinite(s.ConstantAscend)));
         Add("Adjustments", "SpeedAdjustment", Adjustment(s.Adjustments.Speed, true));
         Add("Adjustments", "AccelerationAdjustment", Adjustment(s.Adjustments.Acceleration));
         Add("Adjustments", "JumpHeightAdjustment", Adjustment(s.Adjustments.JumpHeight));
@@ -364,7 +369,7 @@ internal sealed class MovementDiagnostics : ModSystem
         PlayerStatistics.AppendRows(Add, Main.GameUpdateCount);
         // Append without moving the accepted 72 V1 rows.
         Add("Mode", "SyncGlobalMovement", YesNo(s.SyncGlobalMovement));
-        Add("Mode", "GlobalMovementAdjustment", Number(s.GlobalMovementAdjustment, "0.0"));
+        Add("Mode", "GlobalMovementAdjustment", Number(s.GlobalMovementAdjustment, "0.0"), state: StatisticsRows.Available(float.IsFinite(s.GlobalMovementAdjustment)));
         Add("Mode", "ScaleGlobalMovement", YesNo(s.ScaleGlobalMovement));
         Add("Mode", "GlobalMovementScale", Number(s.GlobalMovementScale, "0") + "%");
         return rows.ToArray();

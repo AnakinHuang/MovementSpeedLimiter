@@ -60,6 +60,8 @@ public sealed class MovementSpeedLimiterMod : Mod
             return call switch
             {
                 "GetStatisticsApiVersion" or "GetMovementStatisticsApiVersion" or "GetHudApiVersion" => 1,
+                "GetStatisticsApiVersionV2" => 2,
+                "GetStatisticsRowsV2" => MovementDiagnostics.GetRowsV2(),
                 "GetStatisticsRowsV1" => MovementDiagnostics.GetRows(legacyUnavailable: false),
                 "GetMovementStatisticsRowsV1" => MovementDiagnostics.GetRows(),
                 "GetHudSurfaceIdsV1" => new[] { "Statistics" },

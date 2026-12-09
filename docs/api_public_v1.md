@@ -17,3 +17,6 @@ Optional sample freshness is tracked separately from formatted rows; expiration 
 IV-C adds a native status Buff and optional SBM V1 data provider (see status_buff_consumer.md). No new HUD surface is advertised without per-cell presentation evidence; Statistics remains the only surface. Both statistics aliases continue to serve the same 72 rows.
 
 D.1 appends four rows to both existing V1 aliases (76 total), after all 72 existing rows: `Mode.SyncGlobalMovement`, `Mode.GlobalMovementAdjustment`, `Mode.ScaleGlobalMovement`, `Mode.GlobalMovementScale`. These report the completed local sample's selected configuration, including retained inactive values. The six existing effective adjustment rows include scaling. Existing row IDs, schema, order and unavailable semantics are unchanged. The 24-byte local settings payload still carries only six effective normalized floats; no extra network fields or API version change.
+
+## Joint II
+V1 aliases, the legacy unavailable status row and all 76 stable IDs remain unchanged. See [Statistics V2](api_statistics_v2.md). Both generations share the same cached native movement/player sample and demand lifecycle; V2 uses actual availability, not translated text. Target acceptance pending.

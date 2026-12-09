@@ -214,7 +214,7 @@ internal sealed class MovementStatisticsUIState : UIState
 
     private void Refresh()
     {
-        string[][] rows = AnakinsQoL.Internal.ReadOnlyStatisticsLayout.GroupRows(MovementDiagnostics.GetRows());
+        string[][] rows = AnakinsQoL.Internal.ReadOnlyStatisticsLayout.GroupRows(MovementDiagnostics.GetRowsV2(legacyUnavailable: true));
         string culture = Terraria.Localization.Language.ActiveCulture.Name;
         bool cultureChanged = culture != cultureName;
         if (cultureChanged)
