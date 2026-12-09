@@ -4,6 +4,8 @@
 
 # Movement Speed Limiter 移动速度限制器
 
+> **v4.1.0 Joint Validation Candidate / 联合验收候选** — development branch only. Published version badges, historical screenshots and release text below are retained pending Joint III acceptance and Joint IV v4.1.1 publication. / 以下为历史发行资料，尚未授权正式发行。
+
 **Your speed. Your control.**
 
 *Sometimes, faster isn't better.*

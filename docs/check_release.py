@@ -37,7 +37,7 @@ expected_title = "[c/6ED7B4:Movement Speed] [c/E3C989:Limiter] [c/6ED7B4:移动�
 require(build.get("displayName") == expected_title, "Bilingual native title and collection suffix colors")
 clean_title = re.sub(r"\[c/[0-9A-Fa-f]{6}:([^\]]+)\]", r"\1", build.get("displayName", ""))
 require(clean_title == "Movement Speed Limiter 移动速度限制器" and len(clean_title.encode("utf-8")) < 128, "Clean Workshop title and UTF-8 limit")
-require(build.get("version") == "3.0.0", "Expected v3.0.0")
+require(build.get("version") == "4.1.0", "Joint validation candidate version")
 require(build.get("side") == "Both", "Expected Both side")
 require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
 for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.md", "Properties/*", ".gitignore", "docs/*", ".vscode/*", "*.user", "*.suo", "*.tmod", "*.sln.DotSettings.user", ".DS_Store", "Thumbs.db", "description_workshop.txt"):
@@ -99,9 +99,12 @@ require(root.name == "MovementSpeedLimiter", "Source folder must be MovementSpee
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
 readme = read("README.md")
-require("version-3.0.0-" in readme, "README version")
+require("version-3.0.0-" in readme, "Historical released README badge retained until final publication")
+require("v4.1.0 Joint Validation Candidate" in readme, "Candidate notice (not a published version)")
+if args.final:
+    require(False, "Joint III acceptance, final assets and v4.1.1 publication metadata are pending")
 require("MIT License" in read("LICENSE"), "Missing MIT license")
-require("## 3.0.0 " in read("CHANGELOG.md"), "Changelog version")
+require("## 3.0.0 " in read("CHANGELOG.md"), "Historical release changelog retained")
 for name in ("description.txt", "description_workshop.txt", "changelog.txt", "RELEASE_NOTES.md", "docs/review_v3.0.0.md", "docs/development_standard.md"):
     require(bool(read(name).strip()), "Empty " + name)
 
@@ -156,7 +159,7 @@ require("new ReadOnlySection(group)" in statistics_ui and 'new("", 1f)' in stati
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
 require("heading.Top.Set(4, 0)" in section and "heading.Left.Set(8, 0)" in section and "Append(heading)" in section, "Read-only section inset")
-require(standard_hash == "9b04ee5357c17ba90be7881c15654f7d9a916af5", "Canonical five-mod standard blob")
+require(standard_hash == "8eb7a5eec70315ac6f9ec4126f240651ed5c018e", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B / D.1: retain the existing row IDs; new global rows append after PlayerStatistics.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")

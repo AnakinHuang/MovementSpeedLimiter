@@ -1,6 +1,6 @@
 displayName = [c/6ED7B4:Movement Speed] [c/E3C989:Limiter] [c/6ED7B4:移动速度][c/E3C989:限制器]
 author = Yuesong Huang
-version = 3.0.0
+version = 4.1.0
 homepage = https://github.com/AnakinHuang/MovementSpeedLimiter
 side = Both
 buildIgnore = .git/*, .idea/*, .vs/*, bin/*, obj/*, *.csproj, *.md, Properties/*, .gitignore, .editorconfig, .gitattributes, docs/*, .vscode/*, *.user, *.suo, *.tmod, *.sln.DotSettings.user, .DS_Store, Thumbs.db, description_workshop.txt
