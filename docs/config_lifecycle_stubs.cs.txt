@@ -1,0 +1,34 @@
+// Test-only framework stubs; never compiled into the mod.
+using System;
+namespace Terraria
+{
+    public class Player { public bool active; }
+    public static class Main
+    {
+        public static int netMode, maxPlayers = 1;
+        public static Player[] player = { new Player() };
+        public static bool[] countsAsHostForGameplay = { false };
+    }
+}
+namespace Terraria.ID { public static class NetmodeID { public const int Server = 2, MultiplayerClient = 1; } }
+namespace Terraria.Localization { public class NetworkText { public static NetworkText FromKey(string key) => new(); } }
+namespace Terraria.ModLoader { public static class ModContent { public static T GetInstance<T>() where T : new() => new T(); } }
+namespace Terraria.ModLoader.Config
+{
+    public enum ConfigScope { ClientSide, ServerSide }
+    public abstract class ModConfig
+    {
+        public abstract ConfigScope Mode { get; }
+        public virtual void OnChanged() {}
+        public virtual bool AcceptClientChanges(ModConfig pending, int who, ref Terraria.Localization.NetworkText message) => true;
+        public ModConfig TestClone() => (ModConfig)MemberwiseClone();
+    }
+    public sealed class BackgroundColorAttribute : Attribute { public BackgroundColorAttribute(int r,int g,int b,int a) {} }
+    public sealed class SliderColorAttribute : Attribute { public SliderColorAttribute(int r,int g,int b) {} }
+    public sealed class HeaderAttribute : Attribute { public HeaderAttribute(string name) {} }
+    public sealed class RangeAttribute : Attribute { public RangeAttribute(float min,float max) {} }
+    public sealed class IncrementAttribute : Attribute { public IncrementAttribute(float increment) {} }
+    public sealed class CustomModConfigItemAttribute : Attribute { public CustomModConfigItemAttribute(Type type) {} }
+}
+namespace MovementSpeedLimiter.Common.UI { public sealed class MovementSpeedAdjustmentElement {} }
+namespace MovementSpeedLimiter { internal static class MovementSpeedLimiterMod { internal static void SendLocalSettings(bool force = false) {} } }

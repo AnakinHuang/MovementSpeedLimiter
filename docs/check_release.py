@@ -47,11 +47,14 @@ require((root / ".gitattributes").is_file() and "* text=auto eol=lf" in read(".g
 for name in ("Client", "Server"):
     config = read("Common/MovementSpeed" + name + "Config.cs")
     require("[BackgroundColor(32, 61, 57, 216)]" in config, name + ": native page theme")
-    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == (9 if name == "Client" else 8) and config.count("[SliderColor(110, 215, 180)]") == 6, name + ": row and slider theme")
-    for attribute in ("[Range(-5f, 10f)]", "[Increment(0.1f)]", "[DefaultValue(0f)]"):
-        require(config.count(attribute) == 6, name + ": expected six " + attribute)
+    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == (13 if name == "Client" else 12) and config.count("[SliderColor(110, 215, 180)]") == 8, name + ": row and slider theme")
+    for attribute in ("[Increment(0.1f)]", "[DefaultValue(0f)]"):
+        require(config.count(attribute) == 7, name + ": expected six individual and one global " + attribute)
     for field in ("Speed", "Acceleration", "JumpHeight", "JumpSpeed", "FlightHeight", "FlightSpeed"):
-        require("public float " + field + "Adjustment;" in config, name + ": missing " + field)
+        require("public float " + field + "Adjustment { get =>" in config and
+                f"[Range(GlobalMovementPolicy.{field}Min, GlobalMovementPolicy.{field}Max)]" in config, name + ": missing or inconsistent " + field)
+    require(all(t in config for t in ("public bool SyncGlobalMovement", "public float GlobalMovementAdjustment", "public bool ScaleGlobalMovement", "public float GlobalMovementScale", "[Range(GlobalMovementPolicy.Min, GlobalMovementPolicy.Max)]", "[Range(0f, 200f)]", "[Increment(1f)]", "[DefaultValue(100f)]", "[OnDeserializing]", "[OnDeserialized]")), name + ": global control and lifecycle contract")
+    require(not re.search(r"public (?:bool|float|MovementSpeedControlMode) \w+(?:\s*=\s*[^;]+)?;", config), name + ": avoid field/property order drift")
 def keys(lang):
     data = read("Localization/Config/" + lang + "_Mods.MovementSpeedLimiter.hjson")
     require(data.endswith("\n"), lang + ": trailing newline")
@@ -80,6 +83,10 @@ def keys(lang):
             result.append(".".join(stack + [key]))
     require(not stack and not multiline, lang + ": unclosed group/string")
     require(len(set(result)) == len(result), lang + ": unique keys")
+    for scope in ("Client", "Server"):
+        for key in ("SyncGlobalMovement", "GlobalMovementAdjustment", "ScaleGlobalMovement", "GlobalMovementScale"):
+            for leaf in ("Label", "Tooltip"):
+                require(f"Configs.MovementSpeed{scope}Config.{key}.{leaf}" in result, lang + ": missing global setting " + scope + "/" + key + "/" + leaf)
     for name, sections in (("Client", ("General", "GroundMovement", "Jumping", "Flight", "Diagnostics", "StatusDisplay")),
                            ("Server", ("General", "GroundMovement", "Jumping", "Flight"))):
         for section in sections:
@@ -151,14 +158,15 @@ standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0
 require("heading.Top.Set(4, 0)" in section and "heading.Left.Set(8, 0)" in section and "Append(heading)" in section, "Read-only section inset")
 require(standard_hash == "888860f948860e26efd535728479ee37fbd92fba", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
-# IV-B: keep the original row IDs in the original order; expanded rows use the same schema.
+# IV-B / D.1: retain the existing row IDs; new global rows append after PlayerStatistics.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
 player_statistics = read("Common/Diagnostics/PlayerStatistics.cs")
 legacy_rows = re.findall(r'\bAdd\("([^"]+)", "([^"]+)"', movement_statistics)
 extra_rows = re.findall(r'\badd\("([^"]+)", "([^"]+)"', player_statistics)
 all_rows = legacy_rows + extra_rows
-require(len(legacy_rows) == 35 and len(extra_rows) == 37 and len(set(all_rows)) == 72,
+require(len(legacy_rows) == 39 and len(extra_rows) == 37 and len(set(all_rows)) == 76 and legacy_rows[-4:] == [("Mode", key) for key in ("SyncGlobalMovement", "GlobalMovementAdjustment", "ScaleGlobalMovement", "GlobalMovementScale")],
         "Statistics unique stable row catalog")
+require(movement_statistics.index("PlayerStatistics.AppendRows(Add, Main.GameUpdateCount)") < movement_statistics.index('Add("Mode", "SyncGlobalMovement"'), "Global rows appended after existing catalog")
 require("PlayerStatistics.AppendRows(Add, Main.GameUpdateCount)" in movement_statistics and
         "PlayerStatistics.Observe(p, sampleTick, pendingPrint)" in movement_statistics and
         "PlayerStatistics.Request(now)" in movement_statistics, "Shared demand-based statistics path")
@@ -180,7 +188,7 @@ require("Main.buffNoSave[Type] = true;" in status and "Main.buffNoTimeDisplay[Ty
 # SBM\'s frozen native admission rejects any ModBuff drawing override, even a passive one.
 require(not re.search(r"\boverride\s+\w+\s+(?:PreDraw|PostDraw)\s*\(", status) and
         "ObserveNativeDraw" not in status_system, "Status provider inherits native drawing for SBM compatibility")
-require("public bool ShowStatusBuff = true;" in read("Common/MovementSpeedClientConfig.cs") and
+require("public bool ShowStatusBuff { get; set; } = true;" in read("Common/MovementSpeedClientConfig.cs") and
         "ShowStatusBuff" not in read("Common/MovementSpeedServerConfig.cs"), "Local default-on status switch")
 require('sbm.Call("RegisterStatusBuffV1", Mod, buffType, true, 2, true)' in status_system and
         "IsStatusBuffPanelOpenV1" in status_system and "PublishStatusBuffRowsV1" in status_system,
@@ -206,14 +214,18 @@ for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.MovementSpeedLimiter.hjson")
     require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc, lang + ": shared icons")
 
-require(all(t in movement_statistics for t in ("[MSL][DEBUG] state=enabled", "[MSL][DEBUG] state=disabled", "[MSL][DEBUG] event=adjustments", "now - lastLog < 30", "SameAs(lastLogged.Adjustments)")), "Bounded MSL debug chat and file evidence")
+require(all(t in movement_statistics for t in ("[MSL][DEBUG] state=enabled", "[MSL][DEBUG] state=disabled", "[MSL][DEBUG] event=adjustments", "now - lastLog < 30", "SameAs(lastLogged.Adjustments)")), "Bounded MSL debug file evidence")
+debug_body = movement_statistics.split("private static void UpdateDebug()", 1)[1].split("internal static void RequestPrint()", 1)[0]
+require("Chat(" not in debug_body and "Main.NewText" not in debug_body, "No automatic debug chat dump")
+welcome = read("Common/WelcomePlayer.cs")
+require(all(t in welcome for t in ("WelcomeDelayTicks = 30", "ClearPending()", "[c/AAAAAA:- v{Mod.Version}]", "OnWorldUnload()", "PlayerDisconnect()")), "Delayed local welcome lifecycle")
 require("StatusSummary()" in read("Common/Status/MovementStatusBuff.cs") and "Mod.DisplayName" not in read("Common/Status/MovementStatusBuff.cs") and 'L("Title")' not in read("Common/Status/MovementStatusBuff.cs"), "Compact status summary without redundant subtitle or self footer")
 require("internal const int SeriesTooltipContract = 1;" in read("Common/Status/MovementStatusBuff.cs"), "Reviewed local tooltip presentation capability")
 # VII-A-r1 shared settings are ordinary themed rows, not movement attributes.
-require("public bool ShowWelcomeMessage = true;" in read("Common/MovementSpeedClientConfig.cs"), "Default local welcome")
-require("public bool RestrictServerConfigChanges = true;" in read("Common/MovementSpeedServerConfig.cs") and "AcceptClientChanges" in read("Common/MovementSpeedServerConfig.cs"), "Default server restriction")
+require("public bool ShowWelcomeMessage { get; set; } = true;" in read("Common/MovementSpeedClientConfig.cs"), "Default local welcome")
+require("public bool RestrictServerConfigChanges { get; set; } = true;" in read("Common/MovementSpeedServerConfig.cs") and "AcceptClientChanges" in read("Common/MovementSpeedServerConfig.cs"), "Default server restriction")
 server_config = read("Common/MovementSpeedServerConfig.cs")
-require(server_config.find('[Header("ServerSettings")]') >= 0 and server_config.find('[Header("General")]') > server_config.find('[Header("ServerSettings")]'), "Server Settings is the first server config section")
+require(server_config.find('[Header("ServerSettings")]') >= 0 and server_config.find('[Header("ServerSettings")]') < server_config.index("public bool RestrictServerConfigChanges") < server_config.index("public MovementSpeedControlMode ControlMode") < server_config.find('[Header("General")]'), "Server Settings is the first server config section")
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.MovementSpeedLimiter.hjson")
     server_loc = loc.split("MovementSpeedServerConfig: {", 1)[1].split("\\n\\t}", 1)[0]

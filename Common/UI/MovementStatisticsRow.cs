@@ -11,7 +11,7 @@ namespace MovementSpeedLimiter.Common.UI;
 internal sealed class MovementStatisticsRow : UIElement
 {
     private readonly UIText name = new("", 1f) { IgnoresMouseInteraction = true };
-    private readonly UIText value = new("", 1f) { IgnoresMouseInteraction = true, TextColor = new Color(179, 231, 213) };
+    private readonly UIText value = new("", 1f) { IgnoresMouseInteraction = true, TextColor = new Color(110, 215, 180) };
     private string label = "", formatted = "", tip = "";
     private float lastWidth = -1;
 
@@ -50,6 +50,6 @@ internal sealed class MovementStatisticsRow : UIElement
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
-        if (IsMouseHovering) HudTooltipText.Show("[c/E3C989:" + Plain(label) + "]\n" + Plain(formatted) + (string.IsNullOrEmpty(tip) ? "" : "\n" + Plain(tip)));
+        if (IsMouseHovering) HudTooltipText.Show("[c/E3C989:" + Plain(label) + "]\n[c/6ED7B4:" + Plain(formatted) + "]" + (string.IsNullOrEmpty(tip) ? "" : "\n" + Plain(tip)));
     }
 }

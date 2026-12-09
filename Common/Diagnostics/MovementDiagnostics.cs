@@ -20,6 +20,8 @@ internal sealed class MovementDiagnostics : ModSystem
         internal bool Valid, JumpValid, HorizontalValid, VerticalValid;
         internal MovementSpeedControlMode Mode;
         internal MovementAdjustments Adjustments;
+        internal bool SyncGlobalMovement, ScaleGlobalMovement;
+        internal float GlobalMovementAdjustment, GlobalMovementScale;
         internal float Speed, MaxRun, AccRun, Acceleration, Slowdown;
         internal float JumpBase, JumpBoost, Gravity, GravityDirection, MaxFall;
         internal int JumpHeight, JumpRemaining, WingMax, Rocket, RocketMax;
@@ -115,6 +117,22 @@ internal sealed class MovementDiagnostics : ModSystem
         building.Valid = true;
         building.Mode = ModContent.GetInstance<MovementSpeedServerConfig>().ControlMode == MovementSpeedControlMode.Local
             ? MovementSpeedControlMode.Local : MovementSpeedControlMode.Server;
+        if (building.Mode == MovementSpeedControlMode.Local)
+        {
+            var config = ModContent.GetInstance<MovementSpeedClientConfig>();
+            building.SyncGlobalMovement = config.SyncGlobalMovement;
+            building.ScaleGlobalMovement = config.ScaleGlobalMovement;
+            building.GlobalMovementAdjustment = config.GlobalMovementAdjustment;
+            building.GlobalMovementScale = config.GlobalMovementScale;
+        }
+        else
+        {
+            var config = ModContent.GetInstance<MovementSpeedServerConfig>();
+            building.SyncGlobalMovement = config.SyncGlobalMovement;
+            building.ScaleGlobalMovement = config.ScaleGlobalMovement;
+            building.GlobalMovementAdjustment = config.GlobalMovementAdjustment;
+            building.GlobalMovementScale = config.GlobalMovementScale;
+        }
         building.Adjustments = p.GetModPlayer<MovementSpeedPlayer>().GetAdjustments();
         building.Speed = p.moveSpeed;
         building.MaxRun = p.maxRunSpeed;
@@ -187,24 +205,25 @@ internal sealed class MovementDiagnostics : ModSystem
         {
             if (debugWasEnabled)
             {
-                Chat(L("DebugDisabled"));
                 MovementSpeedLimiterMod.Instance?.Logger.Info("[MSL][DEBUG] state=disabled");
             }
             debugWasEnabled = logged = false;
             return;
         }
 
-        bool justEnabled = !debugWasEnabled;
-        if (justEnabled)
+        if (!debugWasEnabled)
         {
-            Chat(L("DebugEnabled"));
             MovementSpeedLimiterMod.Instance?.Logger.Info("[MSL][DEBUG] state=enabled");
             debugWasEnabled = true;
         }
 
         ulong now = Main.GameUpdateCount;
         if (logged && (now - lastLog < 30 ||
-            (latest.Mode == lastLogged.Mode && latest.Adjustments.SameAs(lastLogged.Adjustments))))
+            (latest.Mode == lastLogged.Mode && latest.Adjustments.SameAs(lastLogged.Adjustments) &&
+             latest.SyncGlobalMovement == lastLogged.SyncGlobalMovement &&
+             latest.ScaleGlobalMovement == lastLogged.ScaleGlobalMovement &&
+             latest.GlobalMovementAdjustment == lastLogged.GlobalMovementAdjustment &&
+             latest.GlobalMovementScale == lastLogged.GlobalMovementScale)))
             return;
 
         lastLog = now;
@@ -212,14 +231,8 @@ internal sealed class MovementDiagnostics : ModSystem
         logged = true;
         var a = latest.Adjustments;
         MovementSpeedLimiterMod.Instance?.Logger.Info(FormattableString.Invariant(
-            $"[MSL][DEBUG] event=adjustments mode={latest.Mode} speed={a.Speed} acceleration={a.Acceleration} jumpHeight={a.JumpHeight} jumpSpeed={a.JumpSpeed} flightHeight={a.FlightHeight} flightSpeed={a.FlightSpeed}"));
-        Chat(L("Mode") + ": " + Mode(latest.Mode), header: !justEnabled);
-        Chat(L("SpeedAdjustment") + ": " + Number(a.Speed) + " | " +
-            L("AccelerationAdjustment") + ": " + Number(a.Acceleration) + " | " +
-            L("JumpHeightAdjustment") + ": " + Number(a.JumpHeight), header: false);
-        Chat(L("JumpSpeedAdjustment") + ": " + Number(a.JumpSpeed) + " | " +
-            L("FlightHeightAdjustment") + ": " + Number(a.FlightHeight) + " | " +
-            L("FlightSpeedAdjustment") + ": " + Number(a.FlightSpeed), header: false);
+            $"[MSL][DEBUG] event=adjustments mode={latest.Mode} syncGlobal={latest.SyncGlobalMovement} globalAdjustment={latest.GlobalMovementAdjustment} scaleGlobal={latest.ScaleGlobalMovement} globalScale={latest.GlobalMovementScale} speed={a.Speed} acceleration={a.Acceleration} jumpHeight={a.JumpHeight} jumpSpeed={a.JumpSpeed} flightHeight={a.FlightHeight} flightSpeed={a.FlightSpeed}"));
+
     }
 
     internal static void RequestPrint()
@@ -290,7 +303,7 @@ internal sealed class MovementDiagnostics : ModSystem
             !MovementStatisticsPolicy.Recent(latest.Valid, sampleTick, Main.GameUpdateCount))
             return L("Unavailable");
         var s = latest;
-        string Line(string key, string value) => "[c/E3C989:" + L(key) + ":] " + value;
+        string Line(string key, string value) => "[c/E3C989:" + L(key) + ":] [c/6ED7B4:" + value + "]";
         return Line("Mode", Mode(s.Mode)) + "\n" +
             Line("MoveSpeed", Number(s.Speed * 100f, "0.0") + "%") + "\n" +
             Line("MaxRun", Number(s.MaxRun) + " px/t") + "\n" +
@@ -302,7 +315,7 @@ internal sealed class MovementDiagnostics : ModSystem
     private static string[][] BuildRows()
     {
         var s = latest;
-        var rows = new List<string[]>(72);
+        var rows = new List<string[]>(76);
         void Add(string group, string key, string value, string tip = "") =>
             rows.Add(new[] { group + "." + key, L(group), L(key), value, tip.Length == 0 ? "" : L(tip) });
         string F(float v) => Number(v);
@@ -349,6 +362,11 @@ internal sealed class MovementDiagnostics : ModSystem
         Add("Adjustments", "FlightHeightAdjustment", Adjustment(s.Adjustments.FlightHeight));
         Add("Adjustments", "FlightSpeedAdjustment", Adjustment(s.Adjustments.FlightSpeed));
         PlayerStatistics.AppendRows(Add, Main.GameUpdateCount);
+        // Append without moving the accepted 72 V1 rows.
+        Add("Mode", "SyncGlobalMovement", YesNo(s.SyncGlobalMovement));
+        Add("Mode", "GlobalMovementAdjustment", Number(s.GlobalMovementAdjustment, "0.0"));
+        Add("Mode", "ScaleGlobalMovement", YesNo(s.ScaleGlobalMovement));
+        Add("Mode", "GlobalMovementScale", Number(s.GlobalMovementScale, "0") + "%");
         return rows.ToArray();
     }
 

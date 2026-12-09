@@ -23,7 +23,7 @@ public sealed class MovementStatusBuff : ModBuff
     public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare)
     {
         if (!MovementDiagnostics.TryLocalPlayer(out _)) return;
-        tip = MovementDiagnostics.StatusSummary() + (string.IsNullOrEmpty(tip) ? "" : "\n" + tip);
+        tip = MovementDiagnostics.StatusSummary() + (string.IsNullOrEmpty(tip) ? "" : "\n[c/AAAAAA:" + tip + "]");
     }
 
     // Keep native drawing inherited: SBM rejects unreviewed PreDraw/PostDraw

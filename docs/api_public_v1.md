@@ -15,3 +15,5 @@ Exact arity and case-sensitive IDs. Unknown/malformed calls null. No game or con
 Optional sample freshness is tracked separately from formatted rows; expiration or first availability invalidates that cache even within its six-tick interval. Large finite numeric observations use scientific notation.
 
 IV-C adds a native status Buff and optional SBM V1 data provider (see status_buff_consumer.md). No new HUD surface is advertised without per-cell presentation evidence; Statistics remains the only surface. Both statistics aliases continue to serve the same 72 rows.
+
+D.1 appends four rows to both existing V1 aliases (76 total), after all 72 existing rows: `Mode.SyncGlobalMovement`, `Mode.GlobalMovementAdjustment`, `Mode.ScaleGlobalMovement`, `Mode.GlobalMovementScale`. These report the completed local sample's selected configuration, including retained inactive values. The six existing effective adjustment rows include scaling. Existing row IDs, schema, order and unavailable semantics are unchanged. The 24-byte local settings payload still carries only six effective normalized floats; no extra network fields or API version change.

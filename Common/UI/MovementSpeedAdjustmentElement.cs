@@ -23,12 +23,13 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
 
         float min = RangeAttribute?.Min is float minValue ? minValue : 0f;
         float max = RangeAttribute?.Max is float maxValue ? maxValue : 1f;
-        float Read() => MovementAdjustments.Normalize((float)GetObject(), min, max);
+        float increment = IncrementAttribute?.Increment is float step && step > 0f ? step : 0.1f;
+        float Read() => GlobalMovementPolicy.NormalizeEditor((float)GetObject(), min, max, increment);
         void Write(float value)
         {
             if (!float.IsFinite(value))
                 return;
-            float normalized = MovementAdjustments.Normalize(value, min, max);
+            float normalized = GlobalMovementPolicy.NormalizeEditor(value, min, max, increment);
             if ((float)GetObject() != normalized)
                 SetObject(normalized);
         }
@@ -41,15 +42,15 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
         inputPanel.Height.Set(28f, 0f);
         Append(inputPanel);
 
-        var input = new FloatAdjustmentInput(Read, Write);
+        var input = new FloatAdjustmentInput(Read, Write, increment == 1f ? "0" : "0.0");
         input.Left.Set(5f, 0f);
         input.Top.Set(4f, 0f);
         input.Width.Set(-10f, 1f);
         input.Height.Set(21f, 0f);
         inputPanel.Append(input);
 
-        AddStepButton("-", -0.1f, -42f);
-        AddStepButton("+", 0.1f, -21f);
+        AddStepButton("-", -increment, -42f);
+        AddStepButton("+", increment, -21f);
 
         void AddStepButton(string label, float delta, float left)
         {
@@ -89,13 +90,13 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
         }
 
         protected override float GetValue() =>
-            MovementAdjustments.Normalize(base.GetValue(), Min, Max);
+            GlobalMovementPolicy.NormalizeEditor(base.GetValue(), Min, Max, Increment);
 
         protected override void SetValue(object value)
         {
             if (value is float number && float.IsFinite(number))
             {
-                float normalized = MovementAdjustments.Normalize(number, Min, Max);
+                float normalized = GlobalMovementPolicy.NormalizeEditor(number, Min, Max, Increment);
                 if ((float)GetObject() != normalized)
                     base.SetValue(normalized);
             }
@@ -109,18 +110,20 @@ internal sealed class FloatAdjustmentInput : UIElement
 {
     private readonly Func<float> getValue;
     private readonly Action<float> setValue;
+    private readonly string format;
     private string text;
     private bool focused;
     private int blinkCounter;
 
-    internal FloatAdjustmentInput(Func<float> getValue, Action<float> setValue)
+    internal FloatAdjustmentInput(Func<float> getValue, Action<float> setValue, string format)
     {
         this.getValue = getValue;
         this.setValue = setValue;
+        this.format = format;
         Refresh();
     }
 
-    internal void Refresh() => text = getValue().ToString("0.0", CultureInfo.InvariantCulture);
+    internal void Refresh() => text = getValue().ToString(format, CultureInfo.InvariantCulture);
 
     public override void LeftClick(UIMouseEvent evt)
     {

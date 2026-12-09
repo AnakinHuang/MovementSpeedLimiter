@@ -18,6 +18,69 @@ Configs: {
 			Tooltip: Default on. Show a short entry guide on entering a world, independently of Debug Mode.
 		}
 
+		SyncGlobalMovement: {
+			Label: Synchronize global movement adjustments
+			Tooltip:
+				'''
+				Default off. On sets all six base adjustments
+				to the global value.
+				Changing the global value keeps them synchronized
+				within their original limits.
+				Off retains the last synchronized values;
+				editing an individual value exits sync.
+				Does not change the original movement calculations.
+				Applies in Local (Individual) mode only;
+				saved values are retained when inactive.
+				'''
+		}
+
+		GlobalMovementAdjustment: {
+			Label: Global movement adjustment
+			Tooltip:
+				'''
+				Range −5.0 to 10.0, default 0.0, step 0.1.
+				With sync on, set all six base adjustments directly.
+				Each adjustment retains its original range.
+				With sync off, store the global value
+				without changing individual adjustments.
+				Applies in Local (Individual) mode only;
+				saved values are retained when inactive.
+				'''
+		}
+
+		ScaleGlobalMovement: {
+			Label: Scale global movement adjustments
+			Tooltip:
+				'''
+				Default off. Scale each base adjustment
+				by the global percentage.
+				Saved base values stay intact;
+				off restores unscaled values.
+				With sync also on, synchronize the bases first,
+				then apply scaling.
+				Scales adjustment magnitudes, not final movement speed.
+				Original limits remain in effect.
+				Applies in Local (Individual) mode only;
+				saved values are retained when inactive.
+				'''
+		}
+
+		GlobalMovementScale: {
+			Label: Global movement adjustment scale (%)
+			Tooltip:
+				'''
+				Range 0–200%, default 100%, step 1%.
+				With scaling on, multiply each base adjustment
+				by this percentage.
+				Nonzero results keep their original sign.
+				Round to one decimal place and clamp
+				to each original range.
+				0% applies no adjustment; 100% retains the base value.
+				Applies in Local (Individual) mode only;
+				saved values are retained when inactive.
+				'''
+		}
+
 		SpeedAdjustment: {
 			Label: Movement Speed Adjustment
 			Tooltip:
@@ -100,9 +163,10 @@ Configs: {
 			Label: Debug Mode
 			Tooltip:
 				'''
-				Default off. Report effective control mode and six
-				adjustments on change in local chat and client.log.
-				Deduplicated; both statistics keybinds work independently.
+				Default off. Log the effective control mode, global settings
+				and six adjustments on change to local client.log.
+				Deduplicated, at least 30 updates between reports.
+				Both statistics keybinds work independently.
 				Does not change movement or networking.
 				'''
 		}
@@ -130,6 +194,69 @@ Configs: {
 				'''
 				Choose whether the server controls every player or each player
 				uses their own local setting.
+				'''
+		}
+
+		SyncGlobalMovement: {
+			Label: Synchronize global movement adjustments
+			Tooltip:
+				'''
+				Default off. On sets all six base adjustments
+				to the global value.
+				Changing the global value keeps them synchronized
+				within their original limits.
+				Off retains the last synchronized values;
+				editing an individual value exits sync.
+				Does not change the original movement calculations.
+				Applies in Server (Shared) mode only;
+				saved values are retained when inactive.
+				'''
+		}
+
+		GlobalMovementAdjustment: {
+			Label: Global movement adjustment
+			Tooltip:
+				'''
+				Range −5.0 to 10.0, default 0.0, step 0.1.
+				With sync on, set all six base adjustments directly.
+				Each adjustment retains its original range.
+				With sync off, store the global value
+				without changing individual adjustments.
+				Applies in Server (Shared) mode only;
+				saved values are retained when inactive.
+				'''
+		}
+
+		ScaleGlobalMovement: {
+			Label: Scale global movement adjustments
+			Tooltip:
+				'''
+				Default off. Scale each base adjustment
+				by the global percentage.
+				Saved base values stay intact;
+				off restores unscaled values.
+				With sync also on, synchronize the bases first,
+				then apply scaling.
+				Scales adjustment magnitudes, not final movement speed.
+				Original limits remain in effect.
+				Applies in Server (Shared) mode only;
+				saved values are retained when inactive.
+				'''
+		}
+
+		GlobalMovementScale: {
+			Label: Global movement adjustment scale (%)
+			Tooltip:
+				'''
+				Range 0–200%, default 100%, step 1%.
+				With scaling on, multiply each base adjustment
+				by this percentage.
+				Nonzero results keep their original sign.
+				Round to one decimal place and clamp
+				to each original range.
+				0% applies no adjustment; 100% retains the base value.
+				Applies in Server (Shared) mode only;
+				saved values are retained when inactive.
 				'''
 		}
 
@@ -273,6 +400,10 @@ Statistics: {
 		Observed at the MSL hook during this update;
 		later mods may change it.
 		'''
+	SyncGlobalMovement: Synchronize global movement adjustments
+	GlobalMovementAdjustment: Global movement adjustment
+	ScaleGlobalMovement: Scale global movement adjustments
+	GlobalMovementScale: Global movement adjustment scale (%)
 	Adjustments: Effective MSL adjustments
 	SpeedAdjustment: Speed (additive)
 	AccelerationAdjustment: Acceleration

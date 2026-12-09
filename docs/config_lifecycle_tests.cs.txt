@@ -1,0 +1,104 @@
+using System;
+using System.IO;
+using System.Linq;
+using Newtonsoft.Json;
+using MovementSpeedLimiter.Common;
+using Terraria.ModLoader.Config;
+
+int passed = 0;
+void Check(string label, bool ok)
+{
+    if (!ok) throw new Exception(label);
+    passed++;
+    Console.WriteLine("PASS " + label);
+}
+bool Eq(float a, float b) => Math.Abs(a-b) < 0.0001f;
+float[] Values(MovementAdjustments a) => new[] { a.Speed, a.Acceleration, a.JumpHeight, a.JumpSpeed, a.FlightHeight, a.FlightSpeed };
+float S(float value, float scale, float min = -5f, float max = 10f, bool on = true) => GlobalMovementPolicy.Scale(value,on,scale,min,max);
+Check("scale neutral", Eq(S(-2,100),-2));
+Check("scale disabled", Eq(S(-2,200,on:false),-2));
+Check("scale zero", Eq(S(-2,0),0));
+Check("scale positive", Eq(S(3,150),4.5f));
+Check("scale negative", Eq(S(-2,150),-3));
+Check("positive tie", Eq(S(0.1f,50),0.1f));
+Check("negative tie", Eq(S(-0.1f,50),-0.1f));
+Check("positive saturation", Eq(S(8,200),10));
+Check("negative saturation", Eq(S(-4,200),-5));
+Check("custom upper bound", Eq(S(4,200,-2,5),5));
+Check("custom lower bound", Eq(S(-2,200,-3,8),-3));
+Check("scale NaN neutral", Eq(S(2,float.NaN),2));
+Check("scale clamp", Eq(GlobalMovementPolicy.NormalizeScale(500),200));
+Check("scale integer precision", Eq(GlobalMovementPolicy.NormalizeScale(42.5f),43));
+Check("native factor positive", Eq(MovementAdjustments.Factor(2),3));
+Check("native factor negative", Eq(MovementAdjustments.Factor(-3),0.25f));
+Check("editor percent step", Eq(GlobalMovementPolicy.NormalizeEditor(99.6f,0,200,1),100));
+Check("editor tenths step", Eq(GlobalMovementPolicy.NormalizeEditor(-2.34f,-5,10,0.1f),-2.3f));
+Check("wire rejects wrong length", !MovementAdjustments.TryRead(new BinaryReader(new MemoryStream(new byte[23])), out _));
+
+void Test<T>(Func<T,MovementAdjustments> effective) where T : ModConfig,new()
+{
+    string tag = typeof(T).Name + " ";
+    T c = new();
+    void Set(T v,string name,object value) => typeof(T).GetProperty(name)!.SetValue(v,value);
+    V Get<V>(T v,string name) => (V)typeof(T).GetProperty(name)!.GetValue(v)!;
+    bool Sync(T v) => Get<bool>(v,"SyncGlobalMovement");
+    bool Scale(T v) => Get<bool>(v,"ScaleGlobalMovement");
+    float F(T v,string name) => Get<float>(v,name);
+    bool All(T v,float expected) => Values(effective(v)).All(a=>Eq(a,expected));
+    var jsonSettings = new JsonSerializerSettings { DefaultValueHandling = DefaultValueHandling.Populate };
+    T Load(string json) => JsonConvert.DeserializeObject<T>(json,jsonSettings)!;
+    Check(tag+"defaults", !Sync(c) && !Scale(c) && F(c,"GlobalMovementAdjustment")==0 && F(c,"GlobalMovementScale")==100);
+    Set(c,"SpeedAdjustment",-3f); Set(c,"AccelerationAdjustment",1f);
+    Set(c,"GlobalMovementAdjustment",4f);
+    Check(tag+"inactive sync retains bases", F(c,"SpeedAdjustment")==-3 && F(c,"AccelerationAdjustment")==1);
+    Set(c,"SyncGlobalMovement",true);
+    Check(tag+"all six sync", All(c,4));
+    Set(c,"GlobalMovementAdjustment",-3f);
+    Check(tag+"all six re-sync", All(c,-3));
+    Set(c,"GlobalMovementScale",150f); Set(c,"ScaleGlobalMovement",true);
+    Check(tag+"sync then scale", All(c,-4.5f));
+    Check(tag+"no accumulated scaling", All(c,-4.5f) && F(c,"SpeedAdjustment")==-3);
+    Set(c,"ScaleGlobalMovement",false);
+    Check(tag+"scale off retains bases", All(c,-3));
+    Set(c,"SpeedAdjustment",-3f);
+    Check(tag+"same value retains sync", Sync(c));
+    Set(c,"SpeedAdjustment",1f);
+    Check(tag+"individual edit exits sync", !Sync(c) && F(c,"AccelerationAdjustment")==-3);
+    Set(c,"SyncGlobalMovement",true); Set(c,"SyncGlobalMovement",false);
+    Check(tag+"sync off retains bases", F(c,"SpeedAdjustment")==-3 && F(c,"AccelerationAdjustment")==-3);
+    T pending=(T)c.TestClone();
+    Set(pending,"GlobalMovementAdjustment",8f); Set(pending,"SyncGlobalMovement",true);
+    Check(tag+"pending clone isolated", F(c,"SpeedAdjustment")==-3 && F(pending,"SpeedAdjustment")==8);
+    T old=Load("{\"SpeedAdjustment\":-2.5,\"FlightSpeedAdjustment\":3}");
+    Check(tag+"old config preserved", F(old,"SpeedAdjustment")==-2.5f && F(old,"FlightSpeedAdjustment")==3 && F(old,"GlobalMovementScale")==100 && !Sync(old));
+    T first=Load("{\"SyncGlobalMovement\":true,\"GlobalMovementAdjustment\":2.5,\"SpeedAdjustment\":9}");
+    T last=Load("{\"SpeedAdjustment\":9,\"GlobalMovementAdjustment\":2.5,\"SyncGlobalMovement\":true}");
+    Check(tag+"deserialize order", All(first,2.5f) && All(last,2.5f));
+    Set(first,"ScaleGlobalMovement",true); Set(first,"GlobalMovementScale",200f);
+    T roundtrip=Load(JsonConvert.SerializeObject(first));
+    Check(tag+"round trip", Sync(roundtrip) && F(roundtrip,"SpeedAdjustment")==2.5f && All(roundtrip,5));
+    T defaults=Load("{}");
+    foreach(string name in new[]{"SyncGlobalMovement","ScaleGlobalMovement","GlobalMovementAdjustment","GlobalMovementScale","SpeedAdjustment","AccelerationAdjustment","JumpHeightAdjustment","JumpSpeedAdjustment","FlightHeightAdjustment","FlightSpeedAdjustment"})
+        Set(first,name,typeof(T).GetProperty(name)!.GetValue(defaults)!);
+    Check(tag+"scalar reset", !Sync(first) && !Scale(first) && F(first,"GlobalMovementScale")==100 && All(first,0));
+    Check(tag+"old scope unchanged", typeof(T)==typeof(MovementSpeedClientConfig) ? c.Mode==ConfigScope.ClientSide : c.Mode==ConfigScope.ServerSide);
+}
+Test<MovementSpeedClientConfig>(MovementAdjustments.From);
+Test<MovementSpeedServerConfig>(MovementAdjustments.From);
+var config = new MovementSpeedClientConfig { SpeedAdjustment = -2f, FlightSpeedAdjustment = 8f, ScaleGlobalMovement = true, GlobalMovementScale = 200f };
+var value = MovementAdjustments.From(config);
+using var stream = new MemoryStream();
+using var writer = new BinaryWriter(stream);
+value.Write(writer); writer.Flush();
+Check("wire size unchanged", stream.Length == 24 && MovementAdjustments.WireSize == 24);
+stream.Position = 0;
+using var reader = new BinaryReader(stream);
+Check("wire carries effective adjustments exactly once", MovementAdjustments.TryRead(reader,out var received) && value.SameAs(received) && received.Speed == -4f && received.FlightSpeed == 10f);
+using var invalid = new MemoryStream();
+using var invalidWriter = new BinaryWriter(invalid);
+invalidWriter.Write(float.NaN);
+for (int i=0;i<5;i++) invalidWriter.Write(0f);
+invalidWriter.Flush(); invalid.Position=0;
+Check("wire rejects nonfinite payload", !MovementAdjustments.TryRead(new BinaryReader(invalid),out _));
+Console.WriteLine($"MSL D.1 config and movement policy: {passed}/54 PASS");
+if (passed != 54) throw new Exception("Unexpected case count");

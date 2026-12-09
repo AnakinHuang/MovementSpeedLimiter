@@ -12,12 +12,12 @@ internal readonly struct MovementAdjustments
     internal MovementAdjustments(float speed, float acceleration, float jumpHeight,
         float jumpSpeed, float flightHeight, float flightSpeed)
     {
-        Speed = Normalize(speed, -5f, 10f);
-        Acceleration = Normalize(acceleration, -5f, 10f);
-        JumpHeight = Normalize(jumpHeight, -5f, 10f);
-        JumpSpeed = Normalize(jumpSpeed, -5f, 10f);
-        FlightHeight = Normalize(flightHeight, -5f, 10f);
-        FlightSpeed = Normalize(flightSpeed, -5f, 10f);
+        Speed = Normalize(speed, GlobalMovementPolicy.SpeedMin, GlobalMovementPolicy.SpeedMax);
+        Acceleration = Normalize(acceleration, GlobalMovementPolicy.AccelerationMin, GlobalMovementPolicy.AccelerationMax);
+        JumpHeight = Normalize(jumpHeight, GlobalMovementPolicy.JumpHeightMin, GlobalMovementPolicy.JumpHeightMax);
+        JumpSpeed = Normalize(jumpSpeed, GlobalMovementPolicy.JumpSpeedMin, GlobalMovementPolicy.JumpSpeedMax);
+        FlightHeight = Normalize(flightHeight, GlobalMovementPolicy.FlightHeightMin, GlobalMovementPolicy.FlightHeightMax);
+        FlightSpeed = Normalize(flightSpeed, GlobalMovementPolicy.FlightSpeedMin, GlobalMovementPolicy.FlightSpeedMax);
     }
 
     // The public controls use tenths. Normalize effective values from old JSON,
@@ -33,12 +33,20 @@ internal readonly struct MovementAdjustments
     }
 
     internal static MovementAdjustments From(MovementSpeedClientConfig c) =>
-        new(c.SpeedAdjustment, c.AccelerationAdjustment, c.JumpHeightAdjustment,
-            c.JumpSpeedAdjustment, c.FlightHeightAdjustment, c.FlightSpeedAdjustment);
+        new(c.EffectiveAdjustment(c.SpeedAdjustment, GlobalMovementPolicy.SpeedMin, GlobalMovementPolicy.SpeedMax),
+            c.EffectiveAdjustment(c.AccelerationAdjustment, GlobalMovementPolicy.AccelerationMin, GlobalMovementPolicy.AccelerationMax),
+            c.EffectiveAdjustment(c.JumpHeightAdjustment, GlobalMovementPolicy.JumpHeightMin, GlobalMovementPolicy.JumpHeightMax),
+            c.EffectiveAdjustment(c.JumpSpeedAdjustment, GlobalMovementPolicy.JumpSpeedMin, GlobalMovementPolicy.JumpSpeedMax),
+            c.EffectiveAdjustment(c.FlightHeightAdjustment, GlobalMovementPolicy.FlightHeightMin, GlobalMovementPolicy.FlightHeightMax),
+            c.EffectiveAdjustment(c.FlightSpeedAdjustment, GlobalMovementPolicy.FlightSpeedMin, GlobalMovementPolicy.FlightSpeedMax));
 
     internal static MovementAdjustments From(MovementSpeedServerConfig c) =>
-        new(c.SpeedAdjustment, c.AccelerationAdjustment, c.JumpHeightAdjustment,
-            c.JumpSpeedAdjustment, c.FlightHeightAdjustment, c.FlightSpeedAdjustment);
+        new(c.EffectiveAdjustment(c.SpeedAdjustment, GlobalMovementPolicy.SpeedMin, GlobalMovementPolicy.SpeedMax),
+            c.EffectiveAdjustment(c.AccelerationAdjustment, GlobalMovementPolicy.AccelerationMin, GlobalMovementPolicy.AccelerationMax),
+            c.EffectiveAdjustment(c.JumpHeightAdjustment, GlobalMovementPolicy.JumpHeightMin, GlobalMovementPolicy.JumpHeightMax),
+            c.EffectiveAdjustment(c.JumpSpeedAdjustment, GlobalMovementPolicy.JumpSpeedMin, GlobalMovementPolicy.JumpSpeedMax),
+            c.EffectiveAdjustment(c.FlightHeightAdjustment, GlobalMovementPolicy.FlightHeightMin, GlobalMovementPolicy.FlightHeightMax),
+            c.EffectiveAdjustment(c.FlightSpeedAdjustment, GlobalMovementPolicy.FlightSpeedMin, GlobalMovementPolicy.FlightSpeedMax));
 
     internal bool SameAs(MovementAdjustments other) =>
         Speed == other.Speed && Acceleration == other.Acceleration &&
