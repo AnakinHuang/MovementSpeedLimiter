@@ -19,11 +19,12 @@ public class MovementSpeedServerConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ServerSide;
 
-    [Header("General")]
+    [Header("ServerSettings")]
     [DefaultValue(true)]
     [BackgroundColor(49, 89, 79, 224)]
     public bool RestrictServerConfigChanges = true;
 
+    [Header("General")]
     [DefaultValue(MovementSpeedControlMode.Server)]
     [BackgroundColor(49, 89, 79, 224)]
     public MovementSpeedControlMode ControlMode;
