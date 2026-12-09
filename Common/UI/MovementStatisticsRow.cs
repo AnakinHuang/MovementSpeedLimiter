@@ -18,10 +18,10 @@ internal sealed class MovementStatisticsRow : UIElement
     internal MovementStatisticsRow()
     {
         Width.Set(0, 1);
-        Height.Set(54, 0);
-        value.Top.Set(27, 0);
-        Append(name);
-        Append(value);
+        Height.Set(64, 0);
+        SetPadding(5);
+        Append(AnakinsQoL.Internal.ReadOnlyStatisticsLayout.Band(name, 0, 27));
+        Append(AnakinsQoL.Internal.ReadOnlyStatisticsLayout.Band(value, 27, 27));
     }
 
     internal void SetRow(string[] row)
