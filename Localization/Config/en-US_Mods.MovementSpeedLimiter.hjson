@@ -510,7 +510,11 @@ Statistics: {
 	ManaRegenTip: Native manaRegen parameter, not measured mana restored per second.
 	ManaCostTip: Native mana cost multiplier; item-specific modifiers may differ.
 	NativeFlagTip: Observed native flag only; special modded mechanics may differ.
-	ClassDamageTip: Class modifier: (weapon base + Base) × multiplier + Flat. Excludes item and hit-specific effects.
+	ClassDamageTip:
+		'''
+		Class modifier: (weapon base + Base) × multiplier + Flat.
+		Excludes item and hit-specific effects.
+		'''
 	ClassCritTip: Inherited class critical chance, before item and hit-specific modifiers.
 	ClassSpeedTip: Inherited class attack speed multiplier, not a weapon's actual use time.
 	ClassPenTip: Inherited class armor penetration, excluding item and hit-specific bonuses.
@@ -532,15 +536,13 @@ Statistics: {
 Buffs: {
 	MovementStatusBuff: {
 		DisplayName: "[c/6ED7B4:Movement Speed] [c/E3C989:Limiter]"
-		Description: Right-click to open or close movement statistics.
+		Description: Right-click to open or close the movement statistics window.
 	}
 }
 
 Welcome: {
 	Title: "[c/6ED7B4:［MSL］ Movement Speed] [c/E3C989:Limiter]"
 	Greeting: Welcome!
-	Separator: "; "
-	End: "."
 	Status: Right-click the status Buff to toggle the statistics window
 	Toggle: Press {0} to toggle the statistics window
 	Print: Press {0} to print statistics

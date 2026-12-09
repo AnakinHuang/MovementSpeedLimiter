@@ -410,7 +410,11 @@ Statistics: {
 	MaxCanAscend: 最大可上升阈值倍率
 	MaxAscent: 最大上升倍率
 	ConstantAscend: 恒定上升参数
-	WingTip: 本次更新中 MSL Hook 阶段的采样值；后续模组可能修改。
+	WingTip:
+		'''
+		本次更新中 MSL Hook 阶段的采样值；
+		后续模组可能修改。
+		'''
 	SyncGlobalMovement: 全局同步调整
 	GlobalMovementAdjustment: 全局运动属性调整量
 	ScaleGlobalMovement: 整体倍率缩放
@@ -479,7 +483,12 @@ Statistics: {
 	ManaRegenTip: 原生 manaRegen 参数，并非实测每秒回蓝量。
 	ManaCostTip: 原生魔力消耗倍率；具体物品可能另有修正。
 	NativeFlagTip: 仅表示原生状态标志；模组特殊机制可能不同。
-	ClassDamageTip: 职业修正公式：（武器基础伤害 + 基础加成）× 倍率 + 固定加成。未计入物品及命中特殊效果。
+	ClassDamageTip:
+		'''
+		职业修正公式：
+		（武器基础伤害 + 基础加成）× 倍率 + 固定加成。
+		未计入物品及命中特殊效果。
+		'''
 	ClassCritTip: 含继承加成的职业暴击率，未计入物品与命中特殊修正。
 	ClassSpeedTip: 含继承加成的职业攻速倍率，并非武器实际使用时间。
 	ClassPenTip: 含继承加成的职业护甲穿透，未计入物品及命中特殊加成。
@@ -508,8 +517,6 @@ Buffs: {
 Welcome: {
 	Title: "[c/6ED7B4:［MSL］移动速度][c/E3C989:限制器]"
 	Greeting: 欢迎使用！
-	Separator: "；"
-	End: "。"
 	Status: 右键状态 Buff 打开或关闭统计窗口
 	Toggle: 按 {0} 打开或关闭统计窗口
 	Print: 按 {0} 打印统计
