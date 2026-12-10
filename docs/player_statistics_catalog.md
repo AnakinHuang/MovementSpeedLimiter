@@ -1,4 +1,4 @@
-# IV-B player observations — source and validation
+# IV-B player observations - source and validation
 
 Original 35 rows retain IDs and relative order. Added rows (37):
 
@@ -14,10 +14,10 @@ Original 35 rows retain IDs and relative order. Added rows (37):
 | Survival.ManaCost | Mana cost multiplier | Native mana cost multiplier; item-specific modifiers may differ. |
 | Survival.KnockbackImmune | Knockback immunity flag | Observed native flag only; special modded mechanics may differ. |
 | Survival.FallDamageImmune | Fall damage immunity flag | Observed native flag only; special modded mechanics may differ. |
-| CombatDamage.MeleeDamage | Melee damage | Class modifier: (weapon base + Base) × multiplier + Flat. Excludes item and hit-specific effects. |
-| CombatDamage.RangedDamage | Ranged damage | Class modifier: (weapon base + Base) × multiplier + Flat. Excludes item and hit-specific effects. |
-| CombatDamage.MagicDamage | Magic damage | Class modifier: (weapon base + Base) × multiplier + Flat. Excludes item and hit-specific effects. |
-| CombatDamage.SummonDamage | Summon damage | Class modifier: (weapon base + Base) × multiplier + Flat. Excludes item and hit-specific effects. |
+| CombatDamage.MeleeDamage | Melee damage | Class modifier: (weapon base + Base) x multiplier + Flat. Excludes item and hit-specific effects. |
+| CombatDamage.RangedDamage | Ranged damage | Class modifier: (weapon base + Base) x multiplier + Flat. Excludes item and hit-specific effects. |
+| CombatDamage.MagicDamage | Magic damage | Class modifier: (weapon base + Base) x multiplier + Flat. Excludes item and hit-specific effects. |
+| CombatDamage.SummonDamage | Summon damage | Class modifier: (weapon base + Base) x multiplier + Flat. Excludes item and hit-specific effects. |
 | CombatCrit.MeleeCrit | Melee critical chance | Inherited class critical chance, before item and hit-specific modifiers. |
 | CombatCrit.RangedCrit | Ranged critical chance | Inherited class critical chance, before item and hit-specific modifiers. |
 | CombatCrit.MagicCrit | Magic critical chance | Inherited class critical chance, before item and hit-specific modifiers. |

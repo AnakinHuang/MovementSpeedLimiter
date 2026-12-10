@@ -9,13 +9,13 @@
 
 ![Target version](https://img.shields.io/badge/target-v4.1.1-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 publication preparation / 正式发行准备** — v4.1.0 Joint Validation Candidate core accepted; this branch is not a published v4.1.1 package. / 核心已验收，本分支不代表已正式发行。
+> **v4.1.1 publication preparation / 正式发行准备** - v4.1.0 Joint Validation Candidate core accepted; this branch is not a published v4.1.1 package. / 核心已验收，本分支不代表已正式发行。
 
 <img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
 
-[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [📦 Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [💬 Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) · [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [📦 Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [💬 Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[English](#english) · [简体中文](#simplified-chinese) · [Screenshots / 游戏截图](#screenshots)
+[English](#english) / [简体中文](#simplified-chinese) / [Screenshots / 游戏截图](#screenshots)
 
 </div>
 
@@ -25,14 +25,14 @@
 
 ### 💡 Why I made this mod
 
-In late-game Calamity and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. I wanted comfortable movement without giving up earned equipment or replacing Terraria’s movement system.
+In late-game Calamity and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. I wanted comfortable movement without giving up earned equipment or replacing Terraria's movement system.
 
 Inspired by [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748), MSL adjusts native attributes rather than overriding final velocity.
 
 ### ✨ Features
 
-- **Six native adjustments:** Movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed. Precise input, ± buttons and sliders; −5.0 to 10.0, step 0.1, default 0.0.
-- **Global controls:** Synchronize all six base adjustments to one value, or scale their adjustment magnitudes from 0–200% (step 1%, default 100%). Both switches default off. Scaling preserves saved base values.
+- **Six native adjustments:** Movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed. Precise input, +/- buttons and sliders; -5.0 to 10.0, step 0.1, default 0.0.
+- **Global controls:** Synchronize all six base adjustments to one value, or scale their adjustment magnitudes from 0-200% (step 1%, default 100%). Both switches default off. Scaling preserves saved base values.
 - **Multiplayer control:** Server (Shared) is the default; Local (Individual) lets each player use personal settings. Server settings are host-protected by default.
 - **Live statistics:** 76 statistics cover movement, survival, class combat modifiers, summoning and utility. Right-click the default-on status Buff to open or close statistics; bind the two statistics shortcuts in Controls.
 - **Optional integrations:** Live Mod Config (LMC) supports eligible live settings and read-only statistics; Summon & Buff Manager (SBM) supports the status panel. Both are optional.
@@ -40,7 +40,7 @@ Inspired by [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=
 
 ### 🎮 Getting started
 
-Open Mod Configuration → Movement Speed Limiter → Server Settings and choose a configuration mode. Use the corresponding settings page, adjust small values first, and save. Zero means no adjustment. The two global controls are independent: synchronization changes all six saved bases (editing an individual value exits sync); scaling multiplies the bases, rounds to tenths and clamps to their original ranges. When both are on, synchronization comes first. Scaling adjusts the signed offsets, not final movement speed.
+Open Mod Configuration -> Movement Speed Limiter -> Server Settings and choose a configuration mode. Use the corresponding settings page, adjust small values first, and save. Zero means no adjustment. The two global controls are independent: synchronization changes all six saved bases (editing an individual value exits sync); scaling multiplies the bases, rounds to tenths and clamps to their original ranges. When both are on, synchronization comes first. Scaling adjusts the signed offsets, not final movement speed.
 
 Movement speed adds an offset to the native movement multiplier. The other five use factor `1+x` for nonnegative x and `1/(1-x)` for negative x. Jump height means held-jump duration, not exact height in tiles; flight duration does not grant infinite flight.
 
@@ -63,8 +63,8 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 ### ✨ 主要功能
 
-- **六项原生运动属性：**移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。支持精确输入、加减按钮及滑块；范围 −5.0 至 10.0，步进 0.1，默认 0.0。
-- **全局调整：**将六项基准调整量同步至同一数值，或以 0–200% 整体倍率缩放调整量（步进 1%，默认 100%）。两项开关均默认关闭；缩放保留基准值。
+- **六项原生运动属性：**移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。支持精确输入、加减按钮及滑块；范围 -5.0 至 10.0，步进 0.1，默认 0.0。
+- **全局调整：**将六项基准调整量同步至同一数值，或以 0-200% 整体倍率缩放调整量（步进 1%，默认 100%）。两项开关均默认关闭；缩放保留基准值。
 - **多人联机控制：**默认服务端统一控制；本地独立控制允许每位玩家使用自己的设置。服务端设置默认仅房主可修改。
 - **实时统计：**76 项统计涵盖运动、生存、各职业战斗属性、召唤及实用属性。右键默认开启的状态 Buff 可打开或关闭统计；在控制设置中绑定两个统计快捷键。
 - **可选联动：**模组实时配置器（LMC）支持符合条件的实时设置及只读统计；召唤与Buff管理器（SBM）支持状态面板。均非必需依赖。
@@ -72,7 +72,7 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 ### 🎮 使用方式
 
-进入模组配置 → 移动速度限制器 → 服务端设置，选择配置模式。在对应设置页面从小幅调整开始并保存。0 表示不调整。全局同步与整体倍率缩放相互独立：同步修改六项保存的基准值（编辑单项会退出同步）；缩放计算基准调整量的倍率、舍入至一位小数并限制在原范围内。两项同时开启时先同步再缩放。缩放的是带符号的调整量，而不是最终移速。
+进入模组配置 -> 移动速度限制器 -> 服务端设置，选择配置模式。在对应设置页面从小幅调整开始并保存。0 表示不调整。全局同步与整体倍率缩放相互独立：同步修改六项保存的基准值（编辑单项会退出同步）；缩放计算基准调整量的倍率、舍入至一位小数并限制在原范围内。两项同时开启时先同步再缩放。缩放的是带符号的调整量，而不是最终移速。
 
 移速使用原生运动倍率的加法偏移；其余五项正数 x 使用 `1+x`，负数使用 `1/(1-x)`。跳跃高度指持续起跳时间，并非精确格数；飞行续航不赋予无限飞行。
 
@@ -108,22 +108,22 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 ## 📦 Installation / 安装
 
-- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) — subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
-- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) — install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
-- 🛠️ Source / 源码：place `MovementSpeedLimiter` under `ModSources`, keep the native `tModLoader.targets`, then Workshop → Develop Mods → Build + Reload. / 将同名源码目录放入 ModSources，保留原生 targets 文件，构建并重载。
+- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
+- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) - install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
+- 🛠️ Source / 源码：place `MovementSpeedLimiter` under `ModSources`, keep the native `tModLoader.targets`, then Workshop -> Develop Mods -> Build + Reload. / 将同名源码目录放入 ModSources，保留原生 targets 文件，构建并重载。
 
 ## 📋 Changelog & documentation / 更新日志与文档
 
-[CHANGELOG.md](CHANGELOG.md) · [Release notes / 发行说明](RELEASE_NOTES.md) · [Development Standard / 开发规范](docs/development_standard.md) · [Historical releases / 历史版本](docs/releases/README.md)
+[CHANGELOG.md](CHANGELOG.md) / [Release notes / 发行说明](RELEASE_NOTES.md) / [Development Standard / 开发规范](docs/development_standard.md) / [Historical releases / 历史版本](docs/releases/README.md)
 
 ## 🧩 Anakin's QoL Collection / 同系列模组
 
 [View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-- <img src="docs/assets/live_mod_config/icon_small.png" width="30" height="30" alt="LiveModConfig icon"> **Live Mod Config 模组实时配置器** — [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
-- <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** — [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
-- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** — [GitHub](https://github.com/AnakinHuang/SummonBuffManager) · Workshop link pending first publication / 工坊链接待首次发行
-- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** — [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) · Workshop link pending first publication / 工坊链接待首次发行
+- <img src="docs/assets/live_mod_config/icon_small.png" width="30" height="30" alt="LiveModConfig icon"> **Live Mod Config 模组实时配置器** - [GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
+- <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** - [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [GitHub](https://github.com/AnakinHuang/SummonBuffManager) / Workshop link pending first publication / 工坊链接待首次发行
+- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** - [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) / Workshop link pending first publication / 工坊链接待首次发行
 
 All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
 

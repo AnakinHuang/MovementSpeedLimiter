@@ -1,8 +1,8 @@
 # 📋 Changelog
 
-## 4.1.1 — Series Consolidation
+## 4.1.1 - Series Consolidation
 
-- Global synchronization and independent 0–200% overall adjustment scaling in both scopes.
+- Global synchronization and independent 0-200% overall adjustment scaling in both scopes.
 - Default-on native status Buff shortcut; 76 live statistics with explicit availability and typed V2 data; preserve V1 and optional LMC scalar integration.
 - Native precise numeric input and keyboard focus repair; unified bilingual sections, tooltips, welcome guide and server settings protection.
 - Optional LMC read-only and SBM status panel integration; retain independent use and native ownership.
@@ -10,7 +10,7 @@
 
 ### 🇨🇳 中文更新日志
 
-- 两种控制模式均支持全局同步调整与独立 0–200% 整体倍率缩放。
+- 两种控制模式均支持全局同步调整与独立 0-200% 整体倍率缩放。
 - 默认开启原生状态 Buff 快捷入口；76 项实时统计明确区分可用性并支持 V2 状态数据，保留 V1 及可选 LMC 标量联动。
 - 原生精确输入与键盘焦点修复；统一双语分区、悬停提示、欢迎语及服务端设置权限保护。
 - 可选 LMC 只读统计与 SBM 状态面板联动；保留独立使用及原生所有权。
