@@ -44,12 +44,16 @@ Server-authoritative gameplay options follow native permissions. LMC and OTC are
 [h2]🧩 五个模组[/h2]
 [list]
 [*][b]移动速度限制器 (MSL)[/b] - 六项原生运动属性调整、全局同步/缩放及 76 项只读统计。双端安装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
 [*][b]模组实时配置器 (LMC)[/b] - 非暂停式实时标量编辑、搜索、收藏、安全控制、经典或新版快捷按钮及只读面板。纯客户端。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 [*][b]透明度控制器 (OTC)[/b] - 17 项独立绘制倍率、受支持版本的自身地图头像、手动分类及排除。纯客户端。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
 [*][b]召唤与Buff管理器 (SBM)[/b] - Buff 容量、召唤物优先级及移除预测、原生 Buff 合集、自定义合集及只读状态面板。双端安装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 [*][b]装备与时装切换器 (EVS)[/b] - 独立时装可见性、可选功能性时装盔甲/饰品、原生套装计算、栏位限额及排除。双端安装。
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 [/list]
-各模组的正式工坊与 GitHub 链接见上方对应条目。
 
 [h2]✨ 可选联动[/h2]
 统一中英双语原生配置、精确输入、独立统计、提供者状态 Buff、可选 LMC 实时配置及 SBM 只读状态面板。五模组共提供 203 项统计，实际数据及支持路径取决于加载的游戏与模组。各模组保持自身特色，均可独立运行。
