@@ -84,6 +84,8 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 ## 📸 Screenshots / 游戏截图
 
+> These captures retain their original Icon v2 appearance; the approved v4.1.1 artwork is Icon v3. / 实机图保留拍摄时的 Icon v2 外观，v4.1.1 正式发行素材采用 Icon v3。
+
 Real in-game captures from the accepted core. Paired images show the same feature, not necessarily identical values or scroll positions. / 已验收核心的真实实机画面；双语组展示同一功能，不一定采用完全相同的数值或滚动位置。
 
 ### Status Buff and live movement statistics / 运动状态 Buff 与实时属性

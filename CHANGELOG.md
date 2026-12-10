@@ -6,7 +6,7 @@
 - Default-on native status Buff shortcut; 76 live statistics with explicit availability and typed V2 data; preserve V1 and optional LMC scalar integration.
 - Native precise numeric input and keyboard focus repair; unified bilingual sections, tooltips, welcome guide and server settings protection.
 - Optional LMC read-only and SBM status panel integration; retain independent use and native ownership.
-- Icon v2 and curated bilingual screenshots; unified series release documents.
+- Icon v3 and curated bilingual screenshots; unified series release documents.
 
 ### 🇨🇳 中文更新日志
 
@@ -14,7 +14,7 @@
 - 默认开启原生状态 Buff 快捷入口；76 项实时统计明确区分可用性并支持 V2 状态数据，保留 V1 及可选 LMC 标量联动。
 - 原生精确输入与键盘焦点修复；统一双语分区、悬停提示、欢迎语及服务端设置权限保护。
 - 可选 LMC 只读统计与 SBM 状态面板联动；保留独立使用及原生所有权。
-- Icon v2、精选双语截图与系列发行文档统一。
+- Icon v3、精选双语截图与系列发行文档统一。
 
 ## 3.0.0 - Movement Diagnostics
 

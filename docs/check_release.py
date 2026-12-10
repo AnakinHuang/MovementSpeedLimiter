@@ -177,7 +177,7 @@ require("ReadOnlyStatisticsLayout.Band(heading, 4, 26)" in section and
 shared_layout_raw = (root / "Common/UI/ReadOnlyStatisticsLayout.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(shared_layout_raw)).encode() + b"\0" + shared_layout_raw).hexdigest() ==
         "9586acd2173d971f04027d0778a1c613cfc50ef6", "Shared full statistics layout source")
-require(standard_hash == "2ae2c40515e913b763706e658f1aa2716853fa81", "Canonical five-mod standard blob")
+require(standard_hash == "477fb1af7e686572bb098aa31501440e252db01e", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B / D.1: retain the existing row IDs; new global rows append after PlayerStatistics.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
@@ -294,6 +294,10 @@ for rel, expected_blob in {
     if rel.startswith("docs/assets/") and rel.endswith("/icon_small.png"):
         require(readme.count(rel) == 1, "Sibling icon reference " + rel)
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
+from publication_contract import audit_publication
+publication_raw = (root / "docs/publication_contract.py").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "1d62b335e3bc0abe5d086eaca43aef811bd0ce4d", "Canonical publication contract")
+errors.extend(audit_publication(root, "MovementSpeedLimiter"))
 for error in errors:
     print("ERROR:", error)
 if errors:
