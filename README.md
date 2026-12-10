@@ -1,169 +1,133 @@
 <div align="center">
 
-<img src="./icon.png" width="80" alt="Movement Speed Limiter icon">
+<img src="icon.png" width="80" alt="Movement Speed Limiter icon">
 
 # Movement Speed Limiter 移动速度限制器
 
-> **v4.1.0 Joint Validation Candidate / 联合验收候选** — development branch only. Published version badges, historical screenshots and release text below are retained pending Joint III acceptance and Joint IV v4.1.1 publication. / 以下为历史发行资料，尚未授权正式发行。
-
-**Your speed. Your control.**
-
+**Your speed. Your control.**  
 *Sometimes, faster isn't better.*
 
-![Version](https://img.shields.io/badge/version-3.0.0-14b8a6)
-![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Target version](https://img.shields.io/badge/target-v4.1.1-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<img src="./icon_workshop.png" width="480" alt="Movement Speed Limiter artwork">
+> **v4.1.1 publication preparation / 正式发行准备** — v4.1.0 Joint Validation Candidate core accepted; this branch is not a published v4.1.1 package. / 核心已验收，本分支不代表已正式发行。
 
-[🎮 Steam Workshop - Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [🌐 English](#why-this-mod) / [🇨🇳 简体中文](#中文介绍) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975) / [📦 Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [💬 Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues)
+<img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
+
+[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [📦 Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [💬 Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) · [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+
+[English](#english) · [简体中文](#simplified-chinese) · [Screenshots / 游戏截图](#screenshots)
 
 </div>
 
-<a name="why-this-mod"></a>
+<a id="english"></a>
 
-## 💡 Why this mod?
+## 🌐 English
 
-In heavily modded Terraria, especially in late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) playthroughs, equipment and buffs can make movement so fast that precise positioning becomes frustrating.
+### 💡 Why I made this mod
 
-Your character becomes stronger, your equipment gets better, and your movement speed keeps increasing. A small adjustment in position turns into overshooting your destination; building, exploring and navigating platforms become unnecessarily frustrating.
+In late-game Calamity and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. I wanted comfortable movement without giving up earned equipment or replacing Terraria’s movement system.
 
-I didn't want to remove the equipment bonuses I had earned, replace Terraria's movement system, or impose an arbitrary maximum velocity. I just wanted to move at a speed that felt comfortable.
+Inspired by [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748), MSL adjusts native attributes rather than overriding final velocity.
 
-That's why I created Movement Speed Limiter.
+### ✨ Features
 
-## ✨ Features
+- **Six native adjustments:** Movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed. Precise input, ± buttons and sliders; −5.0 to 10.0, step 0.1, default 0.0.
+- **Global controls:** Synchronize all six base adjustments to one value, or scale their adjustment magnitudes from 0–200% (step 1%, default 100%). Both switches default off. Scaling preserves saved base values.
+- **Multiplayer control:** Server (Shared) is the default; Local (Individual) lets each player use personal settings. Server settings are host-protected by default.
+- **Live statistics:** 76 statistics cover movement, survival, class combat modifiers, summoning and utility. Right-click the default-on status Buff to open or close statistics; bind the two statistics shortcuts in Controls.
+- **Optional integrations:** Live Mod Config (LMC) supports eligible live settings and read-only statistics; Summon & Buff Manager (SBM) supports the status panel. Both are optional.
+- **Quality of life:** bilingual native tooltips, optional welcome guide, movable statistics window and opt-in local debug logging.
 
-- Local debug mode (off by default), on-demand chat report and draggable live movement statistics window; bind both statistics keys in Controls.
-- Shared local-player snapshots with jump-context and wing-hook sampling; unavailable samples are marked N/A.
-- Optional versioned read-only panel provider for future Live Mod Config integration; existing scalar API retained.
-- Normalize C# conventions and avoid duplicate movement packets when only diagnostic settings change.
+### 🎮 Getting started
 
-- Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed. Inspired by the [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) player editor.
-- Optional [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration through its public scalar editor API.
-- Native float sliders and precise numeric input (-5.0 to 10.0, step 0.1, default 0).
-- Readable multiline bilingual configuration tooltips.
-- Server mode for shared settings; Local mode for individual preferences.
-- Multiplayer synchronization and packet validation.
-- English and Simplified Chinese localization.
-- No additional mod dependencies.
+Open Mod Configuration → Movement Speed Limiter → Server Settings and choose a configuration mode. Use the corresponding settings page, adjust small values first, and save. Zero means no adjustment. The two global controls are independent: synchronization changes all six saved bases (editing an individual value exits sync); scaling multiplies the bases, rounds to tenths and clamps to their original ranges. When both are on, synchronization comes first. Scaling adjusts the signed offsets, not final movement speed.
 
-## 📸 Screenshots / 游戏截图
+Movement speed adds an offset to the native movement multiplier. The other five use factor `1+x` for nonnegative x and `1/(1-x)` for negative x. Jump height means held-jump duration, not exact height in tiles; flight duration does not grant infinite flight.
 
-### 🎮 In-game demonstrations / 实机演示
+### 🛠️ Compatibility
 
-<table>
-<tr><th>English</th><th>简体中文</th></tr>
-<tr><td><img src="docs/screenshots/demo_en_1.png" width="400" alt="Demonstration 1, English file"></td><td><img src="docs/screenshots/demo_zh_1.png" width="400" alt="实机演示 1，中文文件"></td></tr>
-<tr><td><img src="docs/screenshots/demo_en_2.png" width="400" alt="Demonstration 2, English file"></td><td><img src="docs/screenshots/demo_zh_2.png" width="400" alt="实机演示 2，中文文件"></td></tr>
-<tr><td><img src="docs/screenshots/demo_en_3.png" width="400" alt="Demonstration 3, English file"></td><td><img src="docs/screenshots/demo_zh_3.png" width="400" alt="实机演示 3，中文文件"></td></tr>
-</table>
+Both sides must install compatible versions in multiplayer; upgrade together (v1 and v2 packets differ). MSL does not impose a hard speed cap or grant wings. Special movement, mounts and custom flight may not follow all native adjustment paths. Statistics distinguish observed samples from unavailable values; later mods may change sampled values. The status Buff occupies one real native slot and waits when full; it grants no gameplay bonuses. This is a cooperative QoL tool, not anti-cheat. No additional mod dependencies; English and Simplified Chinese.
 
-### ⚙️ Native configuration / 原生设置
+<a id="simplified-chinese"></a>
 
-<table>
-<tr><th>Server Settings</th><th>Local Settings</th></tr>
-<tr><td><img src="docs/screenshots/settings_server_en.png" width="400" alt="English server settings"></td><td><img src="docs/screenshots/settings_local_en.png" width="400" alt="English local settings"></td></tr>
-<tr><th>服务端设置</th><th>本地设置</th></tr>
-<tr><td><img src="docs/screenshots/settings_server_zh.png" width="400" alt="中文服务端设置"></td><td><img src="docs/screenshots/settings_local_zh.png" width="400" alt="中文本地设置"></td></tr>
-</table>
+## 🇨🇳 简体中文
 
-Screenshots supplied by us show the accepted movement implementation. Server Settings selects the control mode; Local Settings controls personal adjustments in Local mode.
-
-截图由我们提供，来自已验收的 v2.0.0 开发基线。服务端设置用于选择控制模式，本地设置用于本地模式下的个人属性调节。
-
-## 🎮 Configuration
-
-| Setting | Value |
-| --- | --- |
-| Default | `0.0` |
-| Range | `-5.0` to `10.0` |
-| Increment | `0.1` |
-
-Open **Mod Configuration -> Server Settings** to choose a mode. In Local mode, use Local Settings to adjust your own values. Save the configuration to apply changes.
-
-| Setting | Native effect |
-| --- | --- |
-| Movement Speed | Additive offset to moveSpeed |
-| Movement Acceleration | Run acceleration multiplier |
-| Jump Height | Held-jump duration, not exact tile height |
-| Jump Speed | Native per-player jump speed boost |
-| Flight Height / Duration | Maximum wing flight time |
-| Flight Speed | Native horizontal and vertical wing parameters |
-
-Zero leaves each attribute unchanged. Movement speed retains the original additive offset; the other five use factor `1+x` for nonnegative x and `1/(1-x)` for negative x. At -5 the factor is 1/6; at +10 it is 11. Start small: combined adjustments interact and extreme movement values may be impractical. These are not final speed or height percentages.
-
-## 🌐 Multiplayer
-
-| Mode | Behavior |
-| --- | --- |
-| Server | Six shared adjustments for all players |
-| Local | Each player chooses their own six adjustments; clients send their settings to the server |
-
-All players joining a multiplayer world must have the mod enabled and use the same compatible version. The v2 packet format is incompatible with v1; upgrade together. Local mode does not broadcast personal settings to other clients. This is a cooperative configuration tool, not an anti-cheat mechanism.
-
-## ⚡ How it works
-
-The mod applies an additive offset to `Player.moveSpeed`, adjusts native `jumpSpeedBoost`, `runAcceleration`, held-jump ticks and wing parameters using native hooks and a scoped jump-height detour. It does not directly override velocity, impose a hard cap or grant wings. New adjustments skip mounts; special flight mechanisms may bypass native hooks. Actual results depend on equipment, buffs, other mods and hook ordering. [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)'s jump-speed meter does not measure held-jump duration. See [technical review](docs/review_v2.0.1.md).
-
-We passed all 27 final v2.0.1 release-candidate checks, including dedicated-server, reconnect, slot-reuse and controlled invalid-packet tests. We also completed the three-mod joint regression and tooltip validation. No noticeable new performance issue was observed in a large modpack; no independent benchmark is claimed. Universal mod compatibility is not guaranteed.
-
-## 📦 Installation
-
-- 🎮 **Steam Workshop:** [Subscribe on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589), then enable the mod in tModLoader.
-- 📦 **Manual:** Download [MovementSpeedLimiter.tmod](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest/download/MovementSpeedLimiter.tmod) from the [latest published release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) and place it in your tModLoader Mods directory and enable it.
-- 🛠️ **From source:** Place the source folder named `MovementSpeedLimiter` in `Documents/My Games/Terraria/tModLoader/ModSources/`. Launch tModLoader, open **Workshop -> Develop Mods**, then select **Build + Reload** and enable the mod.
-
-<a name="中文介绍"></a>
-
-## 🇨🇳 中文介绍
-
-**你的速度，由你掌控。**
-
+**你的速度，由你掌控。**  
 *有时候，更快并不意味着更好。*
 
-在[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)等大型模组的后期，随着装备和 Buff 不断叠加，角色移动速度可能快到难以精准操作。我不想为了减速而舍弃装备，也不想粗暴地覆盖游戏原有的移动机制，只想让角色以自己觉得舒服的速度移动。
+### 💡 开发初衷
 
-于是，Movement Speed Limiter 诞生了。
+在灾厄等大型整合包后期，装备与 Buff 的叠加可能使角色快到难以精准走位。我希望不舍弃已经获得的装备、不替换原生运动机制，也能舒适地移动。
+
+受 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 启发，MSL 调整原生属性，而非覆盖最终速度。
 
 ### ✨ 主要功能
 
-- 六项原生运动属性调节：移动速度、移动加速度、跳跃高度、跳跃速度、飞行续航及飞行速度，而非强制限制最终速度。
-- 可选通过 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 通用协议进行实时编辑，无硬依赖。
-- 原生滑动条与精确数值输入，范围 -5.0 至 10.0，步进 0.1，默认 0。
-- 中英文配置提示分行显示。
-- 服务端统一控制与本地独立控制双模式。
-- 多人联机配置同步及网络数据验证。
-- 支持简体中文与英文，无额外前置模组依赖。
+- **六项原生运动属性：**移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。支持精确输入、加减按钮及滑块；范围 −5.0 至 10.0，步进 0.1，默认 0.0。
+- **全局调整：**将六项基准调整量同步至同一数值，或以 0–200% 整体倍率缩放调整量（步进 1%，默认 100%）。两项开关均默认关闭；缩放保留基准值。
+- **多人联机控制：**默认服务端统一控制；本地独立控制允许每位玩家使用自己的设置。服务端设置默认仅房主可修改。
+- **实时统计：**76 项统计涵盖运动、生存、各职业战斗属性、召唤及实用属性。右键默认开启的状态 Buff 可打开或关闭统计；在控制设置中绑定两个统计快捷键。
+- **可选联动：**模组实时配置器（LMC）支持符合条件的实时设置及只读统计；召唤与Buff管理器（SBM）支持状态面板。均非必需依赖。
+- **体验优化：**双语原生悬停提示、可选欢迎语、可移动统计窗口及默认关闭的本地调试日志。
 
-### 📦 使用与安装
+### 🎮 使用方式
 
-进入模组配置 -> 服务端设置，选择控制模式。本地模式下，在本地设置中调整个人数值并保存配置。0 不调整；移速保留加法偏移，其余五项正数 x 使用 1+x，负数 x 使用 1/(1-x)。跳跃高度指持续起跳时间，飞行高度指翅膀续航，并非直接指定格数。建议从较小数值开始，组合及极端数值可能影响操作。
+进入模组配置 → 移动速度限制器 → 服务端设置，选择配置模式。在对应设置页面从小幅调整开始并保存。0 表示不调整。全局同步与整体倍率缩放相互独立：同步修改六项保存的基准值（编辑单项会退出同步）；缩放计算基准调整量的倍率、舍入至一位小数并限制在原范围内。两项同时开启时先同步再缩放。缩放的是带符号的调整量，而不是最终移速。
 
-可直接在 [Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589)，或从 [GitHub Release](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/latest) 下载编译文件。源码编译方式见上方 Installation。
+移速使用原生运动倍率的加法偏移；其余五项正数 x 使用 `1+x`，负数使用 `1/(1-x)`。跳跃高度指持续起跳时间，并非精确格数；飞行续航不赋予无限飞行。
 
-本模组使用原生属性与 Hook，不覆盖最终速度、不赋予翅膀；新增属性跳过坐骑，特殊飞行机制可能不受影响。[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)跳跃速度统计不包含持续起跳时间。我们已通过 v2.0.1 最终候选版 27/27 验收，包含专用服务器、重连、栏位复用及受控异常数据包检查；我们也已通过三模组联合回归及提示优化验收；大型整合包中未观察到明显新增性能问题，但未进行独立性能基准测量。联机各方须使用兼容版本，v1 与 v2 数据包不兼容。不保证兼容所有模组，也不属于反作弊工具。
+### 🛠️ 兼容性
 
-## 📋 Changelog / 更新日志
+联机双方均需安装兼容版本，并同步升级（v1 与 v2 数据包不兼容）。MSL 不强制设置移速上限，也不赋予翅膀。特殊移动、坐骑及自定义飞行可能不经过全部原生调整路径。统计区分实际观察与不可用数据，后续模组可能修改采样值。状态 Buff 占用一个原生 Buff 栏位，满栏时等待空位，不提供额外属性。本工具用于合作式体验优化，并非反作弊工具。中英双语，无额外前置依赖。
 
-v2.0.1 consolidates the accepted six-attribute implementation and final series release resources. See [CHANGELOG.md](CHANGELOG.md), [release notes](RELEASE_NOTES.md) and [historical release notes](docs/releases/README.md).
+<a id="screenshots"></a>
 
-v2.0.1 整合已验收的六项运动属性实现与系列发行资源。
+## 📸 Screenshots / 游戏截图
+
+Real in-game captures from the accepted core. Paired images show the same feature, not necessarily identical values or scroll positions. / 已验收核心的真实实机画面；双语组展示同一功能，不一定采用完全相同的数值或滚动位置。
+
+### Status Buff and live movement statistics / 运动状态 Buff 与实时属性
+
+| English | 简体中文 |
+| --- | --- |
+| <img src="docs/screenshots/screenshot_status_buff_en.png" width="420" alt="Status Buff and live movement statistics"> | <img src="docs/screenshots/screenshot_status_buff_zh.png" width="420" alt="运动状态 Buff 与实时属性"> |
+
+### Local movement adjustments / 本地运动属性精确调整
+
+| English | 简体中文 |
+| --- | --- |
+| <img src="docs/screenshots/screenshot_native_local_en.png" width="420" alt="Local movement adjustments"> | <img src="docs/screenshots/screenshot_native_local_zh.png" width="420" alt="本地运动属性精确调整"> |
+
+### Server permissions, modes and global controls / 服务端权限、配置模式与全局调整
+
+| English | 简体中文 |
+| --- | --- |
+| <img src="docs/screenshots/screenshot_native_server_en.png" width="420" alt="Server permissions, modes and global controls"> | <img src="docs/screenshots/screenshot_native_server_zh.png" width="420" alt="服务端权限、配置模式与全局调整"> |
+
+## 📦 Installation / 安装
+
+- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) — subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
+- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) — install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
+- 🛠️ Source / 源码：place `MovementSpeedLimiter` under `ModSources`, keep the native `tModLoader.targets`, then Workshop → Develop Mods → Build + Reload. / 将同名源码目录放入 ModSources，保留原生 targets 文件，构建并重载。
+
+## 📋 Changelog & documentation / 更新日志与文档
+
+[CHANGELOG.md](CHANGELOG.md) · [Release notes / 发行说明](RELEASE_NOTES.md) · [Development Standard / 开发规范](docs/development_standard.md) · [Historical releases / 历史版本](docs/releases/README.md)
 
 ## 🧩 Anakin's QoL Collection / 同系列模组
 
-[🔗 View the complete collection / 查看完整合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+[View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-- 🧩 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) - [💻 GitHub](https://github.com/AnakinHuang/LiveModConfig) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
-- 🧩 [Opacity & Transparency Controller](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) - [💻 GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- **Live Mod Config 模组实时配置器** — [GitHub](https://github.com/AnakinHuang/LiveModConfig) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
+- **Opacity & Transparency Controller 透明度控制器** — [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
+- **Summon & Buff Manager 召唤与Buff管理器** — [GitHub](https://github.com/AnakinHuang/SummonBuffManager) · Workshop link pending first publication / 工坊链接待首次发行
+- **Equipment & Vanity Switch 装备与时装切换器** — [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) · Workshop link pending first publication / 工坊链接待首次发行
 
-All three mods work independently; [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) integration is optional. / 三个模组均可独立运行，[Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 联动为可选功能。
+All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
 
 ## 💬 Feedback & credits / 反馈与致谢
 
-Feedback and contributions are welcome through [GitHub Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues).
-
-Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) for inspiration.
+[GitHub Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues). Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) for inspiration. / 感谢 tModLoader 社区及 DragonLens 带来的启发。
 
 ## 📜 License / 开源协议
 
@@ -178,16 +142,3 @@ Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/s
 献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。
 
 </div>
-
-## v3.0.0 运动诊断
-
-- 本地调试模式（默认关闭）、聊天栏详细统计和可拖动实时运动属性窗口；请在控制设置绑定两个统计快捷键。
-- 共享本地玩家运动快照，在跳跃上下文和翅膀 Hook 中采样，不可用数据明确标记。
-- 新增供后续 Live Mod Config 集成的可选版本化只读面板数据接口，保留原有标量接口。
-- 统一 C# 代码规范，避免仅修改诊断设置时重复发送运动同步包。
-
-### Native configuration theme / 原生设置主题
-
-The native config page uses the series teal palette, themed setting rows and sliders, and localized vanilla item section icons. Configuration values, permissions and behavior remain unchanged. LMC v3.0.0 can mirror the eligible sections and native presentation metadata.
-
-原生设置采用系列青绿主题、对应设置行及滑块颜色，并使用原生物品图标作为双语分区标识。不改变配置值、权限或功能；LMC v3.0.0 可同步可编辑分区及原生样式。

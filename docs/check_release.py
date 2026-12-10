@@ -99,8 +99,8 @@ require(root.name == "MovementSpeedLimiter", "Source folder must be MovementSpee
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
 readme = read("README.md")
-require("version-3.0.0-" in readme, "Historical released README badge retained until final publication")
-require("v4.1.0 Joint Validation Candidate" in readme, "Candidate notice (not a published version)")
+require("target-v4.1.1-" in readme and "v4.1.1 publication preparation" in readme, "Explicit staged release target")
+require("v4.1.0 Joint Validation Candidate" in readme and "not a published v4.1.1 package" in readme, "Accepted core notice; not a published version")
 if args.final:
     require(False, "Joint III acceptance, final assets and v4.1.1 publication metadata are pending")
 require("MIT License" in read("LICENSE"), "Missing MIT license")
@@ -128,17 +128,29 @@ for path in root.rglob("*"):
         data = read(str(path.relative_to(root)))
         require(chr(0xFFFD) not in data and not any(ord(c) < 32 and c not in "\t\n\r" for c in data),
                 "Corrupt text/control character: " + str(path.relative_to(root)))
-if args.final:
-    expected = [f"demo_{lang}_{i}.png" for i in (1,2,3) for lang in ("en","zh")] + [f"settings_{scope}_{lang}.png" for scope in ("local","server") for lang in ("en","zh")]
-    seen = {}
-    for name in expected:
-        rel = "docs/screenshots/" + name
-        require(png_size(rel) is not None and rel in readme, "Missing screenshot/reference " + rel)
-        if (root / rel).is_file():
-            digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
-            if digest in seen:
-                require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
-            seen[digest] = name
+# Selected publication screenshots are required on this staging branch.
+expected = {
+    "screenshot_status_buff_en.png": "ba44b82b8d69c9d5f925c15116b840f792c4d1f8d19916be0d600ad19b3fc7b2",
+    "screenshot_status_buff_zh.png": "68c8cb876f9dd96117c11497291ad7bc398577026c9a0ad425d009b053d3fa60",
+    "screenshot_native_local_en.png": "a44ae09d3b6f465e5c514da6cca20147c85470827134baf984873d45cfbbc35a",
+    "screenshot_native_local_zh.png": "a58100b290684c7ecdf45ac1f18f21a316be900128e636e68788fcaf62c477d9",
+    "screenshot_native_server_en.png": "1bd538e87bbccf9dfb449030d14222533eb58b612b8ec6d565ab14440f051e07",
+    "screenshot_native_server_zh.png": "6b3b40c9ef0adb8e883cda99a24a3a63b6b63801f020e3d5e205f1d91c090079",
+}
+seen = {}
+positions = []
+for name, expected_digest in expected.items():
+    rel = "docs/screenshots/" + name
+    require(png_size(rel) is not None and readme.count(rel) == 1, "Missing or repeated screenshot/reference " + rel)
+    if rel in readme:
+        positions.append(readme.index(rel))
+    if (root / rel).is_file():
+        digest = hashlib.sha256((root / rel).read_bytes()).hexdigest()
+        require(digest == expected_digest, "Selected screenshot bytes differ: " + rel)
+        if digest in seen:
+            require(False, "Duplicate screenshot; verify and replace: " + seen[digest] + " / " + name)
+        seen[digest] = name
+require(positions == sorted(positions) and len(positions) == len(expected), "Selected screenshot order (EN then ZH)")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
     if not path.is_file() or "__pycache__" in path.parts:
@@ -165,7 +177,7 @@ require("ReadOnlyStatisticsLayout.Band(heading, 4, 26)" in section and
 shared_layout_raw = (root / "Common/UI/ReadOnlyStatisticsLayout.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(shared_layout_raw)).encode() + b"\0" + shared_layout_raw).hexdigest() ==
         "9586acd2173d971f04027d0778a1c613cfc50ef6", "Shared full statistics layout source")
-require(standard_hash == "bf5a1e552604c883cf4e6bd21d1f5008b229817b", "Canonical five-mod standard blob")
+require(standard_hash == "2ae2c40515e913b763706e658f1aa2716853fa81", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B / D.1: retain the existing row IDs; new global rows append after PlayerStatistics.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")

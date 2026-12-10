@@ -1,53 +1,39 @@
-# Movement Speed Limiter v3.0.0 - Movement Diagnostics
+# Movement Speed Limiter v4.1.1 - Series Consolidation
 
 **Your speed. Your control.**
 
-*Sometimes, faster isn't better.*
+> Release notes prepared for the stable candidate; publication follows final joint authorization. / 正式候选发行说明，待最终联合发行授权。
 
 ## ✨ What's new
 
-- Local debug mode (off by default), on-demand chat report and draggable live movement statistics window; bind both statistics keys in Controls.
-- Shared local-player snapshots with jump-context and wing-hook sampling; unavailable samples are marked N/A.
-- Optional versioned read-only panel provider for future Live Mod Config integration; existing scalar API retained.
-- Normalize C# conventions and avoid duplicate movement packets when only diagnostic settings change.
-
-- Six native movement adjustments: movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed.
-- Shared server and individual local modes; all six values range from -5.0 to 10.0, step 0.1, default 0.
-- Precise input and native sliders, optional [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) scalar-editor integration, validated six-float synchronization.
-- Improve bilingual native configuration tooltips with readable line breaks.
-- Updated series artwork, screenshots, bilingual documentation and release checks; no additional mod dependencies.
+- Global synchronization and independent 0–200% overall adjustment scaling in both scopes.
+- Default-on native status Buff shortcut; 76 live statistics with explicit availability and typed V2 data; preserve V1 and optional LMC scalar integration.
+- Native precise numeric input and keyboard focus repair; unified bilingual sections, tooltips, welcome guide and server settings protection.
+- Optional LMC read-only and SBM status panel integration; retain independent use and native ownership.
+- Icon v2 and curated bilingual screenshots; unified series release documents.
 
 ## 🇨🇳 中文更新日志
 
-- 本地调试模式（默认关闭）、聊天栏详细统计和可拖动实时运动属性窗口；请在控制设置绑定两个统计快捷键。
-- 共享本地玩家运动快照，在跳跃上下文和翅膀 Hook 中采样，不可用数据明确标记。
-- 新增供后续 Live Mod Config 集成的可选版本化只读面板数据接口，保留原有标量接口。
-- 统一 C# 代码规范，避免仅修改诊断设置时重复发送运动同步包。
-
-- 六项原生运动属性：移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。
-- 服务端统一与本地独立模式；全部范围 -5.0 至 10.0，步进 0.1，默认 0。
-- 精确输入与原生滑块、可选 [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 标量控件协议、六项联机数值校验与同步。
-- 优化中英文原生配置提示的分行显示，提升可读性。
-- 统一系列图标、截图、双语文档及发行检查，无额外前置依赖。
+- 两种控制模式均支持全局同步调整与独立 0–200% 整体倍率缩放。
+- 默认开启原生状态 Buff 快捷入口；76 项实时统计明确区分可用性并支持 V2 状态数据，保留 V1 及可选 LMC 标量联动。
+- 原生精确输入与键盘焦点修复；统一双语分区、悬停提示、欢迎语及服务端设置权限保护。
+- 可选 LMC 只读统计与 SBM 状态面板联动；保留独立使用及原生所有权。
+- Icon v2、精选双语截图与系列发行文档统一。
 
 ## 🛠️ Compatibility / 兼容性
 
-Upgrade all multiplayer peers together: v1 and v2 wire formats differ. Existing SpeedAdjustment remains a float; effective off-grid values round to tenths. Jump height represents held-jump duration, not the [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) jump-speed meter. Special movement and wings may bypass native hooks. [Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) is optional.
+Both sides must install compatible versions in multiplayer; upgrade together (v1 and v2 packets differ). MSL does not impose a hard speed cap or grant wings. Special movement, mounts and custom flight may not follow all native adjustment paths. Statistics distinguish observed samples from unavailable values; later mods may change sampled values. The status Buff occupies one real native slot and waits when full; it grants no gameplay bonuses. This is a cooperative QoL tool, not anti-cheat. No additional mod dependencies; English and Simplified Chinese.
 
-联机各方同时升级；保留原有 float 配置字段，实际生效值舍入至一位小数。跳跃高度并非[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)跳速统计，特殊运动机制可能不受影响。[Live Mod Config](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 为可选功能。
-
-[Technical review / 技术审查](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/docs/review-v2.0.1.md)
+联机双方均需安装兼容版本，并同步升级（v1 与 v2 数据包不兼容）。MSL 不强制设置移速上限，也不赋予翅膀。特殊移动、坐骑及自定义飞行可能不经过全部原生调整路径。统计区分实际观察与不可用数据，后续模组可能修改采样值。状态 Buff 占用一个原生 Buff 栏位，满栏时等待空位，不提供额外属性。本工具用于合作式体验优化，并非反作弊工具。中英双语，无额外前置依赖。
 
 ## 📦 Installation / 安装
 
-- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - subscribe and enable the mod / 订阅后启用模组。
-- 📦 [MovementSpeedLimiter.tmod / 编译包](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/download/v2.0.1/MovementSpeedLimiter.tmod) - install the matching version manually / 手动安装对应版本。
-- 🛠️ [Source and build instructions / 源码与构建说明](https://github.com/AnakinHuang/MovementSpeedLimiter/tree/v2.0.1) - build from the matching source tag / 从对应源码标签构建。
+[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [📦 Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [💬 Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) · [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-## 🔗 Project links / 项目链接
+[🎮 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) · [📦 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) · [💬 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) · [🧩 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-[💻 GitHub](https://github.com/AnakinHuang/MovementSpeedLimiter) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) / [📋 Changelog / 更新日志](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/CHANGELOG.md) / [📜 MIT License / 开源协议](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/LICENSE)
+## 📋 Accepted core / 已验收核心
 
-[🧩 Anakin's QoL Collection / 同系列模组合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+The frozen v4.1.0 core (`6b59df2`) passed 113/113 MSL cases within the 1,839/1,839 joint run. Ten native localization files were EXACT across the series. The v4.1.1 package still requires the final release gate; these are core acceptance results, not a new package test. / v4.1.0 核心已通过上述验收；v4.1.1 最终构建包仍需发行门槛复验。
 
-Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) for inspiration. / 感谢 tModLoader 社区与 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 带来的启发。
+[CHANGELOG](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/CHANGELOG.md) · [MIT License](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/LICENSE)

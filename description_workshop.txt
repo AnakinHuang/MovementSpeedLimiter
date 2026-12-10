@@ -1,79 +1,69 @@
 [h1]Movement Speed Limiter[/h1]
 [b]Your speed. Your control.[/b]
-[i]Sometimes, faster isn't better.[/i]
+[i]Sometimes, faster isn’t better.[/i]
 
-A lightweight, open-source quality-of-life mod for Terraria and tModLoader 1.4.4.
+Terraria · tModLoader 1.4.4 Stable · English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-In late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and other large modpacks, equipment and buffs can make precise movement difficult. I wanted comfortable movement without giving up equipment or replacing Terraria's movement system.
-
-[h2]⚡ What Makes It Different?[/h2]
-Inspired by [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url], this mod adjusts six native movement attributes instead of overriding velocity or imposing a hard speed cap.
+In late-game Calamity and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. I wanted comfortable movement without giving up earned equipment or replacing Terraria’s movement system.
 
 [h2]✨ Features[/h2]
 [list]
-[*]Movement speed, run acceleration, jump height/duration, jump speed, wing duration and wing speed.
-[*]Local debug mode (off by default), chat statistics and a live movement window. Bind the two statistics shortcuts in Controls.
-[*]Native sliders and precise numeric input: -5.0 to 10.0, step 0.1, default 0.
-[*]Server Mode: shared settings. Local Mode: individual settings synchronized to the server.
-[*]Optional [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] integration.
-[*]Validated multiplayer packets, multiline tooltips, English and Simplified Chinese; no extra dependencies.
+[*][b]Six native adjustments:[/b] Movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed. Precise input, ± buttons and sliders; −5.0 to 10.0, step 0.1, default 0.0.
+[*][b]Global controls:[/b] Synchronize all six base adjustments to one value, or scale their adjustment magnitudes from 0–200% (step 1%, default 100%). Both switches default off. Scaling preserves saved base values.
+[*][b]Multiplayer control:[/b] Server (Shared) is the default; Local (Individual) lets each player use personal settings. Server settings are host-protected by default.
+[*][b]Live statistics:[/b] 76 statistics cover movement, survival, class combat modifiers, summoning and utility. Right-click the default-on status Buff to open or close statistics; bind the two statistics shortcuts in Controls.
+[*][b]Optional integrations:[/b] Live Mod Config (LMC) supports eligible live settings and read-only statistics; Summon & Buff Manager (SBM) supports the status panel. Both are optional.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Open Mod Configuration -> Server Settings to choose a control mode. In Local Mode, adjust your values in Local Settings and save. Zero leaves attributes unchanged. Movement speed uses an additive offset; the other five use 1+x for nonnegative x and 1/(1-x) for negative x. Jump height means held-jump duration; flight height means wing duration. Start small.
+Choose Server (Shared) or Local (Individual) in Server Settings. Start with small values and save. Zero leaves each attribute unchanged. Overall scaling affects adjustment magnitudes, not final movement speed.
 
-[h2]🛠️ Stability & Compatibility[/h2]
-Both sides must install compatible versions in multiplayer (v1/v2 packets differ). Special movement or wings may bypass native hooks. Results depend on equipment, buffs and other mods; this is not an anti-cheat tool. We passed v2.0.1 release and joint regression checks; universal compatibility is not guaranteed.
+[h2]🛠️ Compatibility[/h2]
+Both sides need compatible versions in multiplayer. Special movement and custom flight may bypass native hooks. The status Buff uses one native slot and grants no bonuses. No extra dependencies; optional integrations only.
 
 [hr][/hr]
 [h1]🇨🇳 移动速度限制器[/h1]
 [b]你的速度，由你掌控。[/b]
 [i]有时候，更快并不意味着更好。[/i]
 
-适用于泰拉瑞亚和 tModLoader 1.4.4 的轻量开源体验优化模组。
+泰拉瑞亚 · tModLoader 1.4.4 Stable · 中英双语
 
 [h2]💡 开发初衷[/h2]
-在[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]等大型整合包后期，装备和 Buff 叠加可能使精准走位变得困难。我希望不舍弃装备、不替换原生运动机制，也能舒适地移动。
-
-[h2]⚡ 它有什么不同？[/h2]
-受 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] 启发，本模组调整六项原生运动属性，不覆盖速度或设置硬性上限。
+在灾厄等大型整合包后期，装备与 Buff 的叠加可能使角色快到难以精准走位。我希望不舍弃已经获得的装备、不替换原生运动机制，也能舒适地移动。
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*]移动速度、移动加速度、跳跃高度、跳跃速度、飞行续航及飞行速度。
-[*]原生滑块及精确输入：-5.0 至 10.0，步进 0.1，默认 0。
-[*]服务端统一控制、本地独立控制及联机同步。
-[*]可选 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] 联动。
-[*]联机数据校验、分行提示、中英双语，无额外前置依赖。
+[*][b]六项原生运动属性：[/b]移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。支持精确输入、加减按钮及滑块；范围 −5.0 至 10.0，步进 0.1，默认 0.0。
+[*][b]全局调整：[/b]将六项基准调整量同步至同一数值，或以 0–200% 整体倍率缩放调整量（步进 1%，默认 100%）。两项开关均默认关闭；缩放保留基准值。
+[*][b]多人联机控制：[/b]默认服务端统一控制；本地独立控制允许每位玩家使用自己的设置。服务端设置默认仅房主可修改。
+[*][b]实时统计：[/b]76 项统计涵盖运动、生存、各职业战斗属性、召唤及实用属性。右键默认开启的状态 Buff 可打开或关闭统计；在控制设置中绑定两个统计快捷键。
+[*][b]可选联动：[/b]模组实时配置器（LMC）支持符合条件的实时设置及只读统计；召唤与Buff管理器（SBM）支持状态面板。均非必需依赖。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-进入模组配置 -> 服务端设置选择控制模式；本地模式下在本地设置调整并保存。0 不调整；移速使用加法偏移，其余五项正数使用 1+x，负数使用 1/(1-x)。跳跃高度指持续起跳时间，飞行高度指翅膀续航。建议从小幅调整开始。
+在服务端设置中选择统一或独立控制模式，从小幅调整开始并保存。0 表示不调整。整体倍率缩放影响调整量，而不是最终移速。
 
-[h2]🛠️ 稳定性与兼容性[/h2]
-联机双方须安装兼容版本（v1 与 v2 数据包不兼容）。特殊运动或翅膀可能绕过原生接口；效果取决于装备、Buff 和其他模组，本工具并非反作弊工具。我们已通过 v2.0.1 发行及联合回归验收，不保证兼容所有模组。
+[h2]🛠️ 兼容性[/h2]
+联机双方均需安装兼容版本。特殊移动与自定义飞行可能绕过原生接口。状态 Buff 占用一个原生栏位，无额外属性。无额外前置依赖，联动为可选功能。
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
-💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub / 开源项目主页[/url]
-📦 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/releases]Releases / 正式版本[/url]
-💬 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/issues]Issues / 问题反馈[/url]
-📋 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/CHANGELOG.md]Changelog / 更新日志[/url]
-📜 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/LICENSE]MIT License / 开源协议[/url]
+[url=https://github.com/AnakinHuang/MovementSpeedLimiter]💻 GitHub / 开源项目[/url]
+[url=https://github.com/AnakinHuang/MovementSpeedLimiter/releases]📦 Releases / 正式版本[/url]
+[url=https://github.com/AnakinHuang/MovementSpeedLimiter/issues]💬 Issues / 问题反馈[/url]
+[url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/CHANGELOG.md]📋 Changelog / 更新日志[/url]
+[url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/LICENSE]📜 MIT License / 开源协议[/url]
 
-[h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
-🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]View the complete collection / 查看完整合集[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Opacity & Transparency Controller[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
+[h2]🧩 Anakin’s QoL Collection / 同系列模组[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]View the collection / 查看合集[/url]
+[url=https://github.com/AnakinHuang/LiveModConfig]Live Mod Config 模组实时配置器[/url] / [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url]
+[url=https://github.com/AnakinHuang/OpacityTransparencyController]Opacity & Transparency Controller 透明度控制器[/url] / [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url]
+[url=https://github.com/AnakinHuang/SummonBuffManager]Summon & Buff Manager 召唤与Buff管理器[/url]
+[url=https://github.com/AnakinHuang/EquipmentVanitySwitch]Equipment & Vanity Switch 装备与时装切换器[/url]
 
-All three mods work independently. / 三个模组均可独立运行。
-
-Thanks to the tModLoader community and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] for inspiration.
-感谢 tModLoader 社区与 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] 带来的启发。
+All five mods work independently. / 五个模组均可独立使用。
+Thanks to tModLoader and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] for inspiration. / 感谢 tModLoader 社区及 DragonLens 带来的启发。
 
 [b]Made for players who want to enjoy Terraria at their own pace.[/b]
 [b]献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。[/b]
-
-[h2]v3.0.0 运动诊断[/h2]
-本地调试模式默认关闭；可通过自定义快捷键输出详细运动属性或显示实时统计窗口。LMC 内嵌只读统计面板需等待兼容的 LMC 版本。
