@@ -9,11 +9,11 @@
 
 ![Version](https://img.shields.io/badge/version-v4.1.1-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update pending. / 最终维护者验收已完成，工坊更新待发布。
+> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update complete. / 最终维护者验收已完成，工坊更新完成。
 
 <img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
 
-[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [📦 Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [💬 Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+[🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
 [English](#english) / [简体中文](#simplified-chinese) / [Screenshots / 游戏截图](#screenshots)
 
@@ -44,7 +44,7 @@ Open Mod Configuration -> Movement Speed Limiter -> Server Settings and choose a
 
 Movement speed adds an offset to the native movement multiplier. The other five use factor `1+x` for nonnegative x and `1/(1-x)` for negative x. Jump height means held-jump duration, not exact height in tiles; flight duration does not grant infinite flight.
 
-### 🛠️ Compatibility
+### 🛠️ Stability & Compatibility
 
 Both sides must install compatible versions in multiplayer; upgrade together (v1 and v2 packets differ). MSL does not impose a hard speed cap or grant wings. Special movement, mounts and custom flight may not follow all native adjustment paths. Statistics distinguish observed samples from unavailable values; later mods may change sampled values. The status Buff occupies one real native slot and waits when full; it grants no gameplay bonuses. This is a cooperative QoL tool, not anti-cheat. No additional mod dependencies; English and Simplified Chinese.
 
@@ -76,7 +76,7 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 移速使用原生运动倍率的加法偏移；其余五项正数 x 使用 `1+x`，负数使用 `1/(1-x)`。跳跃高度指持续起跳时间，并非精确格数；飞行续航不赋予无限飞行。
 
-### 🛠️ 兼容性
+### 🛠️ 稳定性与兼容性
 
 联机双方均需安装兼容版本，并同步升级（v1 与 v2 数据包不兼容）。MSL 不强制设置移速上限，也不赋予翅膀。特殊移动、坐骑及自定义飞行可能不经过全部原生调整路径。统计区分实际观察与不可用数据，后续模组可能修改采样值。状态 Buff 占用一个原生 Buff 栏位，满栏时等待空位，不提供额外属性。本工具用于合作式体验优化，并非反作弊工具。中英双语，无额外前置依赖。
 
@@ -120,10 +120,10 @@ Real in-game captures from the accepted core. Paired images show the same featur
 
 [View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
-- <img src="docs/assets/live_mod_config/icon_small.png" width="30" height="30" alt="LiveModConfig icon"> **Live Mod Config 模组实时配置器** - [GitHub](https://github.com/AnakinHuang/LiveModConfig) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)
-- <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** - [GitHub](https://github.com/AnakinHuang/OpacityTransparencyController) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669)
-- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [GitHub](https://github.com/AnakinHuang/SummonBuffManager) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)
-- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** - [GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch) / [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368)
+- <img src="docs/assets/live_mod_config/icon_small.png" width="30" height="30" alt="LiveModConfig icon"> **Live Mod Config 模组实时配置器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [💻 GitHub](https://github.com/AnakinHuang/LiveModConfig)
+- <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [💻 GitHub](https://github.com/AnakinHuang/OpacityTransparencyController)
+- <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> **Summon & Buff Manager 召唤与Buff管理器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) / [💻 GitHub](https://github.com/AnakinHuang/SummonBuffManager)
+- <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> **Equipment & Vanity Switch 装备与时装切换器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368) / [💻 GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch)
 
 All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
 

@@ -2,10 +2,11 @@
 
 **Your speed. Your control.**
 
-> v4.1.1 Stable / 稳定版 - Final maintainer acceptance complete. Workshop update pending. / 最终维护者验收已完成，工坊更新待发布。
+*Sometimes, faster isn't better.*
+
+> v4.1.1 Stable / 稳定版 - Final maintainer acceptance and Workshop update complete. / 最终维护者验收及工坊更新完成。
 
 ## ✨ What's new
-
 - Global synchronization and independent 0-200% overall adjustment scaling in both scopes.
 - Default-on native status Buff shortcut; 76 live statistics with explicit availability and typed V2 data; preserve V1 and optional LMC scalar integration.
 - Native precise numeric input and keyboard focus repair; unified bilingual sections, tooltips, welcome guide and server settings protection.
@@ -13,14 +14,13 @@
 - Icon v3 and curated bilingual screenshots; unified series release documents.
 
 ## 🇨🇳 中文更新日志
-
 - 两种控制模式均支持全局同步调整与独立 0-200% 整体倍率缩放。
 - 默认开启原生状态 Buff 快捷入口；76 项实时统计明确区分可用性并支持 V2 状态数据，保留 V1 及可选 LMC 标量联动。
 - 原生精确输入与键盘焦点修复；统一双语分区、悬停提示、欢迎语及服务端设置权限保护。
 - 可选 LMC 只读统计与 SBM 状态面板联动；保留独立使用及原生所有权。
 - Icon v3、精选双语截图与系列发行文档统一。
 
-## 🛠️ Compatibility / 兼容性
+## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
 Both sides must install compatible versions in multiplayer; upgrade together (v1 and v2 packets differ). MSL does not impose a hard speed cap or grant wings. Special movement, mounts and custom flight may not follow all native adjustment paths. Statistics distinguish observed samples from unavailable values; later mods may change sampled values. The status Buff occupies one real native slot and waits when full; it grants no gameplay bonuses. This is a cooperative QoL tool, not anti-cheat. No additional mod dependencies; English and Simplified Chinese.
 
@@ -28,12 +28,24 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 ## 📦 Installation / 安装
 
-[🎮 Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [📦 Releases](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [💬 Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) / [🧩 Collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+[🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases)
 
-[🎮 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [📦 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [💬 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) / [🧩 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+Subscribe and enable, or install a matching published `.tmod` on both sides. / 双端订阅并启用，或安装对应已发行编译包。
 
 ## 📋 Accepted core / 已验收核心
 
 The frozen v4.1.0 core (`6b59df2`) passed 113/113 MSL cases within the 1,839/1,839 joint run. Ten native localization files were EXACT across the series. The v4.1.1 RC passed the final joint validation and maintainer acceptance. / v4.1.1 候选包已通过最终联合验收及维护者签收。
 
-[CHANGELOG](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/CHANGELOG.md) / [MIT License](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/LICENSE)
+## 💬 Feedback & Project Links / 反馈与项目链接
+
+[💻 GitHub / 开源项目主页](https://github.com/AnakinHuang/MovementSpeedLimiter)
+
+[💬 Issues / 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues)
+
+[📋 Changelog / 更新日志](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/CHANGELOG.md)
+
+[📜 MIT License / 开源协议](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/LICENSE)
+
+## 🧩 Anakin's QoL Collection / 同系列模组
+
+[🔗 View the complete collection / 查看完整合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)

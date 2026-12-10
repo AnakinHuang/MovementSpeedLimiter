@@ -1,0 +1,68 @@
+[h1]Anakin's QoL Collection[/h1]
+[b]Your game. Your control.[/b]
+[i]Five independent quality-of-life mods. One consistent experience.[/i]
+
+Terraria / tModLoader 1.4.4 Stable / English / 简体中文
+
+[b]Series Consolidation[/b] - MSL / LMC / OTC / EVS v4.1.1; SBM v4.1.2.
+
+[h2]💡 About the Collection[/h2]
+Built for players who enjoy Terraria and large modpacks, but want more control over movement, live settings, visual effects, summons, Buffs and equipment. Each mod works independently, without additional required mod dependencies. Use only the tools you need, or combine all five for optional shared statistics and Status Buff integrations.
+
+[h2]🧩 The Five Mods[/h2]
+[list]
+[*][b]Movement Speed Limiter (MSL)[/b] - Six native movement adjustments, synchronization/scaling and 76 read-only statistics. Both-side installation.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
+[*][b]Live Mod Config (LMC)[/b] - Non-pausing live scalar editing, search, favorites, safety controls, classic or current launcher and read-only panels. Client-only.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
+[*][b]Opacity & Transparency Controller (OTC)[/b] - 17 independent drawing multipliers, local map portraits on supported builds, manual classification and exclusions. Client-only.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
+[*][b]Summon & Buff Manager (SBM)[/b] - Buff capacity, summon priority and removal prediction, native Buff collections, custom groups and read-only Status Panels. Both-side installation.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
+[*][b]Equipment & Vanity Switch (EVS)[/b] - Independent vanity visibility and optional functional vanity armor/accessories, native set evaluation, slot limits and exclusions. Both-side installation.
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
+[/list]
+
+[h2]✨ Better Together[/h2]
+Consistent bilingual native configuration, precise inputs, independent statistics, provider Status Buffs, optional LMC live configuration and SBM read-only Status Panels. The five mods expose 203 statistics in total; actual values and supported paths depend on the loaded game and mods. Each mod retains its own identity and can run independently.
+
+[h2]🛠️ Stability & Compatibility[/h2]
+Server-authoritative gameplay options follow native permissions. LMC and OTC are client-only; MSL, SBM and EVS require matching installation on both sides. Match SBM capacity across clients/server and reload after changing it. Native HUD integration in SBM and extra EVS functional effects are opt-in; exact Buff capacity defaults on and carries risk. Read each mod's warnings before enabling experimental options. No universal compatibility or performance guarantee.
+
+[hr][/hr]
+[h1]🇨🇳 Anakin's QoL Collection / 模组合集[/h1]
+[b]你的游戏，由你掌控。[/b]
+[i]五个独立的体验优化模组，一套统一的游玩体验。[/i]
+
+适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
+
+[b]系列整合[/b] - MSL / LMC / OTC / EVS v4.1.1；SBM v4.1.2。
+
+[h2]💡 关于合集[/h2]
+为喜爱泰拉瑞亚及大型整合包、希望更自由控制移动、实时设置、视觉特效、召唤物、Buff 与装备的玩家而制作。每个模组均可独立使用，无额外强制模组前置；可按需选择，也可同时使用五个模组，享受可选的统计及状态 Buff 联动。
+
+[h2]🧩 五个模组[/h2]
+[list]
+[*][b]移动速度限制器 (MSL)[/b] - 六项原生运动属性调整、全局同步/缩放及 76 项只读统计。双端安装。
+[*][b]模组实时配置器 (LMC)[/b] - 非暂停式实时标量编辑、搜索、收藏、安全控制、经典或新版快捷按钮及只读面板。纯客户端。
+[*][b]透明度控制器 (OTC)[/b] - 17 项独立绘制倍率、受支持版本的自身地图头像、手动分类及排除。纯客户端。
+[*][b]召唤与Buff管理器 (SBM)[/b] - Buff 容量、召唤物优先级及移除预测、原生 Buff 合集、自定义合集及只读状态面板。双端安装。
+[*][b]装备与时装切换器 (EVS)[/b] - 独立时装可见性、可选功能性时装盔甲/饰品、原生套装计算、栏位限额及排除。双端安装。
+[/list]
+各模组的正式工坊与 GitHub 链接见上方对应条目。
+
+[h2]✨ 可选联动[/h2]
+统一中英双语原生配置、精确输入、独立统计、提供者状态 Buff、可选 LMC 实时配置及 SBM 只读状态面板。五模组共提供 203 项统计，实际数据及支持路径取决于加载的游戏与模组。各模组保持自身特色，均可独立运行。
+
+[h2]🛠️ 稳定性与兼容性[/h2]
+游戏机制设置遵循原生服务端权限。LMC、OTC 为纯客户端；MSL、SBM、EVS 需双端安装匹配版本。SBM 容量需双端一致，修改后重载。SBM 原生 HUD 集成及 EVS 额外功能效果需主动开启；强制 Buff 容量默认开启且属于风险选项。启用实验性功能前请阅读各模组风险提示。不保证兼容所有模组或性能表现。
+
+[hr][/hr]
+[h2]💬 Feedback & Credits / 反馈与致谢[/h2]
+See the individual GitHub repositories for source code, licenses, credits, documentation and issue reports. / 源码、开源协议、致谢、使用文档与问题反馈请参阅各模组 GitHub 仓库。
+
+Thanks to the Terraria and tModLoader communities, the authors whose work inspired these tools, and everyone who helps test them.
+感谢泰拉瑞亚与 tModLoader 社区、为这些工具带来启发的模组作者，以及每一位参与测试的玩家。
+
+[b]Made for players who want to enjoy Terraria at their own pace.[/b]
+[b]献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。[/b]
