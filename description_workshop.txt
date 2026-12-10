@@ -60,7 +60,7 @@ Both sides need compatible versions in multiplayer. Special movement and custom 
 [url=https://github.com/AnakinHuang/LiveModConfig]Live Mod Config 模组实时配置器[/url] / [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url]
 [url=https://github.com/AnakinHuang/OpacityTransparencyController]Opacity & Transparency Controller 透明度控制器[/url] / [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url]
 [url=https://github.com/AnakinHuang/SummonBuffManager]Summon & Buff Manager 召唤与Buff管理器[/url]
-[url=https://github.com/AnakinHuang/EquipmentVanitySwitch]Equipment & Vanity Switch 装备与时装切换器[/url]
+[url=https://github.com/AnakinHuang/EquipmentVanitySwitch]Equipment & Vanity Switch 装备与时装切换器[/url] / [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url]
 
 All five mods work independently. / 五个模组均可独立使用。
 Thanks to tModLoader and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] for inspiration. / 感谢 tModLoader 社区及 DragonLens 带来的启发。
