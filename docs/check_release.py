@@ -158,7 +158,13 @@ section = read("Common/UI/ReadOnlySection.cs")
 require("new ReadOnlySection(group)" in statistics_ui and 'new("", 1f)' in statistics_row and "Height.Set(64, 0)" in statistics_row and "Height.Set(34, 0)" in section, "Read-only section band and native-size text")
 standard_bytes = (root / "docs/development_standard.md").read_bytes()
 standard_hash = hashlib.sha1(b"blob " + str(len(standard_bytes)).encode() + b"\0" + standard_bytes).hexdigest()
-require("heading.Top.Set(4, 0)" in section and "heading.Left.Set(8, 0)" in section and "Append(heading)" in section, "Read-only section inset")
+# F.2 owns the geometry on a passive band, not directly on the UIText.
+require("ReadOnlyStatisticsLayout.Band(heading, 4, 26)" in section and
+        "band.Left.Set(8, 0)" in section and "band.Width.Set(-16, 1)" in section and
+        "Append(band)" in section, "Read-only section inset")
+shared_layout_raw = (root / "Common/UI/ReadOnlyStatisticsLayout.cs").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(shared_layout_raw)).encode() + b"\0" + shared_layout_raw).hexdigest() ==
+        "9586acd2173d971f04027d0778a1c613cfc50ef6", "Shared full statistics layout source")
 require(standard_hash == "8eb7a5eec70315ac6f9ec4126f240651ed5c018e", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B / D.1: retain the existing row IDs; new global rows append after PlayerStatistics.
