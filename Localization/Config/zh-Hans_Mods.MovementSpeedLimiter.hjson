@@ -10,7 +10,7 @@ Configs: {
 			Jumping: "[i:53] 跳跃"
 			Flight: "[i:493] 飞行"
 			StatusDisplay: "[i:395] 状态显示"
-			Diagnostics: "[i:3099] 调试诊断"
+			Diagnostics: "[i:3123] 调试诊断"
 		}
 
 		ShowWelcomeMessage: {
@@ -183,7 +183,7 @@ Configs: {
 		DisplayName: 服务端设置
 
 		Headers: {
-			ServerSettings: "[i:509] 服务端设置"
+			ServerSettings: "[i:327] 服务端设置"
 			General: "[i:509] 常规设置"
 			GroundMovement: "[i:54] 地面移动"
 			Jumping: "[i:53] 跳跃"

@@ -165,7 +165,7 @@ require("ReadOnlyStatisticsLayout.Band(heading, 4, 26)" in section and
 shared_layout_raw = (root / "Common/UI/ReadOnlyStatisticsLayout.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(shared_layout_raw)).encode() + b"\0" + shared_layout_raw).hexdigest() ==
         "9586acd2173d971f04027d0778a1c613cfc50ef6", "Shared full statistics layout source")
-require(standard_hash == "8eb7a5eec70315ac6f9ec4126f240651ed5c018e", "Canonical five-mod standard blob")
+require(standard_hash == "bf5a1e552604c883cf4e6bd21d1f5008b229817b", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B / D.1: retain the existing row IDs; new global rows append after PlayerStatistics.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
@@ -221,7 +221,7 @@ ordered_config = read("Common/MovementSpeedClientConfig.cs")
 require(ordered_config.rfind('[Header("StatusDisplay")]') < ordered_config.rfind('[Header("Diagnostics")]') and ordered_config.rfind('[Header("Diagnostics")]') == ordered_config.rfind("[Header(") and ordered_config.index("public bool DebugMode") > ordered_config.index("public bool ShowStatusBuff"), "Shared final status and diagnostics sections")
 for lang in ("en-US", "zh-Hans"):
     loc = read("Localization/Config/" + lang + "_Mods.MovementSpeedLimiter.hjson")
-    require('Diagnostics: "[i:3099]' in loc and 'StatusDisplay: "[i:395]' in loc, lang + ": shared icons")
+    require('Diagnostics: "[i:3123]' in loc and 'StatusDisplay: "[i:395]' in loc, lang + ": shared icons")
 
 require(all(t in movement_statistics for t in ("[MSL][DEBUG] state=enabled", "[MSL][DEBUG] state=disabled", "[MSL][DEBUG] event=adjustments", "now - lastLog < 30", "SameAs(lastLogged.Adjustments)")), "Bounded MSL debug file evidence")
 debug_body = movement_statistics.split("private static void UpdateDebug()", 1)[1].split("internal static void RequestPrint()", 1)[0]
@@ -249,6 +249,10 @@ require("GetStatisticsApiVersionV2" in read("MovementSpeedLimiter.cs") and "GetS
 precision_label_raw = (root / "Common/UI/NativePrecisionLabel.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(precision_label_raw)).encode() + b"\0" + precision_label_raw).hexdigest() == "dbf18e2f02b432643682bf3c832f4f0651710c9b", "Shared measured precision label")
 require("NativePrecisionLabel.Draw" in read("Common/UI/MovementSpeedAdjustmentElement.cs"), "Native precision header fits the reserved input area")
+from native_section_contract import audit_native_sections
+contract_raw = (root / "docs/native_section_contract.py").read_bytes()
+require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "598b9faed7bd6be014dffcdd158ab555526f224a", "Canonical native section contract")
+errors.extend(audit_native_sections(root, "MovementSpeedLimiter"))
 for error in errors:
     print("ERROR:", error)
 if errors:

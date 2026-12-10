@@ -29,7 +29,7 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
         float Read() => GlobalMovementPolicy.NormalizeEditor((float)GetObject(), min, max, increment);
         void Write(float value)
         {
-            if (!float.IsFinite(value))
+            if (!MemberInfo.CanWrite || !float.IsFinite(value))
                 return;
             float normalized = GlobalMovementPolicy.NormalizeEditor(value, min, max, increment);
             if ((float)GetObject() != normalized)
@@ -45,10 +45,12 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
         Append(inputPanel);
 
         var input = new FloatAdjustmentInput(Read, Write, increment == 1f ? "0" : "0.0");
-        input.Left.Set(5f, 0f);
-        input.Top.Set(4f, 0f);
-        input.Width.Set(-10f, 1f);
-        input.Height.Set(21f, 0f);
+        // Full visible numeric box; keep the accepted text inset.
+        input.Left.Set(0f, 0f);
+        input.Top.Set(0f, 0f);
+        input.Width.Set(0f, 1f);
+        input.Height.Set(0f, 1f);
+        input.IgnoresMouseInteraction = !MemberInfo.CanWrite;
         inputPanel.Append(input);
 
         AddStepButton("-", -increment, -42f);
@@ -62,8 +64,10 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
             button.Top.Set(2f, 0f);
             button.Width.Set(19f, 0f);
             button.Height.Set(28f, 0f);
+            button.IgnoresMouseInteraction = !MemberInfo.CanWrite;
             button.OnLeftClick += (_, _) =>
             {
+                if (!MemberInfo.CanWrite) return;
                 input.Commit();
                 Write(Read() + delta);
                 input.Refresh();
@@ -102,7 +106,7 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
 
         protected override void SetValue(object value)
         {
-            if (value is float number && float.IsFinite(number))
+            if (MemberInfo.CanWrite && value is float number && float.IsFinite(number))
             {
                 float normalized = GlobalMovementPolicy.NormalizeEditor(number, Min, Max, Increment);
                 if ((float)GetObject() != normalized)
@@ -136,11 +140,10 @@ internal sealed class FloatAdjustmentInput : UIElement
     public override void LeftClick(UIMouseEvent evt)
     {
         base.LeftClick(evt);
-        if (focused || (Main.CurrentInputTextTakerOverride != null &&
-            !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)))
+        // Restore the original MSL native local focus lifecycle.
+        if (IgnoresMouseInteraction || focused || !Main.hasFocus)
             return;
 
-        Main.CurrentInputTextTakerOverride = this;
         Main.clrInput();
         Main.inputTextEnter = false;
         Main.inputTextEscape = false;
@@ -151,7 +154,7 @@ internal sealed class FloatAdjustmentInput : UIElement
 
     public override void Update(GameTime gameTime)
     {
-        if (focused && (!Main.hasFocus || !ReferenceEquals(Main.CurrentInputTextTakerOverride, this)))
+        if (focused && (!Main.hasFocus || IgnoresMouseInteraction))
             Cancel();
 
         if (focused && Main.mouseLeft &&
@@ -166,11 +169,13 @@ internal sealed class FloatAdjustmentInput : UIElement
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
+        if (focused && (!Main.hasFocus || IgnoresMouseInteraction)) Cancel();
         if (focused)
         {
             PlayerInput.WritingText = true;
             Main.instance.HandleIME();
-            text = Main.GetInputText(text);
+            string next = Main.GetInputText(text);
+            if (next.Length <= 32 || next.Length < text.Length) text = next;
             if (Main.inputTextEscape)
             {
                 Main.inputTextEscape = false;
@@ -198,14 +203,12 @@ internal sealed class FloatAdjustmentInput : UIElement
             display += "|";
         CalculatedStyle dimensions = GetDimensions();
         Utils.DrawBorderString(spriteBatch, display,
-            new Vector2(dimensions.X, dimensions.Y), Color.White, 0.85f);
+            new Vector2(dimensions.X + 5f, dimensions.Y + 4f), Color.White, 0.85f);
     }
 
     private void ReleaseFocus()
     {
         focused = false;
-        if (ReferenceEquals(Main.CurrentInputTextTakerOverride, this))
-            Main.CurrentInputTextTakerOverride = null;
     }
 
     private void Cancel()

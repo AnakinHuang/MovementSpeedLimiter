@@ -10,7 +10,7 @@ Configs: {
 			Jumping: "[i:53] Jumping"
 			Flight: "[i:493] Flight"
 			StatusDisplay: "[i:395] Status display"
-			Diagnostics: "[i:3099] Diagnostics"
+			Diagnostics: "[i:3123] Diagnostics"
 		}
 
 		ShowWelcomeMessage: {
@@ -195,7 +195,7 @@ Configs: {
 		DisplayName: Server Settings
 
 		Headers: {
-			ServerSettings: "[i:509] Server settings"
+			ServerSettings: "[i:327] Server settings"
 			General: "[i:509] General"
 			GroundMovement: "[i:54] Ground movement"
 			Jumping: "[i:53] Jumping"
