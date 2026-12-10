@@ -2,7 +2,7 @@
 
 **Your speed. Your control.**
 
-> Release notes prepared for the stable candidate; publication follows final joint authorization. / 正式候选发行说明，待最终联合发行授权。
+> v4.1.1 Stable / 稳定版 - Final maintainer acceptance complete. Workshop update pending. / 最终维护者验收已完成，工坊更新待发布。
 
 ## ✨ What's new
 
@@ -34,6 +34,6 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 ## 📋 Accepted core / 已验收核心
 
-The frozen v4.1.0 core (`6b59df2`) passed 113/113 MSL cases within the 1,839/1,839 joint run. Ten native localization files were EXACT across the series. The v4.1.1 package still requires the final release gate; these are core acceptance results, not a new package test. / v4.1.0 核心已通过上述验收；v4.1.1 最终构建包仍需发行门槛复验。
+The frozen v4.1.0 core (`6b59df2`) passed 113/113 MSL cases within the 1,839/1,839 joint run. Ten native localization files were EXACT across the series. The v4.1.1 RC passed the final joint validation and maintainer acceptance. / v4.1.1 候选包已通过最终联合验收及维护者签收。
 
 [CHANGELOG](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/CHANGELOG.md) / [MIT License](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/LICENSE)

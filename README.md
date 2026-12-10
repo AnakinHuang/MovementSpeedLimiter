@@ -7,9 +7,9 @@
 **Your speed. Your control.**  
 *Sometimes, faster isn't better.*
 
-![Target version](https://img.shields.io/badge/target-v4.1.1-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Version](https://img.shields.io/badge/version-v4.1.1-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 publication preparation / 正式发行准备** - v4.1.0 Joint Validation Candidate core accepted; this branch is not a published v4.1.1 package. / 核心已验收，本分支不代表已正式发行。
+> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update pending. / 最终维护者验收已完成，工坊更新待发布。
 
 <img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
 

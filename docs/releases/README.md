@@ -1,6 +1,6 @@
 # Release metadata / 发行文档规范
 
-Use a title of `Movement Speed Limiter vX.Y.Z - Update theme` and the same bilingual sections in each release. The public metadata for previous releases can be updated from these files without changing source tags or assets. Current v4.1.1 preparation notes are in [RELEASE_NOTES.md](../../RELEASE_NOTES.md). Historical notes remain at their original source tags or in this archive; do not publish before the joint gate.
+Use a title of `Movement Speed Limiter vX.Y.Z - Update theme` and the same bilingual sections in each release. The public metadata for previous releases can be updated from these files without changing source tags or assets. Current v4.1.1 stable release notes are in [RELEASE_NOTES.md](../../RELEASE_NOTES.md). Historical notes remain at their original source tags or in this archive.
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ Use a title of `Movement Speed Limiter vX.Y.Z - Update theme` and the same bilin
 | v1.1.3 | Movement Speed Limiter v1.1.3 - Workshop Metadata & Visual Update | [Notes](v1.1.3.md) |
 | v2.0.1 | Movement Speed Limiter v2.0.1 - Series Integration | [Notes at source tag](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/RELEASE_NOTES.md) |
 | v3.0.0 | Movement Speed Limiter v3.0.0 - Movement Diagnostics | [Archived notes](v3.0.0.md) |
-| v4.1.1 | Movement Speed Limiter v4.1.1 - Series Consolidation (preparation) | [Current notes](../../RELEASE_NOTES.md) |
+| v4.1.1 | Movement Speed Limiter v4.1.1 - Series Consolidation | [Current notes](../../RELEASE_NOTES.md) |
 
 ## Repository About description
 
@@ -25,4 +25,4 @@ gh release edit v1.1.2 --repo AnakinHuang/MovementSpeedLimiter --title "Movement
 gh release edit v1.1.3 --repo AnakinHuang/MovementSpeedLimiter --title "Movement Speed Limiter v1.1.3 - Workshop Metadata & Visual Update" --notes-file docs/releases/v1.1.3.md
 ```
 
-Keep the release candidate branch until all three mods have passed final review.
+Retain the accepted release candidate branch as development history.
