@@ -5,7 +5,7 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-In late-game Calamity and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. I wanted comfortable movement without giving up earned equipment or replacing Terraria's movement system.
+In late-game Calamity and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. I wanted comfortable, precise movement without giving up earned equipment or replacing Terraria's movement system. MSL adjusts native attributes, not final velocity.
 
 [h2]✨ Features[/h2]
 [list]
@@ -17,10 +17,10 @@ In late-game Calamity and other large modpacks, equipment and Buffs can make mov
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Choose Server (Shared) or Local (Individual) in Server Settings. Start with small values and save. Zero leaves each attribute unchanged. Overall scaling affects adjustment magnitudes, not final movement speed.
+Choose Server (Shared) or Local (Individual) in Server Settings. Start with small values and save. Zero leaves each attribute unchanged. Sync writes all six bases; editing one exits sync. Scaling preserves bases and affects adjustment magnitudes, not final movement speed.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Both sides need compatible versions in multiplayer. Special movement and custom flight may bypass native hooks. The status Buff uses one native slot and grants no bonuses. No extra dependencies; optional integrations only.
+Both sides need compatible versions in multiplayer. MSL is not a hard speed cap or anti-cheat tool. Mounts, special movement and custom flight may bypass native adjustments. Statistics report observed values or unavailability, not guaranteed final attributes. The Status Buff waits for a free native slot and grants no bonuses. No extra dependencies; optional integrations only.
 
 [hr][/hr]
 [h1]🇨🇳 移动速度限制器[/h1]
@@ -30,7 +30,7 @@ Both sides need compatible versions in multiplayer. Special movement and custom 
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-在灾厄等大型整合包后期，装备与 Buff 的叠加可能使角色快到难以精准走位。我希望不舍弃已经获得的装备、不替换原生运动机制，也能舒适地移动。
+在灾厄等大型整合包后期，装备与 Buff 的叠加可能使角色快到难以精准走位。我希望不舍弃已经获得的装备、不替换原生运动机制，也能舒适、精准地移动。MSL 调整原生属性，而非覆盖最终速度。
 
 [h2]✨ 主要功能[/h2]
 [list]
@@ -42,10 +42,10 @@ Both sides need compatible versions in multiplayer. Special movement and custom 
 [/list]
 
 [h2]🎮 使用方式[/h2]
-在服务端设置中选择统一或独立控制模式，从小幅调整开始并保存。0 表示不调整。整体倍率缩放影响调整量，而不是最终移速。
+在服务端设置中选择统一或独立控制模式，从小幅调整开始并保存。0 表示不调整。同步写入六项基准值，修改单项退出同步；缩放保留基准值，影响调整量而非最终移速。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-联机双方均需安装兼容版本。特殊移动与自定义飞行可能绕过原生接口。状态 Buff 占用一个原生栏位，无额外属性。无额外前置依赖，联动为可选功能。
+联机双方均需安装兼容版本。MSL 不强制限制最终移速，也不是反作弊工具。坐骑、特殊移动及自定义飞行可能绕过原生调整。统计展示观察值或不可用状态，不保证最终属性。状态 Buff 等待原生空闲栏位，无额外属性。无额外前置依赖，联动为可选功能。
 
 [hr][/hr]
 [h2]💬 Feedback & Project Links / 反馈与项目链接[/h2]
@@ -63,6 +63,7 @@ Both sides need compatible versions in multiplayer. Special movement and custom 
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 
 All five mods work independently; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
+
 Thanks to tModLoader and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] for inspiration. / 感谢 tModLoader 社区及 DragonLens 带来的启发。
 
 [b]Made for players who want to enjoy Terraria at their own pace.[/b]
