@@ -4,7 +4,9 @@
 
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/movement_speed_limiter/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/movement_speed_limiter/title_light.svg"><img src="docs/assets/movement_speed_limiter/title_light.svg" width="632" alt="Movement Speed Limiter 移动速度限制器"></picture></h1>
 
-**Your speed. Your control.**  
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/movement_speed_limiter/slogan_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/movement_speed_limiter/slogan_light.svg"><img src="docs/assets/movement_speed_limiter/slogan_light.svg" alt="Your speed. Your control."></picture>
+
+**你的速度，由你掌控。**  
 *Sometimes, faster isn't better.*
 
 <img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
@@ -23,7 +25,7 @@
 
 ### 💡 Why we made this mod
 
-In late-game Calamity and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. I wanted comfortable movement without giving up earned equipment or replacing Terraria's movement system.
+In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. We wanted comfortable movement without giving up earned equipment or replacing Terraria's movement system.
 
 Inspired by [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748), MSL adjusts native attributes rather than overriding final velocity. Tune movement, acceleration, jumps and flight separately or together, without sacrificing the equipment that earned those bonuses.
 
@@ -33,7 +35,7 @@ Inspired by [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=
 - **Global controls:** Synchronize all six base adjustments to one value, or scale their adjustment magnitudes from 0-200% (step 1%, default 100%). Both switches default off. Scaling preserves saved base values; enable scaling before editing its multiplier.
 - **Multiplayer control:** Server (Shared) is the default; Local (Individual) lets each player use personal settings. Server settings are host-protected by default.
 - **Live statistics:** 76 statistics cover movement, survival, class combat modifiers, summoning and utility. Right-click the default-on status Buff to open or close statistics; bind the two statistics shortcuts in Controls.
-- **Optional integrations:** Live Mod Config (LMC) supports eligible live settings and read-only statistics; Summon & Buff Manager (SBM) supports the status panel. Both are optional.
+- **Optional integrations:** [Live Mod Config (LMC)](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) supports eligible live settings and read-only statistics; [Summon & Buff Manager (SBM)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) supports the status panel. Both are optional.
 - **Quality of life:** bilingual native tooltips, optional welcome guide, movable statistics window and opt-in local debug logging.
 
 ### 🎮 Getting started
@@ -55,7 +57,7 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 ### 💡 开发初衷
 
-在灾厄等大型整合包后期，装备与 Buff 的叠加可能使角色快到难以精准走位。我希望不舍弃已经获得的装备、不替换原生运动机制，也能舒适地移动。
+在灾厄等大型整合包后期，装备与 Buff 的叠加可能使角色快到难以精准走位。我们希望不舍弃已经获得的装备、不替换原生运动机制，也能舒适地移动。
 
 受 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 启发，MSL 调整原生属性，而非覆盖最终速度。无需舍弃带来属性加成的装备，即可独立或统一调整移动、加速、跳跃及飞行体验。
 
@@ -65,7 +67,7 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 - **全局调整：** 将六项基准调整量同步至同一数值，或以 0-200% 整体倍率缩放调整量（步进 1%，默认 100%）。两项开关均默认关闭；缩放保留基准值，开启全局倍率后才可调整倍率数值。
 - **多人联机控制：** 默认服务端统一控制；本地独立控制允许每位玩家使用自己的设置。服务端设置默认仅房主可修改。
 - **实时统计：** 76 项统计涵盖运动、生存、各职业战斗属性、召唤及实用属性。右键默认开启的状态 Buff 可打开或关闭统计；在控制设置中绑定两个统计快捷键。
-- **可选联动：** 模组实时配置器（LMC）支持符合条件的实时设置及只读统计；召唤与Buff管理器（SBM）支持状态面板。均非必需依赖。
+- **可选联动：** [模组实时配置器（LMC）](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)支持符合条件的实时设置及只读统计；[召唤与Buff管理器（SBM）](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)支持状态面板。均非必需依赖。
 - **体验优化：** 双语原生悬停提示、可选欢迎语、可移动统计窗口及默认关闭的本地调试日志。
 
 ### 🎮 使用方式
