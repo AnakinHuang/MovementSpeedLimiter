@@ -1,6 +1,6 @@
 # MSL IV-E — final global audit and core freeze
 
-Date: 2026-12-08. Maintainer requested final global review, cleanup, performance/compatibility review and core freeze, plus public API V2 for all four mods during final joint cross-review. Accepted runtime target f2653db9167d5b32bd76cba77678c8c03d147517. Prior shared DS f2d19a2ce4c8c4535fdad926f89921391e346b05; consolidated DS 2786912641fc0887966b39386f5f1f19cb04d8a9.
+Date: 2026-12-08. Our Team requested final global review, cleanup, performance/compatibility review and core freeze, plus public API V2 for all four mods during final joint cross-review. Accepted runtime target f2653db9167d5b32bd76cba77678c8c03d147517. Prior shared DS f2d19a2ce4c8c4535fdad926f89921391e346b05; consolidated DS 2786912641fc0887966b39386f5f1f19cb04d8a9.
 
 ## Accepted evidence and scope
 
