@@ -5,7 +5,7 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 About the Collection[/h2]
-I love a good Terraria modpack, but sometimes the little things get in the way: moving too fast, opening menus over and over, losing sight of a boss, losing a favorite summon, or choosing between a good-looking set of armor and a useful one. These five mods grew out of those frustrations. Pick just the ones you need, or use them together. None requires the others.
+We love a good Terraria modpack, but sometimes the little things get in the way: moving too fast, opening menus over and over, losing sight of a boss, losing a favorite summon, or choosing between a good-looking set of armor and a useful one. These five mods grew out of those frustrations. Pick just the ones you need, or use them together. None requires the others.
 
 [h2]🧩 The Five Mods[/h2]
 [list]
@@ -35,19 +35,19 @@ Playing with friends? LMC and OTC are client-only; MSL, SBM and EVS need matchin
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 关于合集[/h2]
-我很喜欢玩泰拉瑞亚大型整合包，不过有些小烦恼总是少不了：跑得太快、反复开关菜单、特效多到找不到 Boss、心爱的召唤物被挤掉，还有好看的装备和好用的装备只能二选一。这五个模组就是为了这些小事做的。按需订阅就好，想一起用也没问题，它们互不强制依赖。
+我们很喜欢玩泰拉瑞亚大型整合包，不过有些小烦恼总是少不了：跑得太快、反复开关菜单、特效多到找不到 Boss、心爱的召唤物被挤掉，还有好看的装备和好用的装备只能二选一。这五个模组就是为了这些小事做的。按需订阅就好，想一起用也没问题，它们互不强制依赖。
 
 [h2]🧩 五个模组[/h2]
 [list]
-[*][b]移动速度限制器 (MSL)[/b] - 装备照穿，速度自己定。六项原生运动属性、同步/带保护的倍率及 76 项只读统计。联机双端安装。
+[*][b]移动速度限制器 (MSL)[/b] - 装备照穿，速度自己定。六项原生运动属性、全局同步、不会改动单项设置的倍率及 76 项统计。联机双端安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
 [*][b]模组实时配置器 (LMC)[/b] - 少翻菜单，多玩一会儿。边玩边调符合条件的设置，搜索、收藏和查看统计，支持系列设置联动；开发者也有可选 API。纯客户端。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
 [*][b]透明度控制器 (OTC)[/b] - 别让 Boss 躲在自己的召唤物后面。17 项独立绘制倍率、三种绘制模式、受支持版本的自身地图头像、手动分类及排除。纯客户端。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]召唤与Buff管理器 (SBM)[/b] - 留住想留的召唤物，把一大片 Buff 整理顺眼。容量、四种优先级应用范围、移除预测、自动 Buff 分组、自定义合集及状态面板。联机双端安装。
+[*][b]召唤与Buff管理器 (SBM)[/b] - 留住想留的召唤物，把一大片 Buff 整理顺眼。Buff 栏默认自动整理，召唤物优先级按场景选择，支持自定义合集及状态面板。联机双端安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-[*][b]装备与时装切换器 (EVS)[/b] - 穿得帅也能按自己的玩法来。原盔甲与时装独立可见性、可选功能性装备、原生套装计算、限额及排除。联机双端安装。
+[*][b]装备与时装切换器 (EVS)[/b] - 穿得帅也能按自己的玩法来。原盔甲和时装分别显示或隐藏，也能按需让时装栏提供装备效果。联机双端安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 [/list]
 
@@ -55,7 +55,7 @@ Playing with friends? LMC and OTC are client-only; MSL, SBM and EVS need matchin
 想边玩边调设置，可以搭配 LMC；想整理支持联动的状态 Buff 面板，可以搭配 SBM。五个模组都有熟悉的双语原生配置和精确输入，共提供 204 项只读统计，实际数值及可用性取决于游戏和加载的模组。联动是锦上添花，不是必做功课。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-和朋友联机？LMC、OTC 只需自己安装；MSL、SBM、EVS 需要双端匹配版本，游戏机制遵循服务端权限。SBM 双端加载容量要一致，修改需重载，降低前请备份。强制容量默认开启（风险），自动整理 Buff 栏默认开启，EVS 额外效果默认关闭。想尝试实验性选项，先看看各模组的风险提示。不能保证所有模组组合的兼容性或性能。
+和朋友联机？LMC、OTC 只需自己安装；MSL、SBM、EVS 需要双端匹配版本，游戏机制遵循服务端权限。SBM 双端 Buff 容量需一致，修改后重载，降低前请备份。强制容量默认开启，请留意风险提示；Buff 栏默认自动整理，EVS 额外装备效果默认关闭。实验性功能按需开启，部分模组组合可能不兼容。
 
 [hr][/hr]
 [h2]💬 Feedback & Credits / 反馈与致谢[/h2]
