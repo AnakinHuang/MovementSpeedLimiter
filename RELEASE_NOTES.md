@@ -2,6 +2,8 @@
 
 **Your speed. Your control.**
 
+*Sometimes, faster isn't better.*
+
 ## ✨ What's new
 
 - Protect the global scale in local and server settings: enable scaling before editing the multiplier; keep all six saved adjustments.
