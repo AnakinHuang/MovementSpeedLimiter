@@ -9,14 +9,13 @@
 **你的速度，由你掌控。**  
 *Sometimes, faster isn't better.*
 
+![Source version](https://img.shields.io/badge/version-v4.2.0-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 <img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) / [💬 Issues / 问题反馈](https://github.com/AnakinHuang/MovementSpeedLimiter/issues) / [🧩 Collection / 合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
 [English](#english) / [简体中文](#simplified-chinese) / [Screenshots / 游戏截图](#screenshots)
-
-![Source version](https://img.shields.io/badge/version-v4.2.0-6ED7B4)
-
 </div>
 
 <a id="english"></a>
