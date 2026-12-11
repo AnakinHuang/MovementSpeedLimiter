@@ -1,24 +1,26 @@
-# Movement Speed Limiter v4.1.1 - Series Consolidation
+# Movement Speed Limiter v4.1.3 - Documentation & Publication Alignment
 
 **Your speed. Your control.**
 
 *Sometimes, faster isn't better.*
 
-> v4.1.1 Stable / 稳定版 - Final maintainer acceptance and Workshop update complete. / 最终维护者验收及工坊更新完成。
+> v4.1.3 - Documentation & Publication Alignment, in preparation; not yet released. / 文档与发行规范统一，发行准备中，尚未发行。
+>
+> Previous GitHub release: v4.1.1; the earlier Workshop update was submitted, but its public availability is not yet verified. / 上一 GitHub 正式版本为 v4.1.1；此前工坊更新已提交，尚未确认公开可用。
 
 ## ✨ What's new
-- Global synchronization and independent 0-200% overall adjustment scaling in both scopes.
-- Default-on native status Buff shortcut; 76 live statistics with explicit availability and typed V2 data; preserve V1 and optional LMC scalar integration.
-- Native precise numeric input and keyboard focus repair; unified bilingual sections, tooltips, welcome guide and server settings protection.
-- Optional LMC read-only and SBM status panel integration; retain independent use and native ownership.
-- Icon v3 and curated bilingual screenshots; unified series release documents.
+
+- Refine bilingual README, in-game and Workshop descriptions; align feature summaries, usage guidance, compatibility warnings and series links.
+- Clarify native movement adjustments, synchronization/scaling, multiplayer permissions and the limits of observed statistics.
+- Add the original collection background to the README and organize shared artwork layers and fixed frame masters without changing image bytes. Preserve curated in-game screenshots.
+- Preserve the accepted gameplay behavior, configuration defaults, public APIs, multiplayer scope and Icon v3 artwork.
 
 ## 🇨🇳 中文更新日志
-- 两种控制模式均支持全局同步调整与独立 0-200% 整体倍率缩放。
-- 默认开启原生状态 Buff 快捷入口；76 项实时统计明确区分可用性并支持 V2 状态数据，保留 V1 及可选 LMC 标量联动。
-- 原生精确输入与键盘焦点修复；统一双语分区、悬停提示、欢迎语及服务端设置权限保护。
-- 可选 LMC 只读统计与 SBM 状态面板联动；保留独立使用及原生所有权。
-- Icon v3、精选双语截图与系列发行文档统一。
+
+- 完善双语 README、游戏内简介及创意工坊描述，统一功能摘要、使用说明、兼容性警告与系列链接。
+- 明确原生运动属性调整、同步/缩放、联机权限及观察统计的边界。
+- 在 README 中引用原始合集背景，规范共享美术图层及固定边框母版的命名与归档，不改变图片字节；保留精选实机截图。
+- 保留已验收的游戏行为、配置默认值、公共 API、联机安装范围及 Icon v3 正式美术。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
@@ -30,11 +32,23 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases)
 
-Subscribe and enable, or install a matching published `.tmod` on both sides. / 双端订阅并启用，或安装对应已发行编译包。
+After release, update both client and server to matching versions via the existing Workshop subscription or the published `.tmod`. / 正式发行后，通过原有工坊订阅或已发行编译包同步更新客户端与服务端。
 
-## 📋 Accepted core / 已验收核心
+## 📋 Validation & release scope / 验收与发行范围
 
-The frozen v4.1.0 core (`6b59df2`) passed 113/113 MSL cases within the 1,839/1,839 joint run. Ten native localization files were EXACT across the series. The v4.1.1 RC passed the final joint validation and maintainer acceptance. / v4.1.1 候选包已通过最终联合验收及维护者签收。
+The frozen v4.1.0 Joint III-F core recorded 113/113 accepted MSL automated cases at [`6b59df2`](https://github.com/AnakinHuang/MovementSpeedLimiter/tree/6b59df2c3962bf315a0f252d3d991be5461b0425), within the 1,839/1,839 series run; ten native localization paths were EXACT. See the [immutable Core Freeze receipt](https://github.com/AnakinHuang/SummonBuffManager/blob/5c032bc99497c95d462da96e9368b3db2d48c607/docs/core_freeze_v4.1.0_20261210.md) for the evidence and its limits. These are historical core results, not new v4.1.3 tests.
+
+v4.1.0 Joint III-F 冻结核心在上述提交通过本模组 113/113 项自动化用例，系列合计 1,839/1,839，十项原生本地化文件 EXACT。具体证据与边界见不可变核心冻结记录。这些是历史核心验收结果，不是 v4.1.3 新执行的测试。
+
+The v4.1.3 documentation changes retain the previously accepted runtime scope; no new gameplay features are claimed. Static document and artwork checks have been performed for the completed phases. Final DS/checker alignment, package build and validation, maintainer sign-off and publication remain pending. Workshop submission and public availability are separate states.
+
+v4.1.3 文档变更继承此前已验收的运行时范围，不宣称新增游戏功能。已完成阶段已执行文档及美术静态核查；最终 DS/检查器统一、编译包构建及验证、维护者签收与发行仍待完成。工坊提交与公开可用为不同状态。
+
+## 🗂️ Previous release / 上一发行版本
+
+[v4.1.1 GitHub release / GitHub 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases/tag/v4.1.1) / [Archived original release notes / 原始发行说明归档](docs/releases/v4.1.1.md)
+
+The archived notes are preserved byte-for-byte as historical records; their old publication-status wording is not a current availability check. / 归档说明按原始字节保留，历史发行状态措辞不代表当前公开可用性验证。
 
 ## 💬 Feedback & Project Links / 反馈与项目链接
 
