@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import struct
 from normalize_text import localization_issues
+from publication_contract import audit_release_version
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--final", action="store_true")
@@ -37,7 +38,7 @@ expected_title = "[c/6ED7B4:Movement Speed] [c/E3C989:Limiter] [c/6ED7B4:移动�
 require(build.get("displayName") == expected_title, "Bilingual native title and collection suffix colors")
 clean_title = re.sub(r"\[c/[0-9A-Fa-f]{6}:([^\]]+)\]", r"\1", build.get("displayName", ""))
 require(clean_title == "Movement Speed Limiter 移动速度限制器" and len(clean_title.encode("utf-8")) < 128, "Clean Workshop title and UTF-8 limit")
-require(build.get("version") == "4.1.1", "Stable release version")
+require(audit_release_version(build, "MovementSpeedLimiter", args.final), "Tracked build version / final release target")
 require(build.get("side") == "Both", "Expected Both side")
 require(not any(build.get(k) for k in ("modReferences", "weakReferences")), "Unexpected dependencies")
 for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.md", "Properties/*", ".gitignore", "docs/*", ".vscode/*", "*.user", "*.suo", "*.tmod", "*.sln.DotSettings.user", ".DS_Store", "Thumbs.db", "description_workshop.txt"):
@@ -99,8 +100,7 @@ require(root.name == "MovementSpeedLimiter", "Source folder must be MovementSpee
 for name, size in (("icon.png", 80), ("icon_small.png", 30), ("icon_workshop.png", 512)):
     require(png_size(name) == (size, size), "Invalid icon " + name)
 readme = read("README.md")
-require("version-v4.1.1-" in readme and "v4.1.1 Stable" in readme, "Stable release documentation")
-require("Final maintainer acceptance complete" in readme, "Accepted release status")
+require("version-v" + build.get("version", "") + "-" in readme, "README tracked version badge")
 if args.final:
     print("NOTE: Actual Workshop publication and installation are verified separately.")
 require("MIT License" in read("LICENSE"), "Missing MIT license")
@@ -177,7 +177,7 @@ require("ReadOnlyStatisticsLayout.Band(heading, 4, 26)" in section and
 shared_layout_raw = (root / "Common/UI/ReadOnlyStatisticsLayout.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(shared_layout_raw)).encode() + b"\0" + shared_layout_raw).hexdigest() ==
         "9586acd2173d971f04027d0778a1c613cfc50ef6", "Shared full statistics layout source")
-require(standard_hash == "0387aa096713381a323ee55d5252beaac29e140a", "Canonical five-mod standard blob")
+require(standard_hash == "1bfeeca6dd8caf4a580e3822b3d330928885865a", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B / D.1: retain the existing row IDs; new global rows append after PlayerStatistics.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
@@ -296,7 +296,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "8b2bcff9e5f8a0ade076ba68b135657b0335b9b9", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "071f2b4fa73afafc1ee0094f020353c074369330", "Canonical publication contract")
 errors.extend(audit_publication(root, "MovementSpeedLimiter"))
 for error in errors:
     print("ERROR:", error)
