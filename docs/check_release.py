@@ -262,8 +262,9 @@ precision_label_raw = (root / "Common/UI/NativePrecisionLabel.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(precision_label_raw)).encode() + b"\0" + precision_label_raw).hexdigest() == "dbf18e2f02b432643682bf3c832f4f0651710c9b", "Shared measured precision label")
 require("NativePrecisionLabel.Draw" in read("Common/UI/MovementSpeedAdjustmentElement.cs"), "Native precision header fits the reserved input area")
 from native_section_contract import audit_native_sections
+require(all(token in read("Common/UI/MovementSpeedAdjustmentElement.cs") for token in ("client.ScaleGlobalMovement", "server.ScaleGlobalMovement", "if (!Editable", "editable() && MemberInfo.CanWrite")), "Global multiplier editor guard")
 contract_raw = (root / "docs/native_section_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "598b9faed7bd6be014dffcdd158ab555526f224a", "Canonical native section contract")
+require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "47d67acd677d7478562d829e75b70b7d373bc0b3", "Canonical native section contract")
 errors.extend(audit_native_sections(root, "MovementSpeedLimiter"))
 # Icon v3 publication assets: exact original bytes, including sibling documentation copies.
 for rel, expected_blob in {

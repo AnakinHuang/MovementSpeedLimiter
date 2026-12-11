@@ -1,6 +1,7 @@
 using AnakinsQoL.Internal;
 using System;
 using System.Globalization;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -17,6 +18,14 @@ namespace MovementSpeedLimiter.Common.UI;
 /// </summary>
 public sealed class MovementSpeedAdjustmentElement : ConfigElement
 {
+    private readonly Dictionary<UIElement, bool> originalMouse = new();
+    private bool Editable => MemberInfo.CanWrite &&
+        (MemberInfo.Name != "GlobalMovementScale" || (Item switch
+        {
+            MovementSpeedClientConfig client => client.ScaleGlobalMovement,
+            MovementSpeedServerConfig server => server.ScaleGlobalMovement,
+            _ => false
+        }));
     public override void OnBind()
     {
         base.OnBind();
@@ -29,7 +38,7 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
         float Read() => GlobalMovementPolicy.NormalizeEditor((float)GetObject(), min, max, increment);
         void Write(float value)
         {
-            if (!MemberInfo.CanWrite || !float.IsFinite(value))
+            if (!Editable || !float.IsFinite(value))
                 return;
             float normalized = GlobalMovementPolicy.NormalizeEditor(value, min, max, increment);
             if ((float)GetObject() != normalized)
@@ -67,7 +76,7 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
             button.IgnoresMouseInteraction = !MemberInfo.CanWrite;
             button.OnLeftClick += (_, _) =>
             {
-                if (!MemberInfo.CanWrite) return;
+                if (!Editable) return;
                 input.Commit();
                 Write(Read() + delta);
                 input.Refresh();
@@ -78,23 +87,46 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
         // Bind the real native FloatElement to the very same pending
         // member, not to a mirror property. Its native drag/tooltip logic
         // and SetObject -> SetPendingChanges pipeline remain intact.
-        var slider = new AdjustmentSlider();
+        var slider = new AdjustmentSlider(() => Editable);
         slider.Bind(MemberInfo, Item, List, Index);
         slider.OnBind();
         slider.Top.Set(34f, 0f);
         slider.Height.Set(30f, 0f);
         slider.Width.Set(0f, 1f);
         Append(slider);
+        originalMouse.Clear();
+        foreach (var child in Children) Capture(child);
+        UpdateMouse();
+    }
+
+    private void Capture(UIElement child)
+    {
+        originalMouse[child] = child.IgnoresMouseInteraction;
+        foreach (var element in child.Children) Capture(element);
+    }
+
+    private void UpdateMouse()
+    {
+        foreach (var entry in originalMouse)
+            entry.Key.IgnoresMouseInteraction = !Editable || entry.Value;
+    }
+
+    public override void Update(GameTime gameTime)
+    {
+        UpdateMouse();
+        base.Update(gameTime);
     }
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
         base.DrawSelf(spriteBatch);
-        NativePrecisionLabel.Draw(spriteBatch, GetDimensions(), TextDisplayFunction(), MemberInfo.CanWrite, ReloadRequired && ValueChanged);
+        NativePrecisionLabel.Draw(spriteBatch, GetDimensions(), TextDisplayFunction(), Editable, ReloadRequired && ValueChanged);
     }
 
     private sealed class AdjustmentSlider : FloatElement
     {
+        private readonly Func<bool> editable;
+        internal AdjustmentSlider(Func<bool> editable) => this.editable = editable;
         public override void OnBind()
         {
             base.OnBind();
@@ -106,7 +138,7 @@ public sealed class MovementSpeedAdjustmentElement : ConfigElement
 
         protected override void SetValue(object value)
         {
-            if (MemberInfo.CanWrite && value is float number && float.IsFinite(number))
+            if (editable() && MemberInfo.CanWrite && value is float number && float.IsFinite(number))
             {
                 float normalized = GlobalMovementPolicy.NormalizeEditor(number, Min, Max, Increment);
                 if ((float)GetObject() != normalized)

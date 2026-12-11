@@ -10,7 +10,7 @@ Configs: {
 			Jumping: "[i:53] Jumping"
 			Flight: "[i:493] Flight"
 			StatusDisplay: "[i:395] Status display"
-			Diagnostics: "[i:3123] Diagnostics"
+			Diagnostics: "[i:3123] Debug Mode"
 		}
 
 		ShowWelcomeMessage: {
@@ -26,62 +26,47 @@ Configs: {
 			Label: Enable global synchronization
 			Tooltip:
 				'''
-				Default off. On sets all six base adjustments
-				to the global value.
-				Changing the global value keeps them synchronized
-				within their original limits.
-				Off retains the last synchronized values;
-				editing an individual value exits sync.
-				Does not change the original movement calculations.
-				Applies in Local (Individual) mode only;
-				saved values are retained when inactive.
+				Turn on to set all six movement adjustments to the value below.
+				Turn off to keep the last values. Editing any individual setting exits sync.
+				Each setting keeps its original limits.
+				Applies in Local (Individual) mode only.
+				Default off.
 				'''
 		}
 
 		GlobalMovementAdjustment: {
-			Label: Global movement adjustment
+			Label: Global synchronized adjustment
 			Tooltip:
 				'''
 				Range −5.0 to 10.0, default 0.0, step 0.1.
-				With sync on, set all six base adjustments directly.
-				Each adjustment retains its original range.
-				With sync off, store the global value
-				without changing individual adjustments.
-				Applies in Local (Individual) mode only;
-				saved values are retained when inactive.
+				With sync on, changing this value updates all six settings.
+				With sync off, prepare this value without changing individual settings.
+				Applies in Local (Individual) mode only.
 				'''
 		}
 
 		ScaleGlobalMovement: {
-			Label: Enable overall scaling
+			Label: Enable global scaling
 			Tooltip:
 				'''
-				Default off. Scale each base adjustment
-				by the global percentage.
-				Saved base values stay intact;
-				off restores unscaled values.
-				With sync also on, synchronize the bases first,
-				then apply scaling.
-				Scales adjustment magnitudes, not final movement speed.
-				Original limits remain in effect.
-				Applies in Local (Individual) mode only;
-				saved values are retained when inactive.
+				Scale all adjustment effects without changing the individual settings.
+				Turn off to restore unscaled effects and keep the scale value.
+				If sync is also on, synchronize values before applying the scale.
+				Scales adjustments, not the character's final movement speed.
+				Applies in Local (Individual) mode only.
+				Default off.
 				'''
 		}
 
 		GlobalMovementScale: {
-			Label: Overall movement adjustment scale (%)
+			Label: Global scale (%)
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				With scaling on, multiply each base adjustment
-				by this percentage.
-				Nonzero results keep their original sign.
-				Round to one decimal place and clamp
-				to each original range.
-				0% applies no adjustment; 100% retains the base value.
-				Applies in Local (Individual) mode only;
-				saved values are retained when inactive.
+				Editable only when global scaling is enabled.
+				0% applies no adjustments; 100% keeps the original adjustment effects.
+				Results round to one decimal and respect each setting's limits.
+				Applies in Local (Individual) mode only.
 				'''
 		}
 
@@ -229,62 +214,47 @@ Configs: {
 			Label: Enable global synchronization
 			Tooltip:
 				'''
-				Default off. On sets all six base adjustments
-				to the global value.
-				Changing the global value keeps them synchronized
-				within their original limits.
-				Off retains the last synchronized values;
-				editing an individual value exits sync.
-				Does not change the original movement calculations.
-				Applies in Server (Shared) mode only;
-				saved values are retained when inactive.
+				Turn on to set all six movement adjustments to the value below.
+				Turn off to keep the last values. Editing any individual setting exits sync.
+				Each setting keeps its original limits.
+				Applies in Server (Shared) mode only.
+				Default off.
 				'''
 		}
 
 		GlobalMovementAdjustment: {
-			Label: Global movement adjustment
+			Label: Global synchronized adjustment
 			Tooltip:
 				'''
 				Range −5.0 to 10.0, default 0.0, step 0.1.
-				With sync on, set all six base adjustments directly.
-				Each adjustment retains its original range.
-				With sync off, store the global value
-				without changing individual adjustments.
-				Applies in Server (Shared) mode only;
-				saved values are retained when inactive.
+				With sync on, changing this value updates all six settings.
+				With sync off, prepare this value without changing individual settings.
+				Applies in Server (Shared) mode only.
 				'''
 		}
 
 		ScaleGlobalMovement: {
-			Label: Enable overall scaling
+			Label: Enable global scaling
 			Tooltip:
 				'''
-				Default off. Scale each base adjustment
-				by the global percentage.
-				Saved base values stay intact;
-				off restores unscaled values.
-				With sync also on, synchronize the bases first,
-				then apply scaling.
-				Scales adjustment magnitudes, not final movement speed.
-				Original limits remain in effect.
-				Applies in Server (Shared) mode only;
-				saved values are retained when inactive.
+				Scale all adjustment effects without changing the individual settings.
+				Turn off to restore unscaled effects and keep the scale value.
+				If sync is also on, synchronize values before applying the scale.
+				Scales adjustments, not the character's final movement speed.
+				Applies in Server (Shared) mode only.
+				Default off.
 				'''
 		}
 
 		GlobalMovementScale: {
-			Label: Overall movement adjustment scale (%)
+			Label: Global scale (%)
 			Tooltip:
 				'''
 				Range 0–200%, default 100%, step 1%.
-				With scaling on, multiply each base adjustment
-				by this percentage.
-				Nonzero results keep their original sign.
-				Round to one decimal place and clamp
-				to each original range.
-				0% applies no adjustment; 100% retains the base value.
-				Applies in Server (Shared) mode only;
-				saved values are retained when inactive.
+				Editable only when global scaling is enabled.
+				0% applies no adjustments; 100% keeps the original adjustment effects.
+				Results round to one decimal and respect each setting's limits.
+				Applies in Server (Shared) mode only.
 				'''
 		}
 
