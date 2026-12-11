@@ -13,13 +13,15 @@
 
 [English](#english) / [简体中文](#simplified-chinese) / [Screenshots / 游戏截图](#screenshots)
 
+![Source version](https://img.shields.io/badge/version-v4.2.0-6ED7B4)
+
 </div>
 
 <a id="english"></a>
 
 ## 🌐 English
 
-### 💡 Why I made this mod
+### 💡 Why we made this mod
 
 In late-game Calamity and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. I wanted comfortable movement without giving up earned equipment or replacing Terraria's movement system.
 
@@ -28,7 +30,7 @@ Inspired by [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=
 ### ✨ Features
 
 - **Six native adjustments:** Movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed. Precise input, +/- buttons and sliders; -5.0 to 10.0, step 0.1, default 0.0.
-- **Global controls:** Synchronize all six base adjustments to one value, or scale their adjustment magnitudes from 0-200% (step 1%, default 100%). Both switches default off. Scaling preserves saved base values.
+- **Global controls:** Synchronize all six base adjustments to one value, or scale their adjustment magnitudes from 0-200% (step 1%, default 100%). Both switches default off. Scaling preserves saved base values; enable scaling before editing its multiplier.
 - **Multiplayer control:** Server (Shared) is the default; Local (Individual) lets each player use personal settings. Server settings are host-protected by default.
 - **Live statistics:** 76 statistics cover movement, survival, class combat modifiers, summoning and utility. Right-click the default-on status Buff to open or close statistics; bind the two statistics shortcuts in Controls.
 - **Optional integrations:** Live Mod Config (LMC) supports eligible live settings and read-only statistics; Summon & Buff Manager (SBM) supports the status panel. Both are optional.
@@ -60,7 +62,7 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 ### ✨ 主要功能
 
 - **六项原生运动属性：** 移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。支持精确输入、加减按钮及滑块；范围 -5.0 至 10.0，步进 0.1，默认 0.0。
-- **全局调整：** 将六项基准调整量同步至同一数值，或以 0-200% 整体倍率缩放调整量（步进 1%，默认 100%）。两项开关均默认关闭；缩放保留基准值。
+- **全局调整：** 将六项基准调整量同步至同一数值，或以 0-200% 整体倍率缩放调整量（步进 1%，默认 100%）。两项开关均默认关闭；缩放保留基准值，开启全局倍率后才可调整倍率数值。
 - **多人联机控制：** 默认服务端统一控制；本地独立控制允许每位玩家使用自己的设置。服务端设置默认仅房主可修改。
 - **实时统计：** 76 项统计涵盖运动、生存、各职业战斗属性、召唤及实用属性。右键默认开启的状态 Buff 可打开或关闭统计；在控制设置中绑定两个统计快捷键。
 - **可选联动：** 模组实时配置器（LMC）支持符合条件的实时设置及只读统计；召唤与Buff管理器（SBM）支持状态面板。均非必需依赖。

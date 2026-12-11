@@ -9,23 +9,23 @@ I love a good Terraria modpack, but sometimes the little things get in the way: 
 
 [h2]🧩 The Five Mods[/h2]
 [list]
-[*][b]Movement Speed Limiter (MSL)[/b] - Keep the gear, lose the unwanted speed. Six native movement adjustments, sync/scaling and 76 read-only stats. Both sides in multiplayer.
+[*][b]Movement Speed Limiter (MSL)[/b] - Keep the gear, lose the unwanted speed. Six native movement adjustments, sync/guarded scaling and 76 read-only stats. Both sides in multiplayer.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-[*][b]Live Mod Config (LMC)[/b] - Less menu hopping, more playing. Tweak eligible settings live, search, save favorites and view stats. Optional APIs for mod developers. Client-only.
+[*][b]Live Mod Config (LMC)[/b] - Less menu hopping, more playing. Tweak eligible settings live, search, save favorites and view stats, with linked controls for the series. Optional APIs for mod developers. Client-only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-[*][b]Opacity & Transparency Controller (OTC)[/b] - The boss shouldn't be playing hide-and-seek behind your summons. 17 drawing multipliers, supported local map portraits, classification and exclusions. Client-only.
+[*][b]Opacity & Transparency Controller (OTC)[/b] - The boss shouldn't be playing hide-and-seek behind your summons. 17 drawing multipliers, three drawing modes, supported local map portraits, classification and exclusions. Client-only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]Summon & Buff Manager (SBM)[/b] - Keep your favorite summons and tidy up that wall of Buffs. Capacity, priority, removal previews, custom groups and Status Panels. Both sides in multiplayer.
+[*][b]Summon & Buff Manager (SBM)[/b] - Keep your favorite summons and tidy up that wall of Buffs. Capacity, four priority scopes, removal previews, automatic Buff grouping, custom groups and Status Panels. Both sides in multiplayer.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-[*][b]Equipment & Vanity Switch (EVS)[/b] - Dress the way you like, or put vanity gear to work. Independent visibility, optional functional equipment, native set evaluation, limits and exclusions. Both sides in multiplayer.
+[*][b]Equipment & Vanity Switch (EVS)[/b] - Dress the way you like, or put vanity gear to work. Independent armor and vanity visibility, optional functional equipment, native set evaluation, limits and exclusions. Both sides in multiplayer.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 [/list]
 
 [h2]✨ Better Together[/h2]
-Use LMC to adjust eligible settings without leaving the world, or SBM to organize supported Status Buff panels. The five tools share a familiar bilingual native UI, precise inputs and 203 read-only statistics in total. Actual values and availability depend on the game and loaded mods. The integrations are optional, not homework before you can play.
+Use LMC to adjust eligible settings without leaving the world, or SBM to organize supported Status Buff panels. The five tools share a familiar bilingual native UI, precise inputs and 204 read-only statistics in total. Actual values and availability depend on the game and loaded mods. The integrations are optional, not homework before you can play.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Playing with friends? LMC and OTC are client-only; MSL, SBM and EVS need matching versions on both sides. Gameplay settings follow server authority. Match loaded SBM capacity, reload after changes and back up before lowering it. SBM exact capacity starts on (risk); native HUD integration and extra EVS effects start off. Read the individual warnings before trying experimental options. Not every mod combination or performance outcome can be guaranteed.
+Playing with friends? LMC and OTC are client-only; MSL, SBM and EVS need matching versions on both sides. Gameplay settings follow server authority. Match loaded SBM capacity, reload after changes and back up before lowering it. SBM exact capacity starts on (risk); automatic Buff HUD organization starts on; extra EVS effects start off. Read the individual warnings before trying experimental options. Not every mod combination or performance outcome can be guaranteed.
 
 [hr][/hr]
 [h1]🇨🇳 Anakin's QoL Collection / 模组合集[/h1]
@@ -39,23 +39,23 @@ Playing with friends? LMC and OTC are client-only; MSL, SBM and EVS need matchin
 
 [h2]🧩 五个模组[/h2]
 [list]
-[*][b]移动速度限制器 (MSL)[/b] - 装备照穿，速度自己定。六项原生运动属性、同步/缩放及 76 项只读统计。联机双端安装。
+[*][b]移动速度限制器 (MSL)[/b] - 装备照穿，速度自己定。六项原生运动属性、同步/带保护的倍率及 76 项只读统计。联机双端安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-[*][b]模组实时配置器 (LMC)[/b] - 少翻菜单，多玩一会儿。边玩边调符合条件的设置，搜索、收藏和查看统计；开发者也有可选 API。纯客户端。
+[*][b]模组实时配置器 (LMC)[/b] - 少翻菜单，多玩一会儿。边玩边调符合条件的设置，搜索、收藏和查看统计，支持系列设置联动；开发者也有可选 API。纯客户端。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-[*][b]透明度控制器 (OTC)[/b] - 别让 Boss 躲在自己的召唤物后面。17 项独立绘制倍率、受支持版本的自身地图头像、手动分类及排除。纯客户端。
+[*][b]透明度控制器 (OTC)[/b] - 别让 Boss 躲在自己的召唤物后面。17 项独立绘制倍率、三种绘制模式、受支持版本的自身地图头像、手动分类及排除。纯客户端。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]召唤与Buff管理器 (SBM)[/b] - 留住想留的召唤物，把一大片 Buff 整理顺眼。容量、优先级、移除预测、自定义合集及状态面板。联机双端安装。
+[*][b]召唤与Buff管理器 (SBM)[/b] - 留住想留的召唤物，把一大片 Buff 整理顺眼。容量、四种优先级应用范围、移除预测、自动 Buff 分组、自定义合集及状态面板。联机双端安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-[*][b]装备与时装切换器 (EVS)[/b] - 穿得帅也能按自己的玩法来。独立时装外观、可选功能性装备、原生套装计算、限额及排除。联机双端安装。
+[*][b]装备与时装切换器 (EVS)[/b] - 穿得帅也能按自己的玩法来。原盔甲与时装独立可见性、可选功能性装备、原生套装计算、限额及排除。联机双端安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 [/list]
 
 [h2]✨ 可选联动[/h2]
-想边玩边调设置，可以搭配 LMC；想整理支持联动的状态 Buff 面板，可以搭配 SBM。五个模组都有熟悉的双语原生配置和精确输入，共提供 203 项只读统计，实际数值及可用性取决于游戏和加载的模组。联动是锦上添花，不是必做功课。
+想边玩边调设置，可以搭配 LMC；想整理支持联动的状态 Buff 面板，可以搭配 SBM。五个模组都有熟悉的双语原生配置和精确输入，共提供 204 项只读统计，实际数值及可用性取决于游戏和加载的模组。联动是锦上添花，不是必做功课。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-和朋友联机？LMC、OTC 只需自己安装；MSL、SBM、EVS 需要双端匹配版本，游戏机制遵循服务端权限。SBM 双端加载容量要一致，修改需重载，降低前请备份。强制容量默认开启（风险），原生 HUD 集成及 EVS 额外效果默认关闭。想尝试实验性选项，先看看各模组的风险提示。不能保证所有模组组合的兼容性或性能。
+和朋友联机？LMC、OTC 只需自己安装；MSL、SBM、EVS 需要双端匹配版本，游戏机制遵循服务端权限。SBM 双端加载容量要一致，修改需重载，降低前请备份。强制容量默认开启（风险），自动整理 Buff 栏默认开启，EVS 额外效果默认关闭。想尝试实验性选项，先看看各模组的风险提示。不能保证所有模组组合的兼容性或性能。
 
 [hr][/hr]
 [h2]💬 Feedback & Credits / 反馈与致谢[/h2]

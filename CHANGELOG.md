@@ -1,5 +1,19 @@
 # 📋 Changelog
 
+## 4.2.0 - Refined Controls
+
+- Protect the global scale in local and server settings: enable scaling before editing the multiplier; keep all six saved adjustments.
+- Keep synchronization and reversible scaling independent, with the same neutral defaults and multiplayer permissions.
+- Support the same editing protection in Live Mod Config v4.2.0.
+- Improve bilingual movement and configuration tooltips, retaining the existing visual style and statistics.
+
+### 🇨🇳 中文更新日志
+
+- 保护本地及服务端全局倍率：开启倍率后才可调整，保留六项已保存的精调数值。
+- 全局同步与可逆倍率保持独立，原有中性默认值和联机权限不变。
+- Live Mod Config v4.2.0 同步支持倍率编辑保护。
+- 优化双语运动与配置说明，保留原有视觉风格及统计功能。
+
 ## 4.1.3 - Documentation & Publication Alignment
 
 > Package and in-game checks accepted on 2026-12-11. / 编译包及实机专项验收于 2026-12-11 完成。

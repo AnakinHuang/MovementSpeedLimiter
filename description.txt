@@ -2,7 +2,7 @@ Movement Speed Limiter
 Your speed. Your control.
 Sometimes, faster isn't better.
 
-Ever overshot a dodge because your gear made you too fast? Keep your gear and find your own pace. Tune six native movement, jump and flight attributes with sliders, exact input, global sync/scaling and shared or individual settings. Explore 76 read-only stats via the Status Buff. Optional LMC/SBM integration.
+Ever overshot a dodge because your gear made you too fast? Keep your gear and find your own pace. Tune six native movement, jump and flight attributes with sliders, exact input, global sync, guarded scaling and shared or individual settings. Explore 76 read-only stats via the Status Buff. Optional LMC/SBM integration.
 
 Server settings are host-protected by default. Both sides need the mod in multiplayer. No extra mod dependencies. English and Simplified Chinese.
 
@@ -10,7 +10,7 @@ Server settings are host-protected by default. Both sides need the mod in multip
 你的速度，由你掌控。
 有时候，更快并不意味着更好。
 
-装备太强，想走一步却冲过头了？不用换装备，找到自己舒服的节奏就好。六项原生运动、跳跃和飞行属性支持滑块、精确输入、全局同步/缩放及统一或独立设置。通过状态 Buff 查看 76 项只读统计，可选 LMC/SBM 联动。
+装备太强，想走一步却冲过头了？不用换装备，找到自己舒服的节奏就好。六项原生运动、跳跃和飞行属性支持滑块、精确输入、全局同步、带编辑保护的倍率及统一或独立设置。通过状态 Buff 查看 76 项只读统计，可选 LMC/SBM 联动。
 
 服务端设置默认仅房主可修改，联机双方均需安装。无额外模组前置依赖，中英双语。
 

@@ -10,14 +10,14 @@ Ever tried to make a tiny dodge in late-game Calamity and ended up on the other 
 [h2]✨ Features[/h2]
 [list]
 [*][b]Find your pace:[/b] Six native adjustments for movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed. Precise input, +/- buttons and sliders; -5.0 to 10.0, step 0.1, default 0.0.
-[*][b]One dial or six:[/b] Sync all six base adjustments to one value, or scale their adjustment magnitudes from 0-200% (step 1%, default 100%). Both switches default off. Scaling preserves saved base values.
+[*][b]One dial or six:[/b] Sync all six base adjustments to one value, or scale their adjustment magnitudes from 0-200% (step 1%, default 100%). Both switches default off. Scaling preserves saved base values; enable scaling before editing its multiplier.
 [*][b]Play with friends:[/b] Use Server (Shared) by default, or Local (Individual) for personal settings. Server settings are host-protected by default.
 [*][b]Curious about your stats?[/b] Explore 76 statistics covering movement, survival, class combat modifiers, summoning and utility. Right-click the default-on status Buff to open or close statistics; bind the two statistics shortcuts in Controls.
 [*][b]Optional integrations:[/b] Live Mod Config (LMC) supports eligible live settings and read-only statistics; Summon & Buff Manager (SBM) supports the status panel. Both are optional.
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Pick Server (Shared) or Local (Individual) in Server Settings and try a small adjustment. Zero means no change. Sync writes all six bases; editing one leaves sync. Scaling changes the adjustment, not final speed, and keeps your saved bases.
+Pick Server (Shared) or Local (Individual) in Server Settings and try a small adjustment. Zero means no change. Sync writes all six bases; editing one leaves sync. Scaling changes the adjustment, not final speed, and keeps your saved bases. Enable scaling before editing its multiplier.
 
 [h2]🛠️ Stability & Compatibility[/h2]
 Both sides need compatible versions in multiplayer. MSL is not a hard speed cap or anti-cheat tool. Mounts, special movement and custom flight may bypass native adjustments. Statistics report observed values or unavailability, not guaranteed final attributes. The Status Buff waits for a free native slot and grants no bonuses. No extra dependencies; optional integrations only.
@@ -35,14 +35,14 @@ Both sides need compatible versions in multiplayer. MSL is not a hard speed cap 
 [h2]✨ 主要功能[/h2]
 [list]
 [*][b]六项运动属性，找到舒服的节奏：[/b]移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。支持精确输入、加减按钮及滑块；范围 -5.0 至 10.0，步进 0.1，默认 0.0。
-[*][b]一起调，还是单独调？[/b]将六项基准调整量同步至同一数值，或以 0-200% 整体倍率缩放调整量（步进 1%，默认 100%）。两项开关均默认关闭；缩放保留基准值。
+[*][b]一起调，还是单独调？[/b]将六项基准调整量同步至同一数值，或以 0-200% 整体倍率缩放调整量（步进 1%，默认 100%）。两项开关均默认关闭；缩放保留基准值，开启全局倍率后才可调整倍率数值。
 [*][b]和朋友联机：[/b]默认服务端统一控制；本地独立控制允许每位玩家使用自己的设置。服务端设置默认仅房主可修改。
 [*][b]想看看装备到底带来了什么？[/b]76 项统计涵盖运动、生存、各职业战斗属性、召唤及实用属性。右键默认开启的状态 Buff 可打开或关闭统计；在控制设置中绑定两个统计快捷键。
 [*][b]可选联动：[/b]模组实时配置器（LMC）支持符合条件的实时设置及只读统计；召唤与Buff管理器（SBM）支持状态面板。均非必需依赖。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-先在服务端设置选统一或独立模式，再试着调一点。0 就是不调整。同步写入六项基准，单独改一项就退出同步；缩放只影响调整量，不直接乘最终速度，也不改基准。
+先在服务端设置选统一或独立模式，再试着调一点。0 就是不调整。同步写入六项基准，单独改一项就退出同步；缩放只影响调整量，不直接乘最终速度，也不改基准。开启全局倍率后才可修改倍率。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
 联机双方均需安装兼容版本。MSL 不强制限制最终移速，也不是反作弊工具。坐骑、特殊移动及自定义飞行可能绕过原生调整。统计展示观察值或不可用状态，不保证最终属性。状态 Buff 等待原生空闲栏位，无额外属性。无额外前置依赖，联动为可选功能。
