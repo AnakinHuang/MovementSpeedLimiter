@@ -9,7 +9,9 @@
 
 ![Version](https://img.shields.io/badge/version-v4.1.1-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete. Workshop update complete. / 最终维护者验收已完成，工坊更新完成。
+> **v4.1.1 Stable / 稳定版** - Final maintainer acceptance complete; GitHub package available. Workshop update submitted; public availability not yet verified. / 最终维护者验收已完成，GitHub 编译包已发布；工坊更新已提交，尚未确认公开可用。
+>
+> **v4.1.3** - Documentation & Publication Alignment in progress; not yet released. / 文档与发行规范统一进行中，尚未发行。
 
 <img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
 
@@ -27,7 +29,7 @@
 
 In late-game Calamity and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. I wanted comfortable movement without giving up earned equipment or replacing Terraria's movement system.
 
-Inspired by [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748), MSL adjusts native attributes rather than overriding final velocity.
+Inspired by [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748), MSL adjusts native attributes rather than overriding final velocity. Tune movement, acceleration, jumps and flight separately or together, without sacrificing the equipment that earned those bonuses.
 
 ### ✨ Features
 
@@ -59,7 +61,7 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 在灾厄等大型整合包后期，装备与 Buff 的叠加可能使角色快到难以精准走位。我希望不舍弃已经获得的装备、不替换原生运动机制，也能舒适地移动。
 
-受 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 启发，MSL 调整原生属性，而非覆盖最终速度。
+受 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 启发，MSL 调整原生属性，而非覆盖最终速度。无需舍弃带来属性加成的装备，即可独立或统一调整移动、加速、跳跃及飞行体验。
 
 ### ✨ 主要功能
 
@@ -84,7 +86,7 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 ## 📸 Screenshots / 游戏截图
 
-> These captures retain their original Icon v2 appearance; the approved v4.1.1 artwork is Icon v3. / 实机图保留拍摄时的 Icon v2 外观，v4.1.1 正式发行素材采用 Icon v3。
+> These real in-game captures retain the original Icon v2 appearance. Current approved artwork uses Icon v3; historical screenshots are preserved without retouching. / 真实实机截图保留拍摄时的 Icon v2 外观，现行正式美术采用 Icon v3；历史截图保留原样，不进行修饰。
 
 Real in-game captures from the accepted core. Paired images show the same feature, not necessarily identical values or scroll positions. / 已验收核心的真实实机画面；双语组展示同一功能，不一定采用完全相同的数值或滚动位置。
 
@@ -111,14 +113,28 @@ Real in-game captures from the accepted core. Paired images show the same featur
 - 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
 - 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) - install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
 - 🛠️ Source / 源码：place `MovementSpeedLimiter` under `ModSources`, keep the native `tModLoader.targets`, then Workshop -> Develop Mods -> Build + Reload. / 将同名源码目录放入 ModSources，保留原生 targets 文件，构建并重载。
+- Multiplayer / 联机：install matching versions on both clients and server / 客户端及服务器均需安装匹配版本。
 
 ## 📋 Changelog & documentation / 更新日志与文档
 
 [CHANGELOG.md](CHANGELOG.md) / [Release notes / 发行说明](RELEASE_NOTES.md) / [Development Standard / 开发规范](docs/development_standard.md) / [Historical releases / 历史版本](docs/releases/README.md)
 
+[HUD & Statistics V1](docs/api_public_v1.md) / [Read-only Panel API / 只读面板协议](docs/api_read_only_panel_v1.md) / [Statistics V2 / 统计协议](docs/api_statistics_v2.md) / [Screenshot index / 截图索引](docs/screenshots/README.md)
+
 ## 🧩 Anakin's QoL Collection / 同系列模组
 
-[View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+<div align="center">
+
+<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975"><img src="docs/assets/collection/background/background.png" width="720" alt="Anakin's QoL Collection artwork / 模组合集美术"></a>
+
+**Your game. Your control. / 你的游戏，由你掌控。**
+
+*Five independent quality-of-life mods. One consistent experience.*  
+*五个独立的体验优化模组，一套统一的游玩体验。*
+
+[🎮 View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
+
+</div>
 
 - <img src="docs/assets/live_mod_config/icon_small.png" width="30" height="30" alt="LiveModConfig icon"> **Live Mod Config 模组实时配置器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) / [💻 GitHub](https://github.com/AnakinHuang/LiveModConfig)
 - <img src="docs/assets/opacity_transparency_controller/icon_small.png" width="30" height="30" alt="OpacityTransparencyController icon"> **Opacity & Transparency Controller 透明度控制器** - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669) / [💻 GitHub](https://github.com/AnakinHuang/OpacityTransparencyController)
