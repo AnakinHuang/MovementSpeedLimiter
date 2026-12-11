@@ -88,7 +88,7 @@ Configs: {
 			Tooltip:
 				'''
 				Range −5.0 to 10.0, default 0.0, step 0.1.
-				Scales native run acceleration after ordinary speed effects.
+				Adjust how quickly you reach running speed, after normal speed bonuses.
 				Positive x uses 1 + x; negative x uses 1 / (1 - x).
 				Zero makes no adjustment.
 				Applies in Local (Individual) mode only;
@@ -101,7 +101,7 @@ Configs: {
 			Tooltip:
 				'''
 				Range −5.0 to 10.0, default 0.0, step 0.1.
-				Scales native held-jump duration, not an exact height in tiles.
+				Adjust how long you can hold jump to rise, not an exact height in tiles.
 				Positive x uses 1 + x; negative x uses 1 / (1 - x).
 				Zero makes no adjustment.
 				Applies in Local (Individual) mode only;
@@ -114,8 +114,8 @@ Configs: {
 			Tooltip:
 				'''
 				Range −5.0 to 10.0, default 0.0, step 0.1.
-				Adjusts native jump speed boost based on the current base
-				speed plus equipment boost, without changing gravity.
+				Adjust how fast you rise when jumping, including equipment bonuses.
+				Gravity is unchanged.
 				Positive x uses 1 + x; negative x uses 1 / (1 - x).
 				Zero makes no adjustment.
 				Applies in Local (Individual) mode only;
@@ -142,8 +142,8 @@ Configs: {
 			Tooltip:
 				'''
 				Range −5.0 to 10.0, default 0.0, step 0.1.
-				Scales native wing horizontal speed and ascent parameters;
-				special flight mechanisms may differ.
+				Adjust horizontal speed and ascent with wings;
+				special flight mechanics may respond differently.
 				Positive x uses 1 + x; negative x uses 1 / (1 - x).
 				Zero makes no adjustment.
 				Applies in Local (Individual) mode only;
@@ -276,7 +276,7 @@ Configs: {
 			Tooltip:
 				'''
 				Range −5.0 to 10.0, default 0.0, step 0.1.
-				Scales native run acceleration after ordinary speed effects.
+				Adjust how quickly you reach running speed, after normal speed bonuses.
 				Positive x uses 1 + x; negative x uses 1 / (1 - x).
 				Zero makes no adjustment.
 				Applies in Server (Shared) mode only;
@@ -289,7 +289,7 @@ Configs: {
 			Tooltip:
 				'''
 				Range −5.0 to 10.0, default 0.0, step 0.1.
-				Scales native held-jump duration, not an exact height in tiles.
+				Adjust how long you can hold jump to rise, not an exact height in tiles.
 				Positive x uses 1 + x; negative x uses 1 / (1 - x).
 				Zero makes no adjustment.
 				Applies in Server (Shared) mode only;
@@ -302,8 +302,8 @@ Configs: {
 			Tooltip:
 				'''
 				Range −5.0 to 10.0, default 0.0, step 0.1.
-				Adjusts native jump speed boost based on the current base
-				speed plus equipment boost, without changing gravity.
+				Adjust how fast you rise when jumping, including equipment bonuses.
+				Gravity is unchanged.
 				Positive x uses 1 + x; negative x uses 1 / (1 - x).
 				Zero makes no adjustment.
 				Applies in Server (Shared) mode only;
@@ -330,8 +330,8 @@ Configs: {
 			Tooltip:
 				'''
 				Range −5.0 to 10.0, default 0.0, step 0.1.
-				Scales native wing horizontal speed and ascent parameters;
-				special flight mechanisms may differ.
+				Adjust horizontal speed and ascent with wings;
+				special flight mechanics may respond differently.
 				Positive x uses 1 + x; negative x uses 1 / (1 - x).
 				Zero makes no adjustment.
 				Applies in Server (Shared) mode only;
