@@ -4,30 +4,28 @@
 
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
-[b]Series Consolidation[/b] - MSL / LMC / OTC / EVS v4.1.1; SBM v4.1.2.
-
 [h2]💡 About the Collection[/h2]
-Built for players who enjoy Terraria and large modpacks, but want more control over movement, live settings, visual effects, summons, Buffs and equipment. Each mod works independently, without additional required mod dependencies. Use only the tools you need, or combine all five for optional shared statistics and Status Buff integrations.
+I love a good Terraria modpack, but sometimes the little things get in the way: moving too fast, opening menus over and over, losing sight of a boss, losing a favorite summon, or choosing between a good-looking set of armor and a useful one. These five mods grew out of those frustrations. Pick just the ones you need, or use them together. None requires the others.
 
 [h2]🧩 The Five Mods[/h2]
 [list]
-[*][b]Movement Speed Limiter (MSL)[/b] - Six native movement adjustments, synchronization/scaling and 76 read-only statistics. Both-side installation.
+[*][b]Movement Speed Limiter (MSL)[/b] - Keep the gear, lose the unwanted speed. Six native movement adjustments, sync/scaling and 76 read-only stats. Both sides in multiplayer.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-[*][b]Live Mod Config (LMC)[/b] - Non-pausing live scalar editing, search, favorites, safety controls, classic or current launcher and read-only panels. Client-only.
+[*][b]Live Mod Config (LMC)[/b] - Less menu hopping, more playing. Tweak eligible settings live, search, save favorites and view stats. Optional APIs for mod developers. Client-only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-[*][b]Opacity & Transparency Controller (OTC)[/b] - 17 independent drawing multipliers, local map portraits on supported builds, manual classification and exclusions. Client-only.
+[*][b]Opacity & Transparency Controller (OTC)[/b] - The boss shouldn't be playing hide-and-seek behind your summons. 17 drawing multipliers, supported local map portraits, classification and exclusions. Client-only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]Summon & Buff Manager (SBM)[/b] - Buff capacity, summon priority and removal prediction, native Buff collections, custom groups and read-only Status Panels. Both-side installation.
+[*][b]Summon & Buff Manager (SBM)[/b] - Keep your favorite summons and tidy up that wall of Buffs. Capacity, priority, removal previews, custom groups and Status Panels. Both sides in multiplayer.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-[*][b]Equipment & Vanity Switch (EVS)[/b] - Independent vanity visibility and optional functional vanity armor/accessories, native set evaluation, slot limits and exclusions. Both-side installation.
+[*][b]Equipment & Vanity Switch (EVS)[/b] - Dress the way you like, or put vanity gear to work. Independent visibility, optional functional equipment, native set evaluation, limits and exclusions. Both sides in multiplayer.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 [/list]
 
 [h2]✨ Better Together[/h2]
-Consistent bilingual native configuration, precise inputs, independent statistics, provider Status Buffs, optional LMC live configuration and SBM read-only Status Panels. The five mods expose 203 statistics in total; actual values and supported paths depend on the loaded game and mods. Each mod retains its own identity and can run independently.
+Use LMC to adjust eligible settings without leaving the world, or SBM to organize supported Status Buff panels. The five tools share a familiar bilingual native UI, precise inputs and 203 read-only statistics in total. Actual values and availability depend on the game and loaded mods. The integrations are optional, not homework before you can play.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Server-authoritative gameplay options follow native permissions. LMC and OTC are client-only; MSL, SBM and EVS require matching installation on both sides. Match SBM capacity across clients/server and reload after changing it. Native HUD integration in SBM and extra EVS functional effects are opt-in; exact Buff capacity defaults on and carries risk. Read each mod's warnings before enabling experimental options. No universal compatibility or performance guarantee.
+Playing with friends? LMC and OTC are client-only; MSL, SBM and EVS need matching versions on both sides. Gameplay settings follow server authority. Match loaded SBM capacity, reload after changes and back up before lowering it. SBM exact capacity starts on (risk); native HUD integration and extra EVS effects start off. Read the individual warnings before trying experimental options. Not every mod combination or performance outcome can be guaranteed.
 
 [hr][/hr]
 [h1]🇨🇳 Anakin's QoL Collection / 模组合集[/h1]
@@ -36,34 +34,32 @@ Server-authoritative gameplay options follow native permissions. LMC and OTC are
 
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
-[b]系列整合[/b] - MSL / LMC / OTC / EVS v4.1.1；SBM v4.1.2。
-
 [h2]💡 关于合集[/h2]
-为喜爱泰拉瑞亚及大型整合包、希望更自由控制移动、实时设置、视觉特效、召唤物、Buff 与装备的玩家而制作。每个模组均可独立使用，无额外强制模组前置；可按需选择，也可同时使用五个模组，享受可选的统计及状态 Buff 联动。
+我很喜欢玩泰拉瑞亚大型整合包，不过有些小烦恼总是少不了：跑得太快、反复开关菜单、特效多到找不到 Boss、心爱的召唤物被挤掉，还有好看的装备和好用的装备只能二选一。这五个模组就是为了这些小事做的。按需订阅就好，想一起用也没问题，它们互不强制依赖。
 
 [h2]🧩 五个模组[/h2]
 [list]
-[*][b]移动速度限制器 (MSL)[/b] - 六项原生运动属性调整、全局同步/缩放及 76 项只读统计。双端安装。
+[*][b]移动速度限制器 (MSL)[/b] - 装备照穿，速度自己定。六项原生运动属性、同步/缩放及 76 项只读统计。联机双端安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-[*][b]模组实时配置器 (LMC)[/b] - 非暂停式实时标量编辑、搜索、收藏、安全控制、经典或新版快捷按钮及只读面板。纯客户端。
+[*][b]模组实时配置器 (LMC)[/b] - 少翻菜单，多玩一会儿。边玩边调符合条件的设置，搜索、收藏和查看统计；开发者也有可选 API。纯客户端。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-[*][b]透明度控制器 (OTC)[/b] - 17 项独立绘制倍率、受支持版本的自身地图头像、手动分类及排除。纯客户端。
+[*][b]透明度控制器 (OTC)[/b] - 别让 Boss 躲在自己的召唤物后面。17 项独立绘制倍率、受支持版本的自身地图头像、手动分类及排除。纯客户端。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]召唤与Buff管理器 (SBM)[/b] - Buff 容量、召唤物优先级及移除预测、原生 Buff 合集、自定义合集及只读状态面板。双端安装。
+[*][b]召唤与Buff管理器 (SBM)[/b] - 留住想留的召唤物，把一大片 Buff 整理顺眼。容量、优先级、移除预测、自定义合集及状态面板。联机双端安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-[*][b]装备与时装切换器 (EVS)[/b] - 独立时装可见性、可选功能性时装盔甲/饰品、原生套装计算、栏位限额及排除。双端安装。
+[*][b]装备与时装切换器 (EVS)[/b] - 穿得帅也能按自己的玩法来。独立时装外观、可选功能性装备、原生套装计算、限额及排除。联机双端安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 [/list]
 
 [h2]✨ 可选联动[/h2]
-统一中英双语原生配置、精确输入、独立统计、提供者状态 Buff、可选 LMC 实时配置及 SBM 只读状态面板。五模组共提供 203 项统计，实际数据及支持路径取决于加载的游戏与模组。各模组保持自身特色，均可独立运行。
+想边玩边调设置，可以搭配 LMC；想整理支持联动的状态 Buff 面板，可以搭配 SBM。五个模组都有熟悉的双语原生配置和精确输入，共提供 203 项只读统计，实际数值及可用性取决于游戏和加载的模组。联动是锦上添花，不是必做功课。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-游戏机制设置遵循原生服务端权限。LMC、OTC 为纯客户端；MSL、SBM、EVS 需双端安装匹配版本。SBM 容量需双端一致，修改后重载。SBM 原生 HUD 集成及 EVS 额外功能效果需主动开启；强制 Buff 容量默认开启且属于风险选项。启用实验性功能前请阅读各模组风险提示。不保证兼容所有模组或性能表现。
+和朋友联机？LMC、OTC 只需自己安装；MSL、SBM、EVS 需要双端匹配版本，游戏机制遵循服务端权限。SBM 双端加载容量要一致，修改需重载，降低前请备份。强制容量默认开启（风险），原生 HUD 集成及 EVS 额外效果默认关闭。想尝试实验性选项，先看看各模组的风险提示。不能保证所有模组组合的兼容性或性能。
 
 [hr][/hr]
 [h2]💬 Feedback & Credits / 反馈与致谢[/h2]
-See the individual GitHub repositories for source code, licenses, credits, documentation and issue reports. / 源码、开源协议、致谢、使用文档与问题反馈请参阅各模组 GitHub 仓库。
+Found a bug, or have an idea that would make Terraria a little nicer to play? Feel free to leave feedback. Source code, licenses, credits and detailed docs are in each GitHub repo. / 遇到 Bug，或者有什么能让泰拉瑞亚玩起来更舒服的点子？欢迎反馈。源码、开源协议、致谢和详细文档见各模组 GitHub 仓库。
 
 Thanks to the Terraria and tModLoader communities, the authors whose work inspired these tools, and everyone who helps test them.
 感谢泰拉瑞亚与 tModLoader 社区、为这些工具带来启发的模组作者，以及每一位参与测试的玩家。
