@@ -1,5 +1,21 @@
 # 📋 Changelog
 
+## 4.1.3 - Documentation & Publication Alignment
+
+> In preparation; not yet released. / 文档与发行规范统一（发行准备中，尚未发行）。
+
+- Refine bilingual README, in-game and Workshop descriptions; align feature summaries, usage guidance, compatibility warnings and series links.
+- Clarify native movement adjustments, synchronization/scaling, multiplayer permissions and the limits of observed statistics.
+- Add the original collection background to the README and organize shared artwork layers and fixed frame masters without changing image bytes. Preserve curated in-game screenshots.
+- Preserve the accepted gameplay behavior, configuration defaults, public APIs, multiplayer scope and Icon v3 artwork.
+
+### 🇨🇳 中文更新日志
+
+- 完善双语 README、游戏内简介及创意工坊描述，统一功能摘要、使用说明、兼容性警告与系列链接。
+- 明确原生运动属性调整、同步/缩放、联机权限及观察统计的边界。
+- 在 README 中引用原始合集背景，规范共享美术图层及固定边框母版的命名与归档，不改变图片字节；保留精选实机截图。
+- 保留已验收的游戏行为、配置默认值、公共 API、联机安装范围及 Icon v3 正式美术。
+
 ## 4.1.1 - Series Consolidation
 
 - Global synchronization and independent 0-200% overall adjustment scaling in both scopes.
