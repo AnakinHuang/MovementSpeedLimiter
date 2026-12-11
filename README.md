@@ -2,7 +2,7 @@
 
 <img src="icon.png" width="80" alt="Movement Speed Limiter icon">
 
-# $`\bf\color{#6ED7B4}{\text{Movement Speed}}\ \color{#E3C989}{\text{Limiter}}\ \color{#6ED7B4}{\text{移动速度}}\color{#E3C989}{\text{限制器}}`$
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/movement_speed_limiter/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/movement_speed_limiter/title_light.svg"><img src="docs/assets/movement_speed_limiter/title_light.svg" width="632" alt="Movement Speed Limiter 移动速度限制器"></picture></h1>
 
 **Your speed. Your control.**  
 *Sometimes, faster isn't better.*
