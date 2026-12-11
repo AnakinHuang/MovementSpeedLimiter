@@ -2,13 +2,17 @@ Movement Speed Limiter
 Your speed. Your control.
 Sometimes, faster isn't better.
 
-Six native movement adjustments, precise numeric input and sliders, global synchronization and overall scaling, shared server or individual local settings, 76 live statistics and a status Buff shortcut. Optional LMC and SBM integration. Both sides required in multiplayer; no additional dependencies. English and Simplified Chinese.
+Fine-tune movement speed, acceleration, jumps and flight through six native attribute adjustments, without replacing Terraria's movement system. Precise input, sliders, global synchronization/scaling, shared server or individual local settings, 76 read-only statistics and a Status Buff shortcut. Optional LMC/SBM integration.
+
+Server settings are host-protected by default. Both sides required in multiplayer. No additional mod dependencies. English and Simplified Chinese.
 
 移动速度限制器
 你的速度，由你掌控。
 有时候，更快并不意味着更好。
 
-六项原生运动属性调节、精确输入与滑块、全局同步调整及整体倍率缩放、服务端统一与本地独立控制、76 项实时统计及状态 Buff 快捷入口。可选 LMC 与 SBM 联动。联机双方均需安装，无额外前置依赖，中英双语。
+通过六项原生运动属性调整，精确控制移速、加速、跳跃及飞行，不替换泰拉瑞亚原生运动机制。支持精确输入、滑块、全局同步/缩放、服务端统一或本地独立控制、76 项只读统计及状态 Buff 快捷入口。可选 LMC/SBM 联动。
+
+服务端设置默认仅房主可修改。联机双方均需安装。无额外模组前置依赖，中英双语。
 
 Anakin's QoL Collection / 同系列模组合集:
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975
