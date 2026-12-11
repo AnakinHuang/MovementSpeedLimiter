@@ -17,12 +17,14 @@ Images are retained byte-for-byte. We corrected demo_zh_2.png before completing 
 
 ## Current selected gallery / 当前精选截图
 
+README and Workshop order, English then Simplified Chinese. / README 与工坊顺序一致，每组英文在前。
+
 | Feature / 功能 | English | 简体中文 |
 | --- | --- | --- |
 | Status Buff and live movement statistics / 运动状态 Buff 与实时属性 | [EN](screenshot_status_buff_en.png) | [ZH](screenshot_status_buff_zh.png) |
-| Local movement adjustments / 本地运动属性精确调整 | [EN](screenshot_native_local_en.png) | [ZH](screenshot_native_local_zh.png) |
-| Server permissions, modes and global controls / 服务端权限、配置模式与全局调整 | [EN](screenshot_native_server_en.png) | [ZH](screenshot_native_server_zh.png) |
+| Local movement adjustments / 本地移动属性精确调整 | [EN](screenshot_native_local_en.png) | [ZH](screenshot_native_local_zh.png) |
+| Server permissions, modes and global controls / 服务端权限及全局倍率 | [EN](screenshot_native_server_en.png) | [ZH](screenshot_native_server_zh.png) |
 
-Current selected captures retain their original Icon v2 appearance; current approved artwork uses Icon v3. No retouching or new capture is required for this documentation-only update. Bilingual pairs illustrate the same feature, not necessarily identical values or scenes. See the [current README gallery](../../README.md). Documentation images are excluded from the runtime package.
+Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
 
-精选实机截图保留拍摄时的 Icon v2 外观，现行正式美术为 Icon v3。此次文档更新不修改图片或新增截图；双语组展示同类功能，不保证相同数值或场景。文档图片不进入运行包。
+[README gallery / 首页图册](../../README.md)

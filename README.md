@@ -84,9 +84,7 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 ## 📸 Screenshots / 游戏截图
 
-> These real in-game captures retain the original Icon v2 appearance. Current approved artwork uses Icon v3; historical screenshots are preserved without retouching. / 真实实机截图保留拍摄时的 Icon v2 外观，现行正式美术采用 Icon v3；历史截图保留原样，不进行修饰。
-
-Real in-game captures from the accepted core. Paired images show the same feature, not necessarily identical values or scroll positions. / 已验收核心的真实实机画面；双语组展示同一功能，不一定采用完全相同的数值或滚动位置。
+> Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
 
 ### Status Buff and live movement statistics / 运动状态 Buff 与实时属性
 
@@ -94,17 +92,17 @@ Real in-game captures from the accepted core. Paired images show the same featur
 | --- | --- |
 | <img src="docs/screenshots/screenshot_status_buff_en.png" width="420" alt="Status Buff and live movement statistics"> | <img src="docs/screenshots/screenshot_status_buff_zh.png" width="420" alt="运动状态 Buff 与实时属性"> |
 
-### Local movement adjustments / 本地运动属性精确调整
+### Local movement adjustments / 本地移动属性精确调整
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_native_local_en.png" width="420" alt="Local movement adjustments"> | <img src="docs/screenshots/screenshot_native_local_zh.png" width="420" alt="本地运动属性精确调整"> |
+| <img src="docs/screenshots/screenshot_native_local_en.png" width="420" alt="Local movement adjustments"> | <img src="docs/screenshots/screenshot_native_local_zh.png" width="420" alt="本地移动属性精确调整"> |
 
-### Server permissions, modes and global controls / 服务端权限、配置模式与全局调整
+### Server permissions, modes and global controls / 服务端权限及全局倍率
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_native_server_en.png" width="420" alt="Server permissions, modes and global controls"> | <img src="docs/screenshots/screenshot_native_server_zh.png" width="420" alt="服务端权限、配置模式与全局调整"> |
+| <img src="docs/screenshots/screenshot_native_server_en.png" width="420" alt="Server permissions, modes and global controls"> | <img src="docs/screenshots/screenshot_native_server_zh.png" width="420" alt="服务端权限及全局倍率"> |
 
 ## 📦 Installation / 安装
 

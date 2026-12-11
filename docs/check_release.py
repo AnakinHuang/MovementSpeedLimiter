@@ -128,7 +128,20 @@ for path in root.rglob("*"):
         data = read(str(path.relative_to(root)))
         require(chr(0xFFFD) not in data and not any(ord(c) < 32 and c not in "\t\n\r" for c in data),
                 "Corrupt text/control character: " + str(path.relative_to(root)))
-# Selected publication screenshots are required on this staging branch.
+# Final collection artwork: preserve the exact uploaded bytes.
+for collection_rel, collection_blob in {
+    "docs/assets/collection/background/background.png": "8e716408a7b7e8de6cb38bdc3f41bcb173935186",
+    "docs/assets/collection/cover/cover.png": "9664dc5914e198ede7b10f831c2b55ede7ab4829",
+    "docs/assets/collection/title_divider.png": "85881916656f6e208a80ec0cefaaf9405f365e3d",
+    "docs/assets/collection/title_en.png": "96ccfb63cfe1419f55942970327a79bf1f0eec54",
+    "docs/assets/collection/title_slogan.png": "01dbab02583cb94d5efb922e879eb37d4af6b74d",
+    "docs/assets/collection/title_zh.png": "6c55c4ae0a6b4c24b79f84c0673df5f03264d46c",
+}.items():
+    collection_path = root / collection_rel
+    collection_raw = collection_path.read_bytes() if collection_path.is_file() else b""
+    require(hashlib.sha1(b"blob " + str(len(collection_raw)).encode() + b"\0" + collection_raw).hexdigest() == collection_blob, "Collection artwork bytes: " + collection_rel)
+require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
+# Selected publication screenshots follow the v4.2.0 Workshop gallery.
 expected = {
     "screenshot_status_buff_en.png": "ba44b82b8d69c9d5f925c15116b840f792c4d1f8d19916be0d600ad19b3fc7b2",
     "screenshot_status_buff_zh.png": "68c8cb876f9dd96117c11497291ad7bc398577026c9a0ad425d009b053d3fa60",
