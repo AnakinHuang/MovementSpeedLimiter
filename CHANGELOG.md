@@ -10,7 +10,7 @@
 - 更新模组介绍，加入已通过实机测试的魂灵、灾厄和瑟银。
 - 移动设置和联机方式保持不变。
 
-[🎨 Compatibility & artwork / 兼容与美术](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility_and_artwork.md)
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md)
 
 ## 4.2.0 - Refined Controls
 

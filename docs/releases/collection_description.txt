@@ -58,7 +58,7 @@ LMC and OTC run on your client alone. For MSL, SBM and EVS, everyone needs the s
 LMC 和 OTC 只需自己安装。MSL、SBM 和 EVS 要和服务端装同一版本，影响玩法的设置由服务端决定。SBM 默认开启自动整理 Buff 栏和实验性的强制容量。调低容量前请先备份角色和世界，改完重载，确认所有客户端和服务端实际生效的容量相同。开启实验性功能前请先看各模组的风险说明，尤其是同时装了其他会改动相同功能的模组时。
 
 [hr][/hr]
-🎨 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility_and_artwork.md]Compatibility, whitelist & artwork / 兼容、白名单与美术[/url]
+🧩 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md]Artwork / 美术[/url]
 
 [h2]💬 Feedback & Credits / 反馈与致谢[/h2]
 Bugs or ideas? Feedback is welcome! Source, licenses, credits and docs are in each GitHub repo. / 遇到 Bug 或有新点子？欢迎反馈。源码、协议、致谢及文档见各模组 GitHub 仓库。
