@@ -10,6 +10,8 @@
 - 更新模组介绍，加入已通过实机测试的魂灵、灾厄和瑟银。
 - 移动设置和联机方式保持不变。
 
+[🎨 Compatibility & artwork / 兼容与美术](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility_and_artwork.md)
+
 ## 4.2.0 - Refined Controls
 
 - Turn on global scaling to edit the multiplier in local or server settings. Your six individual adjustments stay saved.
