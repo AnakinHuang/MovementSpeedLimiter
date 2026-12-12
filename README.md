@@ -24,7 +24,7 @@
 
 ### 💡 Why I made this mod
 
-Late in mods like [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), a tiny dodge can send you halfway across the arena. I wanted to keep my gear and slow down a little.
+By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) or [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), a tiny dodge can send you halfway across the arena. I wanted to keep my gear and slow down a little.
 
 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) gave me the idea for MSL. You can adjust running, jumping and flight separately or together. MSL changes Terraria's movement stats, so you can still pick up speed and there's no fixed speed cap.
 
@@ -56,15 +56,15 @@ Update the server and all clients together. Versions 1 and 2 use incompatible pa
 
 ### 💡 开发初衷
 
-玩 [Fargo's Souls（魂灵）](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[Calamity（灾厄）](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) 和 [Thorium（瑟银）](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416) 这类模组到了后期，有时只想挪一步躲个弹幕，一按方向键就冲出去老远。装备好不容易才凑齐，我只想跑慢一点。
+玩 [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[Calamity（灾厄）](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)、[Thorium（瑟银）](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416) 时，到了后期只想挪一步躲个弹幕，一按方向键就冲出去老远。装备好不容易才凑齐，我只想跑慢一点。
 
 受 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 启发，我做了 MSL。跑、跳、飞可以分开调，也能一起调。改的是角色的移动属性，最终移速没有硬性上限。
 
 ### ✨ 主要功能
 
 - **六项移动设置** - 移动速度、移动加速度、跳跃高度（按住跳跃键的持续时间）、跳跃速度、飞行续航和飞行速度。可以直接输入，也能用加减按钮或滑块。范围 -5.0 到 10.0，每次调 0.1，默认 0.0。
-- **全局调整** - 同步会把六项设为相同的值。整体倍率只改变调整幅度，保留各项原值。两项默认都关闭。开启整体倍率后可以在 0-200% 之间调整，每次调 1%，默认 100%。
-- **联机设置** - 默认由服务端统一设置。切换到本地独立控制后，每个人都可以自己调。默认只有房主能改服务端设置。
+- **全局调整** - 同步会把六项设为相同的值。全局倍率只改变调整幅度，保留各项原值。两项默认都关闭。开启全局倍率后可以在 0-200% 之间调整，每次调 1%，默认 100%。
+- **联机设置** - 默认选「服务端统一控制」。切换到「本地独立控制」后，每个人都可以自己调。默认只有房主能改服务端设置。
 - **实时统计** - 右键状态 Buff 可以查看移动、生存、各职业战斗、召唤和实用属性等 76 项统计。状态 Buff 默认开启，两个统计快捷键可以在控制设置里绑定。
 - **可选联动** - 用[模组实时配置器（LMC）](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)边玩边调、查看统计，或通过[召唤与Buff管理器（SBM）](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)打开统计面板。
 - **其他选项** - 统计窗口可以移动，悬停提示支持中英文，还可以打开欢迎指南。本地调试日志默认关闭。

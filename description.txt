@@ -2,15 +2,15 @@ Movement Speed Limiter
 Your speed. Your control.
 Sometimes, faster isn't better.
 
-A small dodge sending you too far? Keep your gear and adjust how you run, jump and fly. Sync sets all six values together. Scaling changes their strength while keeping your individual values. Right-click the Status Buff for 76 stats. LMC and SBM are optional.
+Overshooting every time you try to dodge? Keep your gear and adjust how you run, jump and fly. Sync sets all six values together. Scaling changes their strength while keeping your individual values. Right-click the Status Buff for 76 stats. LMC and SBM are optional.
 
-MSL places no fixed cap on your speed. By default only the host can change server settings. Install the same version on clients and server. No other mods required. English and Simplified Chinese.
+MSL adjusts your movement without setting a hard speed limit. By default only the host can change server settings. Install the same version on clients and server. No other mods required. English and Simplified Chinese.
 
 移动速度限制器
 你的速度，由你掌控。
 有时候，更快并不意味着更好。
 
-想挪一步躲弹幕，结果冲出去老远？装备照穿，跑、跳、飞可以分开调。全局同步会把六项设成相同的值，整体倍率只改变调整幅度，保留各项原值。右键状态 Buff 查看 76 项统计。可搭配 LMC 和 SBM。
+想挪一步躲弹幕，结果冲出去老远？装备照穿，跑、跳、飞可以分开调。全局同步会把六项设成相同的值，全局倍率只改变调整幅度，保留各项原值。右键状态 Buff 查看 76 项统计。可搭配 LMC 和 SBM。
 
 MSL 不会强制锁定移速上限。服务端设置默认只有房主能改。联机时所有玩家和服务端都要安装相同版本。无需其他前置模组，支持中英双语。
 

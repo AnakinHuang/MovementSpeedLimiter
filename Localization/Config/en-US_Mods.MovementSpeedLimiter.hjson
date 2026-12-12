@@ -396,7 +396,7 @@ Statistics: {
 	Gravity: Gravity
 	GravityDirection: Gravity direction
 	MaxFall: Maximum fall speed
-	JumpTip: Observed inside this player's native jump calculation.
+	JumpTip: Recorded when Terraria calculates your jump.
 	Flight: Flight (wing hook samples)
 	WingTime: Wing time (remaining / max)
 	RocketTime: Rocket time (remaining / max)
@@ -473,13 +473,13 @@ Statistics: {
 	NativeStealth: Native stealth field
 	Invisibility: Native invisibility flag
 	HealthTip: Current and effective maximum after equipment and Buffs.
-	DefenseTip: Native defense value at the end of the local player update.
-	DefenseEffectivenessTip: Native defense factor for incoming damage; not a damage reduction percentage.
-	EnduranceTip: Native endurance field; other hit modifiers may change actual damage.
+	DefenseTip: Your defense at the end of the last player update.
+	DefenseEffectivenessTip: How much damage each point of defense blocks. This is a multiplier, not a percentage.
+	EnduranceTip: Your damage reduction before other effects modify the hit.
 	LifeRegenTip: Nominal lifeRegen / 2 HP per second at 60 updates per second; not measured healing.
-	ManaRegenTip: Native manaRegen parameter, not measured mana restored per second.
-	ManaCostTip: Native mana cost multiplier; item-specific modifiers may differ.
-	NativeFlagTip: Observed native flag only; special modded mechanics may differ.
+	ManaRegenTip: Terraria uses this value to calculate mana regeneration. It isn't mana restored per second.
+	ManaCostTip: Your mana cost multiplier. Individual items may change the final cost.
+	NativeFlagTip: Shows the state Terraria reports. Modded effects may work differently.
 	ClassDamageTip:
 		'''
 		Class modifier: (weapon base + Base) × multiplier + Flat.
@@ -488,8 +488,8 @@ Statistics: {
 	ClassCritTip: Inherited class critical chance, before item and hit-specific modifiers.
 	ClassSpeedTip: Inherited class attack speed multiplier, not a weapon's actual use time.
 	ClassPenTip: Inherited class armor penetration, excluding item and hit-specific bonuses.
-	MinionSlotsTip: Native occupied slot value / capacity; fractional slots are possible.
-	MinionCountTip: Native numMinions counter; not a logical summon count or slot total.
+	MinionSlotsTip: Minion slots used / total. Some minions use a fraction of a slot.
+	MinionCountTip: Terraria's minion count can differ from the number you see and the slots they use.
 	SentryTip: Native maximum sentries; no active sentry scan is performed.
 	LuckTip: Native luck observation, not a universal probability bonus.
 	FishingSkillTip: Native fishingSkill bonus only; excludes pole, bait, environment and fishing hooks.

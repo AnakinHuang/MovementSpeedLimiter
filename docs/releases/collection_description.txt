@@ -5,7 +5,7 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 About the Collection[/h2]
-Late in mods like [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], moving too fast can make dodging harder. I made MSL to slow down without giving up my gear, then four more mods for things I wanted to change. All five work with these mods.
+I made MSL when one tap sent me halfway across the arena. I wanted to keep my gear and slow down. Four more mods followed. All five have been tested with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url].
 
 [h2]🧩 The Five Mods[/h2]
 [list]
@@ -22,10 +22,10 @@ Late in mods like [url=https://steamcommunity.com/sharedfiles/filedetails/?id=28
 [/list]
 
 [h2]✨ Better Together[/h2]
-Change minion opacity in LMC while you play, or open a supported mod's stats through SBM. The five mods offer 204 read-only stats and bilingual interfaces. Available data depends on your setup.
+Use LMC to adjust OTC while you play. Right-click the MSL, OTC or EVS Status Buff to see stats in SBM. The five mods offer 204 read-only stats and bilingual interfaces. Available data depends on your setup.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-LMC and OTC run on your client alone. For MSL, SBM and EVS, everyone needs the same version as the server. The server controls gameplay settings. SBM starts with automatic buff grouping and experimental exact capacity enabled. Back up your characters and worlds before lowering the limit. Reload after any capacity change and check that the server and clients have the same active limit. Check each mod's warnings before trying experimental options, especially with other mods that change the same features.
+LMC and OTC are client-only. Match MSL, SBM and EVS versions with the server. The server controls gameplay settings. SBM starts with automatic grouping and experimental exact capacity on. Back up characters and worlds before lowering the limit. Reload after changes and match active limits on all clients and the server. Read the warnings before trying experimental options.
 
 [hr][/hr]
 [h1]🇨🇳 Anakin's QoL Collection / Anakin的自制模组合集[/h1]
@@ -35,7 +35,7 @@ LMC and OTC run on your client alone. For MSL, SBM and EVS, everyone needs the s
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 关于合集[/h2]
-玩 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls（魂灵）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url] 和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 这类模组到了后期，有时挪一步就冲出去老远。我想保留装备，跑慢一点，于是做了移速限制器。后来边玩边改，又做了四个模组。五个模组都能搭配它们使用。
+灾厄玩到后期，一按方向键就冲出去老远。我舍不得换装备，就做了移动速度限制器。后来又做了四个。五个模组都搭配 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 测过。
 
 [h2]🧩 五个模组[/h2]
 [list]
@@ -52,19 +52,19 @@ LMC and OTC run on your client alone. For MSL, SBM and EVS, everyone needs the s
 [/list]
 
 [h2]✨ 可选联动[/h2]
-装了 LMC 和 OTC，就能一边看着召唤物，一边调它们的不透明度。用 SBM 还可以右键其他模组支持联动的状态 Buff，直接打开统计面板。五个模组都有中英双语界面，共有 204 项只读统计。能看到哪些数据，取决于游戏和已加载的模组。
+装了 LMC 和 OTC，就能一边看着召唤物，一边调它们的不透明度。装了 SBM，右键 MSL、OTC 或 EVS 的状态 Buff 就能看统计。五个模组都有中英双语界面，共有 204 项只读统计。能看到哪些数据，取决于游戏和已加载的模组。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-LMC 和 OTC 只需自己安装。MSL、SBM 和 EVS 要和服务端装同一版本，影响玩法的设置由服务端决定。SBM 默认开启自动整理 Buff 栏和实验性的强制容量。调低容量前请先备份角色和世界，改完重载，确认所有客户端和服务端实际生效的容量相同。开启实验性功能前请先看各模组的风险说明，尤其是同时装了其他会改动相同功能的模组时。
+LMC 和 OTC 只需自己装。MSL、SBM 和 EVS 要和服务端装同一版本，玩法设置由服务端决定。SBM 默认自动整理 Buff 栏并开启实验性强制容量。调低上限前请备份角色和世界。改完重载，确认联机双方实际容量一致。试用实验性功能前请先看风险提示。
 
 [hr][/hr]
 🧩 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md]Artwork / 美术[/url]
 
 [h2]💬 Feedback & Credits / 反馈与致谢[/h2]
-Bugs or ideas? Feedback is welcome! Source, licenses, credits and docs are in each GitHub repo. / 遇到 Bug 或有新点子？欢迎反馈。源码、协议、致谢及文档见各模组 GitHub 仓库。
+Bugs or ideas? See each GitHub repo for feedback, source, licenses, credits and docs. / 遇到 Bug 或有新点子？欢迎反馈。源码、协议、致谢及文档见各模组 GitHub 仓库。
 
 Thanks to the Terraria and tModLoader communities, the authors whose work inspired these tools, and everyone who helps test them.
-感谢泰拉瑞亚与 tModLoader 社区、为这些工具带来启发的模组作者，以及每一位参与测试的玩家。
+感谢泰拉瑞亚和 tModLoader 社区、给我灵感的模组作者和帮忙测试的玩家。
 
 [b]Made for players who want to enjoy Terraria at their own pace.[/b]
 [b]献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。[/b]

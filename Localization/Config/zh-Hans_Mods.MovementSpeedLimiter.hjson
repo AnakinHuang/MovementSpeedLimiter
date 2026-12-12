@@ -387,7 +387,7 @@ Statistics: {
 	Gravity: 重力
 	GravityDirection: 重力方向
 	MaxFall: 最大下落速度
-	JumpTip: 在当前玩家的原生跳跃计算中采样。
+	JumpTip: 游戏计算这次跳跃时记录的数值。
 	Flight: 飞行（翅膀 Hook 采样）
 	WingTime: 翅膀续航（剩余 / 最大）
 	RocketTime: 火箭靴续航（剩余 / 最大）
@@ -464,13 +464,13 @@ Statistics: {
 	NativeStealth: 原生潜行参数
 	Invisibility: 原生隐身标志
 	HealthTip: 装备与 Buff 生效后的当前值及最大值。
-	DefenseTip: 本地玩家更新结束时的原生防御值。
-	DefenseEffectivenessTip: 原生防御对伤害的折算系数，并非伤害减免百分比。
-	EnduranceTip: 原生伤害减免参数；其他受击修正可能改变实际伤害。
+	DefenseTip: 上次更新角色属性时最终记录的防御力。
+	DefenseEffectivenessTip: 每点防御能抵消多少伤害。这里显示的是系数，不是减伤百分比。
+	EnduranceTip: 其他受击效果还可能改变实际伤害。这里显示的是角色的减伤属性。
 	LifeRegenTip: 按每秒 60 次更新折算 lifeRegen / 2；并非实测回血速度。
-	ManaRegenTip: 原生 manaRegen 参数，并非实测每秒回蓝量。
-	ManaCostTip: 原生魔力消耗倍率；具体物品可能另有修正。
-	NativeFlagTip: 仅表示原生状态标志；模组特殊机制可能不同。
+	ManaRegenTip: 游戏用这个数值计算魔力回复速度。它不代表每秒实际回复的魔力。
+	ManaCostTip: 魔力消耗倍率。实际消耗还要看使用的物品。
+	NativeFlagTip: 这里显示游戏记录的状态。模组的特殊效果可能有自己的规则。
 	ClassDamageTip:
 		'''
 		职业修正公式：
@@ -480,8 +480,8 @@ Statistics: {
 	ClassCritTip: 含继承加成的职业暴击率，未计入物品与命中特殊修正。
 	ClassSpeedTip: 含继承加成的职业攻速倍率，并非武器实际使用时间。
 	ClassPenTip: 含继承加成的职业护甲穿透，未计入物品及命中特殊加成。
-	MinionSlotsTip: 原生已占用栏位 / 容量；允许小数栏位。
-	MinionCountTip: 原生 numMinions 计数；并非逻辑召唤物数量或栏位总数。
+	MinionSlotsTip: 已用召唤栏位 / 总栏位。有些召唤物只占一部分栏位。
+	MinionCountTip: 游戏记录的召唤物数量可能和画面上看到的数量或占用的栏位数不同。
 	SentryTip: 原生哨兵上限；不额外扫描当前哨兵实体。
 	LuckTip: 原生幸运值，并非通用概率加成。
 	FishingSkillTip: 仅原生 fishingSkill 加成；不包含鱼竿、鱼饵、环境及钓鱼 Hook。
