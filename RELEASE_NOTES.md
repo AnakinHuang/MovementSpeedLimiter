@@ -1,4 +1,4 @@
-# Movement Speed Limiter v4.2.0 - Refined Controls
+# Movement Speed Limiter v4.2.1 - Stable Maintenance Release
 
 **Your speed. Your control.**
 
@@ -6,17 +6,13 @@
 
 ## ✨ What's new
 
-- Turn on global scaling to edit the multiplier in local or server settings. Your six individual adjustments stay saved.
-- Sync sets all six values together. Scaling changes how strongly they apply. The defaults and multiplayer permissions are unchanged.
-- Live Mod Config v4.2.0 also keeps the multiplier locked until you turn on scaling.
-- The English and Chinese tooltips explain how each movement setting works. The layout and stats are unchanged.
+- Updated the description to include Fargo's Souls, Calamity and Thorium. All three have been tested in play.
+- Movement settings and multiplayer behavior are unchanged.
 
 ## 🇨🇳 中文更新日志
 
-- 本地和服务端设置都要先开启整体倍率才能改倍率值。六项单独设置的数值会保留。
-- 全局同步会把六项设成同一个值。整体倍率只改变调整幅度。默认值和联机权限保持不变。
-- 在 Live Mod Config v4.2.0 里也一样，先打开整体倍率才能调数值。
-- 中英文提示都补充了各项设置怎样影响移动。界面布局和统计项目保持不变。
+- 更新模组介绍，加入已通过实机测试的魂灵、灾厄和瑟银。
+- 移动设置和联机方式保持不变。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

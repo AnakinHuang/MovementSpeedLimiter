@@ -1,5 +1,15 @@
 # 📋 Changelog
 
+## 4.2.1 - Stable Maintenance Release
+
+- Updated the description to include Fargo's Souls, Calamity and Thorium. All three have been tested in play.
+- Movement settings and multiplayer behavior are unchanged.
+
+### 🇨🇳 中文更新日志
+
+- 更新模组介绍，加入已通过实机测试的魂灵、灾厄和瑟银。
+- 移动设置和联机方式保持不变。
+
 ## 4.2.0 - Refined Controls
 
 - Turn on global scaling to edit the multiplier in local or server settings. Your six individual adjustments stay saved.
