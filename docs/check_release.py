@@ -190,7 +190,7 @@ require("ReadOnlyStatisticsLayout.Band(heading, 4, 26)" in section and
 shared_layout_raw = (root / "Common/UI/ReadOnlyStatisticsLayout.cs").read_bytes()
 require(hashlib.sha1(b"blob " + str(len(shared_layout_raw)).encode() + b"\0" + shared_layout_raw).hexdigest() ==
         "9586acd2173d971f04027d0778a1c613cfc50ef6", "Shared full statistics layout source")
-require(standard_hash == "9ad89f9c9ec5e274966160af8036250adb65ef42", "Canonical five-mod standard blob")
+require(standard_hash == "e8a6734ff018fab9fa3a018bfb7cdffa1168dfed", "Canonical five-mod standard blob")
 require("lockButton.Left.Set(-194, 1)" in read("Common/UI/MovementStatisticsUIState.cs") and "resetLayout.Left.Set(-94, 1)" in read("Common/UI/MovementStatisticsUIState.cs"), "Right-aligned HUD toolbar")
 # IV-B / D.1: retain the existing row IDs; new global rows append after PlayerStatistics.
 movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
@@ -310,7 +310,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "3dd7e5a28b83142733a600158f273866cdf87688", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "4658aa31923837b2d0a937718b9d1702f6aa8b1f", "Canonical publication contract")
 errors.extend(audit_publication(root, "MovementSpeedLimiter"))
 for error in errors:
     print("ERROR:", error)

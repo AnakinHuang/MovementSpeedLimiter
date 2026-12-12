@@ -1,61 +1,61 @@
 [h1]Anakin's QoL Collection[/h1]
 [b]Your game. Your control.[/b]
-[i]Five independent quality-of-life mods. One consistent experience.[/i]
+[i]Five standalone Terraria mods. Pick the ones you want.[/i]
 
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 About the Collection[/h2]
-We love a good Terraria modpack, but sometimes the little things get in the way: moving too fast, opening menus over and over, losing sight of a boss, losing a favorite summon, or choosing between a good-looking set of armor and a useful one. These five mods grew out of those frustrations. Pick just the ones you need, or use them together. None requires the others.
+I made Movement Speed Limiter late in a Calamity playthrough because my character had gotten too fast for me to dodge comfortably. I wanted to keep my gear and slow down a bit. I've made four more mods since then, each for something I wanted to change in my own game.
 
 [h2]🧩 The Five Mods[/h2]
 [list]
-[*][b]Movement Speed Limiter (MSL)[/b] - Keep the gear, lose the unwanted speed. Six native movement adjustments, sync/guarded scaling and 76 read-only stats. Both sides in multiplayer.
+[*][b]Movement Speed Limiter (MSL)[/b] - Keep your gear and dial back your speed. Adjust running, jumping and flight separately or together. Check the results in the stats window. Install on both client and server.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-[*][b]Live Mod Config (LMC)[/b] - Less menu hopping, more playing. Tweak eligible settings live, search, save favorites and view stats, with linked controls for the series. Optional APIs for mod developers. Client-only.
+[*][b]Live Mod Config (LMC)[/b] - Spend less time in menus. Search across mods, star settings you change often and try them out while you play. Client-only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-[*][b]Opacity & Transparency Controller (OTC)[/b] - The boss shouldn't be playing hide-and-seek behind your summons. 17 drawing multipliers, three drawing modes, supported local map portraits, classification and exclusions. Client-only.
+[*][b]Opacity & Transparency Controller (OTC)[/b] - Fade your minions and projectiles so you can see the boss. Leave enemy attacks alone and make exceptions for effects you want to keep. Client-only.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]Summon & Buff Manager (SBM)[/b] - Keep your favorite summons and tidy up that wall of Buffs. Capacity, four priority scopes, removal previews, automatic Buff grouping, custom groups and Status Panels. Both sides in multiplayer.
+[*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions to dismiss first when you run out of slots. Group your buffs, check what's active and adjust the buff limit separately. Install on both client and server.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-[*][b]Equipment & Vanity Switch (EVS)[/b] - Dress the way you like, or put vanity gear to work. Independent armor and vanity visibility, optional functional equipment, native set evaluation, limits and exclusions. Both sides in multiplayer.
+[*][b]Equipment & Vanity Switch (EVS)[/b] - Hide your helmet without losing its defense. You can also let vanity gear grant bonuses if the server allows it. Extra effects are off by default. Install on both client and server.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 [/list]
 
 [h2]✨ Better Together[/h2]
-Use LMC to adjust eligible settings without leaving the world, or SBM to organize supported Status Buff panels. The five tools share a familiar bilingual native UI, precise inputs and 204 read-only statistics in total. Actual values and availability depend on the game and loaded mods. The integrations are optional, not homework before you can play.
+Try changing minion opacity in LMC while you watch your summons, or use SBM to open another mod's stats from its Status Buff. The five mods share a bilingual interface and offer 204 read-only stats in total. What you can see depends on the game and the mods you have installed.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Playing with friends? LMC and OTC are client-only; MSL, SBM and EVS need matching versions on both sides. Gameplay settings follow server authority. Match loaded SBM capacity, reload after changes and back up before lowering it. SBM exact capacity starts on (risk); automatic Buff HUD organization starts on; extra EVS effects start off. Read the individual warnings before trying experimental options. Not every mod combination or performance outcome can be guaranteed.
+LMC and OTC run on your client alone. For MSL, SBM and EVS, everyone needs the same version as the server. The server controls gameplay settings. SBM starts with automatic buff grouping and experimental exact capacity enabled. Back up your characters and worlds before lowering the limit. Reload after any capacity change and check that the server and clients have the same active limit. Check each mod's warnings before trying experimental options, especially with other mods that change the same features.
 
 [hr][/hr]
-[h1]🇨🇳 Anakin's QoL Collection / 模组合集[/h1]
+[h1]🇨🇳 Anakin's QoL Collection / Anakin的自制模组合集[/h1]
 [b]你的游戏，由你掌控。[/b]
-[i]五个独立的体验优化模组，一套统一的游玩体验。[/i]
+[i]五个模组都能单独用，挑喜欢的装就好。[/i]
 
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 关于合集[/h2]
-我们很喜欢玩泰拉瑞亚大型整合包，不过有些小烦恼总是少不了：跑得太快、反复开关菜单、特效多到找不到 Boss、心爱的召唤物被挤掉，还有好看的装备和好用的装备只能二选一。这五个模组就是为了这些小事做的。按需订阅就好，想一起用也没问题，它们互不强制依赖。
+最早做移速限制器，是因为玩灾厄到了后期，我想挪一步躲个弹幕，结果一按方向键就冲出去老远。装备挺好，我只想跑慢一点。后来边玩边改，又陆续做了另外四个模组。
 
 [h2]🧩 五个模组[/h2]
 [list]
-[*][b]移动速度限制器 (MSL)[/b] - 装备照穿，速度自己定。六项原生运动属性、全局同步、不会改动单项设置的倍率及 76 项统计。联机双端安装。
+[*][b]移动速度限制器 (MSL)[/b] - 装备照穿，速度自己定。跑、跳、飞可以分开调，也能一起调。调完打开统计窗口就能看数值。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub[/url]
-[*][b]模组实时配置器 (LMC)[/b] - 少翻菜单，多玩一会儿。边玩边调符合条件的设置，搜索、收藏和查看统计，支持系列设置联动；开发者也有可选 API。纯客户端。
+[*][b]模组实时配置器 (LMC)[/b] - 少翻菜单，多玩一会儿。可以跨模组搜索设置，把常调的几项收藏起来，边玩边试。只需自己安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/LiveModConfig]GitHub[/url]
-[*][b]透明度控制器 (OTC)[/b] - 别让 Boss 躲在自己的召唤物后面。17 项独立绘制倍率、三种绘制模式、受支持版本的自身地图头像、手动分类及排除。纯客户端。
+[*][b]透明度控制器 (OTC)[/b] - 别让你的召唤物把 Boss 挡住了。可以单独调淡召唤物和自己的弹幕，保留敌方弹幕的原样，也能把想看清的特效加入排除名单。只需自己安装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
-[*][b]召唤与Buff管理器 (SBM)[/b] - 留住想留的召唤物，把一大片 Buff 整理顺眼。Buff 栏默认自动整理，召唤物优先级按场景选择，支持自定义合集及状态面板。联机双端安装。
+[*][b]召唤与Buff管理器 (SBM)[/b] - 召唤栏不够时，自己定先换掉哪只召唤物。可以把 Buff 分组，查看哪些还在生效，也能单独调整 Buff 数量上限。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-[*][b]装备与时装切换器 (EVS)[/b] - 穿得帅也能按自己的玩法来。原盔甲和时装分别显示或隐藏，也能按需让时装栏提供装备效果。联机双端安装。
+[*][b]装备与时装切换器 (EVS)[/b] - 隐藏头盔也能保留防御。服务端允许时，还可以让时装栏里的装备提供属性和套装奖励。额外效果默认关闭。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 [/list]
 
 [h2]✨ 可选联动[/h2]
-想边玩边调设置，可以搭配 LMC；想整理支持联动的状态 Buff 面板，可以搭配 SBM。五个模组都有熟悉的双语原生配置和精确输入，共提供 204 项只读统计，实际数值及可用性取决于游戏和加载的模组。联动是锦上添花，不是必做功课。
+装了 LMC 和 OTC，就能一边看着召唤物，一边调它们的不透明度。用 SBM 还可以右键其他模组支持联动的状态 Buff，直接打开统计面板。五个模组都有中英双语界面，共有 204 项只读统计。能看到哪些数据，取决于游戏和已加载的模组。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
-和朋友联机？LMC、OTC 只需自己安装；MSL、SBM、EVS 需要双端匹配版本，游戏机制遵循服务端权限。SBM 双端 Buff 容量需一致，修改后重载，降低前请备份。强制容量默认开启，请留意风险提示；Buff 栏默认自动整理，EVS 额外装备效果默认关闭。实验性功能按需开启，部分模组组合可能不兼容。
+LMC 和 OTC 只需自己安装。MSL、SBM 和 EVS 要和服务端装同一版本，影响玩法的设置由服务端决定。SBM 默认开启自动整理 Buff 栏和实验性的强制容量。调低容量前请先备份角色和世界，改完重载，确认所有客户端和服务端实际生效的容量相同。开启实验性功能前请先看各模组的风险说明，尤其是同时装了其他会改动相同功能的模组时。
 
 [hr][/hr]
 [h2]💬 Feedback & Credits / 反馈与致谢[/h2]

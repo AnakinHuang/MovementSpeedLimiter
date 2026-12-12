@@ -22,30 +22,30 @@
 
 ## 🌐 English
 
-### 💡 Why we made this mod
+### 💡 Why I made this mod
 
-In late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and other large modpacks, equipment and Buffs can make movement so fast that precise positioning becomes frustrating. We wanted comfortable movement without giving up earned equipment or replacing Terraria's movement system.
+By the time I reached late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072), a quick tap to dodge an attack could send me halfway across the arena. I wanted to slow down a little and keep the gear I'd earned.
 
-Inspired by [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748), MSL adjusts native attributes rather than overriding final velocity. Tune movement, acceleration, jumps and flight separately or together, without sacrificing the equipment that earned those bonuses.
+[DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) gave me the idea for MSL. You can adjust running, jumping and flight separately or together. MSL changes Terraria's movement stats, so you can still pick up speed and there's no fixed speed cap.
 
 ### ✨ Features
 
-- **Six native adjustments:** Movement speed, run acceleration, held-jump duration, jump speed, wing duration and wing speed. Precise input, +/- buttons and sliders; -5.0 to 10.0, step 0.1, default 0.0.
-- **Global controls:** Synchronize all six base adjustments to one value, or scale their adjustment magnitudes from 0-200% (step 1%, default 100%). Both switches default off. Scaling preserves saved base values; enable scaling before editing its multiplier.
-- **Multiplayer control:** Server (Shared) is the default; Local (Individual) lets each player use personal settings. Server settings are host-protected by default.
-- **Live statistics:** 76 statistics cover movement, survival, class combat modifiers, summoning and utility. Right-click the default-on status Buff to open or close statistics; bind the two statistics shortcuts in Controls.
-- **Optional integrations:** [Live Mod Config (LMC)](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) supports eligible live settings and read-only statistics; [Summon & Buff Manager (SBM)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) supports the status panel. Both are optional.
-- **Quality of life:** bilingual native tooltips, optional welcome guide, movable statistics window and opt-in local debug logging.
+- **Six movement settings** - Tune movement speed, run acceleration, how long you can hold a jump, jump speed, flight time and wing speed. Type a value or use the buttons or sliders. Each setting runs from -5.0 to 10.0 in steps of 0.1 and starts at 0.0.
+- **Global controls** - Sync sets all six values to the same number. Scaling changes the strength of each adjustment while keeping the values you saved. Both are off by default. Turn scaling on to set the multiplier from 0 to 200% in 1% steps. It starts at 100%.
+- **Multiplayer** - Server (Shared) gives everyone the same settings by default. Local (Individual) lets each player choose. Only the host can change server settings by default.
+- **Live stats** - Right-click the Status Buff to see 76 stats covering movement, survival, class bonuses, summoning and utility. The Status Buff is on by default. You can bind both stats shortcuts in Controls.
+- **Optional integrations** - Use [Live Mod Config (LMC)](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) to change settings while playing and view read-only stats. [Summon & Buff Manager (SBM)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) can open the stats panel from the Status Buff.
+- **Other options** - Move the stats window, read tooltips in either language or turn on the welcome guide. Local debug logging is off by default.
 
 ### 🎮 Getting started
 
-Open Mod Configuration -> Movement Speed Limiter -> Server Settings and choose a configuration mode. Use the corresponding settings page, adjust small values first, and save. Zero means no adjustment. The two global controls are independent: synchronization changes all six saved bases (editing an individual value exits sync); scaling multiplies the bases, rounds to tenths and clamps to their original ranges. When both are on, synchronization comes first. Scaling adjusts the signed offsets, not final movement speed.
+Open Mod Configuration -> Movement Speed Limiter -> Server Settings. Pick a mode, then open the corresponding page. Try a small negative movement speed adjustment and save. Set it to 0 to undo the change. Editing one setting turns sync off. If both global controls are on, MSL syncs first, then scales each adjustment, rounds to the nearest tenth and keeps it within range. At 50%, an adjustment of -1.0 becomes -0.5. Your final speed still depends on your gear and buffs.
 
-Movement speed adds an offset to the native movement multiplier. The other five use factor `1+x` for nonnegative x and `1/(1-x)` for negative x. Jump height means held-jump duration, not exact height in tiles; flight duration does not grant infinite flight.
+MSL adds the movement speed adjustment to Terraria's own multiplier. The other five settings use `1+x` when x is zero or positive and `1/(1-x)` when x is negative. Jump height controls how long holding the jump key helps you rise. The number of tiles you clear can vary. Increasing flight time won't give you infinite flight.
 
 ### 🛠️ Stability & Compatibility
 
-Both sides must install compatible versions in multiplayer; upgrade together (v1 and v2 packets differ). MSL does not impose a hard speed cap or grant wings. Special movement, mounts and custom flight may not follow all native adjustment paths. Statistics distinguish observed samples from unavailable values; later mods may change sampled values. The status Buff occupies one real native slot and waits when full; it grants no gameplay bonuses. This is a cooperative QoL tool, not anti-cheat. No additional mod dependencies; English and Simplified Chinese.
+Update the server and all clients together. Versions 1 and 2 use incompatible packets. MSL doesn't grant wings or prevent cheating. Mounts, special movement and custom flight may ignore some settings. The stats window marks unavailable readings, and other mods may change values after MSL reads them. The Status Buff takes one buff slot, waits if the bar is full and gives no bonuses. English and Simplified Chinese are supported. No other mods required.
 
 <a id="simplified-chinese"></a>
 
@@ -56,34 +56,34 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 ### 💡 开发初衷
 
-在灾厄等大型整合包后期，装备与 Buff 的叠加可能使角色快到难以精准走位。我们希望不舍弃已经获得的装备、不替换原生运动机制，也能舒适地移动。
+玩灾厄到了后期，有时只想挪一步躲个弹幕，一按方向键就冲出去老远。装备好不容易才凑齐，我只想跑慢一点。
 
-受 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 启发，MSL 调整原生属性，而非覆盖最终速度。无需舍弃带来属性加成的装备，即可独立或统一调整移动、加速、跳跃及飞行体验。
+受 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 启发，我做了 MSL。跑、跳、飞可以分开调，也能一起调。改的是角色的移动属性，最终移速没有硬性上限。
 
 ### ✨ 主要功能
 
-- **六项原生运动属性：** 移动速度、移动加速度、跳跃高度（持续起跳时间）、跳跃速度、飞行续航及飞行速度。支持精确输入、加减按钮及滑块；范围 -5.0 至 10.0，步进 0.1，默认 0.0。
-- **全局调整：** 将六项基准调整量同步至同一数值，或以 0-200% 整体倍率缩放调整量（步进 1%，默认 100%）。两项开关均默认关闭；缩放保留基准值，开启全局倍率后才可调整倍率数值。
-- **多人联机控制：** 默认服务端统一控制；本地独立控制允许每位玩家使用自己的设置。服务端设置默认仅房主可修改。
-- **实时统计：** 76 项统计涵盖运动、生存、各职业战斗属性、召唤及实用属性。右键默认开启的状态 Buff 可打开或关闭统计；在控制设置中绑定两个统计快捷键。
-- **可选联动：** [模组实时配置器（LMC）](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)支持符合条件的实时设置及只读统计；[召唤与Buff管理器（SBM）](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)支持状态面板。均非必需依赖。
-- **体验优化：** 双语原生悬停提示、可选欢迎语、可移动统计窗口及默认关闭的本地调试日志。
+- **六项移动设置** - 移动速度、移动加速度、跳跃高度（按住跳跃键的持续时间）、跳跃速度、飞行续航和飞行速度。可以直接输入，也能用加减按钮或滑块。范围 -5.0 到 10.0，每次调 0.1，默认 0.0。
+- **全局调整** - 同步会把六项设为相同的值。整体倍率只改变调整幅度，保留各项原值。两项默认都关闭。开启整体倍率后可以在 0-200% 之间调整，每次调 1%，默认 100%。
+- **联机设置** - 默认由服务端统一设置。切换到本地独立控制后，每个人都可以自己调。默认只有房主能改服务端设置。
+- **实时统计** - 右键状态 Buff 可以查看移动、生存、各职业战斗、召唤和实用属性等 76 项统计。状态 Buff 默认开启，两个统计快捷键可以在控制设置里绑定。
+- **可选联动** - 用[模组实时配置器（LMC）](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)边玩边调、查看统计，或通过[召唤与Buff管理器（SBM）](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)打开统计面板。
+- **其他选项** - 统计窗口可以移动，悬停提示支持中英文，还可以打开欢迎指南。本地调试日志默认关闭。
 
 ### 🎮 使用方式
 
-进入模组配置 -> 移动速度限制器 -> 服务端设置，选择配置模式。在对应设置页面从小幅调整开始并保存。0 表示不调整。全局同步与整体倍率缩放相互独立：同步修改六项保存的基准值（编辑单项会退出同步）；缩放计算基准调整量的倍率、舍入至一位小数并限制在原范围内。两项同时开启时先同步再缩放。缩放的是带符号的调整量，而不是最终移速。
+打开模组配置 -> 移动速度限制器 -> 服务端设置。选好模式，到对应页面把移动速度稍微调低一点，保存后试试手感。调回 0 就能取消这项调整。单独改一项会退出同步。如果两个全局开关都开着，MSL 会先同步，再按倍率计算各项调整量，四舍五入到一位小数，并限制在原范围内。比如倍率为 50% 时，填的 -1.0 就按 -0.5 生效。最终移速还要看装备和 Buff。
 
-移速使用原生运动倍率的加法偏移；其余五项正数 x 使用 `1+x`，负数使用 `1/(1-x)`。跳跃高度指持续起跳时间，并非精确格数；飞行续航不赋予无限飞行。
+移动速度的调整值直接加到游戏原有的移速倍率上。其余五项按倍率计算，调整值 x 大于或等于 0 时用 `1+x`，小于 0 时用 `1/(1-x)`。跳跃高度控制的是按住跳跃键能持续起跳多久，实际能跳几格还会受到其他因素影响。延长飞行续航也不会获得无限飞行。
 
 ### 🛠️ 稳定性与兼容性
 
-联机双方均需安装兼容版本，并同步升级（v1 与 v2 数据包不兼容）。MSL 不强制设置移速上限，也不赋予翅膀。特殊移动、坐骑及自定义飞行可能不经过全部原生调整路径。统计区分实际观察与不可用数据，后续模组可能修改采样值。状态 Buff 占用一个原生 Buff 栏位，满栏时等待空位，不提供额外属性。本工具用于合作式体验优化，并非反作弊工具。中英双语，无额外前置依赖。
+联机时请把服务端和客户端一起更新，v1 和 v2 的数据包不兼容。MSL 不会赋予翅膀，也没有反作弊功能。坐骑、特殊移动和自定义飞行可能不受部分设置影响。统计窗口会标明哪些值无法读取，其他模组也可能在读取后改变数值。状态 Buff 占一格，满栏时会等到有空位再显示，不加属性。支持中英双语，无需其他前置模组。
 
 <a id="screenshots"></a>
 
 ## 📸 Screenshots / 游戏截图
 
-> Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
+> Screenshots span several versions. Some icons and setting names have changed. New screenshots have only been cropped. / 截图来自不同版本，部分旧图中的图标和设置名称与当前版本有出入。新增截图只做了裁切。
 
 ### Status Buff and live movement statistics / 运动状态 Buff 与实时属性
 
@@ -105,10 +105,10 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 ## 📦 Installation / 安装
 
-- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - subscribe and enable in tModLoader / 订阅并在 tModLoader 启用。
-- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) - install a matching published `.tmod` in the Mods folder / 下载已发行的对应版本并放入 Mods 目录。
-- 🛠️ Source / 源码：place `MovementSpeedLimiter` under `ModSources`, keep the native `tModLoader.targets`, then Workshop -> Develop Mods -> Build + Reload. / 将同名源码目录放入 ModSources，保留原生 targets 文件，构建并重载。
-- Multiplayer / 联机：install matching versions on both clients and server / 客户端及服务器均需安装匹配版本。
+- 🎮 [Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) - Subscribe, then enable the mod in tModLoader. / 订阅后，在 tModLoader 中启用模组。
+- 📦 [GitHub Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases) - Download the matching `.tmod` file and put it in your Mods folder. / 下载对应版本的 `.tmod` 文件，放入 Mods 文件夹。
+- 🛠️ Source / 源码 - Put the source in `ModSources/MovementSpeedLimiter` and keep `tModLoader.targets`. In tModLoader, choose Workshop -> Develop Mods -> Build + Reload. / 将源码放入 `ModSources/MovementSpeedLimiter`，保留 `tModLoader.targets`，然后在创意工坊的模组开发页面构建并重载。
+- Multiplayer / 联机 - Install the same version on the server and every client. / 服务端和所有玩家都要安装相同版本。
 
 ## 📋 Changelog & documentation / 更新日志与文档
 
@@ -124,8 +124,8 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 
 **Your game. Your control. / 你的游戏，由你掌控。**
 
-*Five independent quality-of-life mods. One consistent experience.*  
-*五个独立的体验优化模组，一套统一的游玩体验。*
+*Five standalone Terraria mods. Pick the ones you want.*<br>
+*五个模组都能单独用，挑喜欢的装就好。*
 
 [🎮 View the collection / 查看合集](https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975)
 
@@ -136,7 +136,7 @@ Both sides must install compatible versions in multiplayer; upgrade together (v1
 - <img src="docs/assets/summon_buff_manager/icon_small.png" width="30" height="30" alt="SummonBuffManager icon"> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/summon_buff_manager/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/summon_buff_manager/title_light.svg"><img src="docs/assets/summon_buff_manager/title_light.svg" width="331" height="30" alt="Summon &amp; Buff Manager 召唤与Buff管理器"></picture> - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) / [💻 GitHub](https://github.com/AnakinHuang/SummonBuffManager)
 - <img src="docs/assets/equipment_vanity_switch/icon_small.png" width="30" height="30" alt="EquipmentVanitySwitch icon"> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/equipment_vanity_switch/title_dark.svg"><source media="(prefers-color-scheme: light)" srcset="docs/assets/equipment_vanity_switch/title_light.svg"><img src="docs/assets/equipment_vanity_switch/title_light.svg" width="349" height="30" alt="Equipment &amp; Vanity Switch 装备与时装切换器"></picture> - [🎮 Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368) / [💻 GitHub](https://github.com/AnakinHuang/EquipmentVanitySwitch)
 
-All five mods are independently usable; integrations are optional. / 五个模组均可独立使用，联动为可选功能。
+Integrations are optional. / 联动功能按需使用。
 
 ## 💬 Feedback & credits / 反馈与致谢
 
