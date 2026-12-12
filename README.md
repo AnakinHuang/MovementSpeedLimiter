@@ -9,7 +9,7 @@
 **你的速度，由你掌控。**  
 *Sometimes, faster isn't better.*
 
-![Source version](https://img.shields.io/badge/version-v4.2.1-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v4.2.1-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
 
@@ -176,9 +176,15 @@ Integrations are optional. / 联动功能按需使用。
 
 [GitHub Issues](https://github.com/AnakinHuang/MovementSpeedLimiter/issues). Thanks to the tModLoader community and [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) for inspiration. / 感谢 tModLoader 社区及 DragonLens 带来的启发。
 
-## 📜 License / 开源协议
+## 📜 License / 授权说明
 
-[MIT License](LICENSE).
+**MIT Code + Reserved Artwork + Reserved Branding.**
+
+[MIT License / 源码许可](LICENSE) / [Artwork & Branding Rights / 美术与品牌授权](ARTWORK_LICENSE.md) / [Third-party notices / 第三方声明](THIRD_PARTY_NOTICES.md)
+
+Code and technical docs remain open under MIT. Original artwork and official visual identity have separate permissions. Gameplay screenshots, videos, guides and ordinary development forks are welcome; valid prior grants remain intact.
+
+源码和技术文档继续采用 MIT，原创美术和官方视觉标识单独授权。欢迎分享截图、视频、攻略及正常开发 Fork，已有有效授权不变。
 
 ---
 
