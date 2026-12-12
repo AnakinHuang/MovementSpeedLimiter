@@ -25,3 +25,5 @@ Update clients and server together. Versions 1 and 2 use incompatible packets. M
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases)
 
 Install the same version on every client and the server through the Workshop or the released `.tmod`. No other mods are required. / 通过创意工坊或发行版 `.tmod` 安装，所有玩家和服务端都要用相同版本。无需其他前置模组。
+
+[🎨 Compatibility & artwork / 兼容与美术](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility_and_artwork.md)
