@@ -10,9 +10,11 @@ Current release / 当前版本: [v4.2.0](../../RELEASE_NOTES.md)
 | v2.0.1 | Movement Speed Limiter v2.0.1 - Series Integration | [Notes at source tag](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/v2.0.1/RELEASE_NOTES.md) |
 | v3.0.0 | Movement Speed Limiter v3.0.0 - Movement Diagnostics | [Archived notes](v3.0.0.md) |
 | v4.1.1 | Movement Speed Limiter v4.1.1 - Series Consolidation | [Archived notes](v4.1.1.md) |
-| v4.1.3 | Movement Speed Limiter v4.1.3 - Documentation & Publication Alignment | [Archived notes](v4.1.3.md) |
+| v4.1.3 | Movement Speed Limiter v4.1.3 - Documentation & Publication Alignment | [Archived notes](v4.1.3.md) / [Original / 原文](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/0c79cb88110477ccd4b4916363652ff9d1e1ae20/docs/releases/v4.1.3.md) |
 | v4.2.0 | Movement Speed Limiter v4.2.0 - Refined Controls | [Current notes](../../RELEASE_NOTES.md) |
+
+[Original v4.2.0 notes / v4.2.0 初版说明](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/0c79cb88110477ccd4b4916363652ff9d1e1ae20/RELEASE_NOTES.md)
 
 ## Repository About / 仓库简介
 
-Six movement, jump and flight adjustments, guarded global scaling, multiplayer controls and live statistics. English / 简体中文.
+Adjust how you run, jump and fly without changing your gear. Choose shared or personal settings in multiplayer. / 装备照穿，跑、跳、飞分别调。联机可以统一设置，也能各自调整。

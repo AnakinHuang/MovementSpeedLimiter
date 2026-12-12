@@ -1,6 +1,8 @@
 # IV-B player observations - source and validation
 
-Original 35 rows retain IDs and relative order. Added rows (37):
+The v4.2.0 catalog contains 76 rows. This table covers the 37 player observations added in IV-B after the original 35 movement rows. The final four global settings are listed in the [statistics API](api_public_v1.md). Match by ID, since a displayed value can be unavailable.
+
+v4.2.0 共 76 项。下表列出原有 35 项之后新增的 37 项角色属性，最后四项全局设置见统计接口。请按 ID 读取，暂时无法取得的数据不能当作零。
 
 | Stable ID | English label | Source/meaning |
 | --- | --- | --- |

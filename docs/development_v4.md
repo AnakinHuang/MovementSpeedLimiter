@@ -1,5 +1,9 @@
 # MSL v4 — development plan
 
+> Historical record. The versions, defaults and test status below apply to that stage. For current behavior, see the [player guide](../README.md), [release notes](../RELEASE_NOTES.md) and [development standard](development_standard.md).
+>
+> 以下记录保留了当时的版本、默认值和测试进度。当前行为和开发要求请以上面的使用说明、发行说明和开发规范为准。
+
 Baseline: MSL c6a3501650755f8ed34769770c82b92bcf360b5d; SBM frozen runtime 0f07643682ebe43b116ac79613925579f7d840f3 (documentation HEAD b61b41a75506f0674037cb15b8c0a73c4d36b652). Shared DS f2d19a2ce4c8c4535fdad926f89921391e346b05. Proposed series release v4.1.1 replaces the earlier planned v4.0.1; synchronize final target wording in DS across all four together, no published metadata changes during implementation.
 
 ## IV-A — common statistics and HUD foundation

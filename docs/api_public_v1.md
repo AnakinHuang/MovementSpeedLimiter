@@ -1,8 +1,8 @@
 # MSL public statistics and HUD V1
 
-Current v4.2.0 contract. Existing public signatures are retained. / 当前 v4.2.0 接口契约，保留原有公开接口。
+Request up to 76 movement and player stats from the last completed local sample. For typed states, use [Statistics V2](api_statistics_v2.md). The original V1 calls below still work.
 
-Historical V1 development acceptance at IV-D-r1-r2 runtime f2653db9167d5b32bd76cba77678c8c03d147517. Our Team accepted IV-D and r2; see final_global_audit.md. The Core Freeze receipt records historical acceptance, not current package publication.
+从最近一次完成的本地采样读取移动和角色属性，共 76 项。需要区分不可用、关闭和已观测等状态时，请用统计接口 V2。以下 V1 调用仍然有效。
 
 | Call | Return |
 | --- | --- |
@@ -13,12 +13,25 @@ Historical V1 development acceptance at IV-D-r1-r2 runtime f2653db9167d5b32bd76c
 | GetHudSurfaceIdsV1 | fresh string[] containing Statistics |
 | GetHudStateV1, string surfaceId | Unavailable, Hidden, Suspended or Visible; unknown ID null |
 
-Exact arity and case-sensitive IDs. Unknown/malformed calls null. No game or configuration mutation. Game thread, local alive player, fresh completed sample; rows have stable ID, localized section, label, formatted value and tooltip. Existing 35 row IDs and relative order unchanged. Each returned row is a fresh copy, six-tick formatted cache with culture invalidation. Visible requires recent actual committed draw and current context, not merely an open UI state. Window is not a gameplay setting; no fake Disabled state or StatusBuff surface. Retain unbound keybind IDs, saved layout path and legacy LMC registration. No public command to open another mod's window. IV-B appends 37 read-only player observations (72 total) to both aliases; existing 35 IDs and order unchanged. New sections: Survival, CombatDamage, CombatCrit, CombatSpeed, CombatPenetration, Summoning, Utility. Requesting either API leases demand for 12 update ticks; the optional sample is captured after the next completed local Player.Update and no faster than every six ticks (explicit print can force capture). First query or expired/unavailable optional sample retains stable rows with localized N/A. Legacy base sample unavailable behavior is unchanged. An optional sampling exception disables the expansion until world reset and logs once; base movement remains available. No separate numeric domain API; use the documented display schema rather than parsing values. IV-C subsequently introduced the native status consumer.
-Optional sample freshness is tracked separately from formatted rows; expiration or first availability invalidates that cache even within its six-tick interval. Large finite numeric observations use scientific notation.
+## Samples and availability / 采样与可用性
 
-IV-C adds a native status Buff and optional SBM V1 data provider (see status_buff_consumer.md). No new HUD surface is advertised without per-cell presentation evidence; Statistics remains the only surface. Both statistics aliases continue to serve the same 72 rows.
+Call on the game thread. Names are case-sensitive. Unknown calls and incorrect argument counts return null. Each result is a fresh copy with a stable ID, localized section, label, formatted value and tooltip. The API only reads the local living player's completed sample. It cannot change settings or open a window.
 
-D.1 appends four rows to both existing V1 aliases (76 total), after all 72 existing rows: `Mode.SyncGlobalMovement`, `Mode.GlobalMovementAdjustment`, `Mode.ScaleGlobalMovement`, `Mode.GlobalMovementScale`. These report the completed local sample's selected configuration, including retained inactive values. The six existing effective adjustment rows include scaling. Existing row IDs, schema, order and unavailable semantics are unchanged. The 24-byte local settings payload still carries only six effective normalized floats; no extra network fields or API version change.
+The first 35 IDs keep their original order. The next [37 player observations](player_statistics_catalog.md) cover Survival, CombatDamage, CombatCrit, CombatSpeed, CombatPenetration, Summoning and Utility. The last four rows report the selected settings, including saved values while inactive.
 
-## Joint II
-V1 aliases, the legacy unavailable status row and all 76 stable IDs remain unchanged. See [Statistics V2](api_statistics_v2.md). Both generations share the same cached native movement/player sample and demand lifecycle; V2 uses actual availability, not translated text. The V2 contract shipped in the v4.1.1 series.
+- `Mode.SyncGlobalMovement`
+- `Mode.GlobalMovementAdjustment`
+- `Mode.ScaleGlobalMovement`
+- `Mode.GlobalMovementScale`
+
+Both V1 calls report all 76 rows when the sample is complete. Scaling is already included in the six effective adjustments. The 24-byte multiplayer payload still carries only six effective floats. An unavailable base sample produces an empty array on the common call and the legacy status row on the named call.
+
+请求有效时，两套 V1 接口都能返回 76 项。前 35 项保留原顺序，接着是 37 项角色属性，最后四项是全局设置。六项实际调整量已经包含整体倍率，无需再次相乘。基础采样不可用时，通用接口返回空数组，旧版专用接口保留提示行。
+
+Requesting either call keeps optional sampling active for 12 ticks. Sampling runs after the next completed local Player.Update, at most once per six ticks unless explicitly printed. Before the first sample or after expiry, optional rows show localized N/A. An exception disables optional sampling until world reset and logs once. Base movement stays available. Formatted rows are cached for six ticks and invalidated on culture or sample availability changes. Large finite values may use scientific notation. Treat formatted values as display text.
+
+The only HUD surface is Statistics. Visible requires a recent draw and a valid context. The open flag alone cannot confirm visibility. Window layout, unbound key IDs and the [LMC registration](api_read_only_panel_v1.md) are unchanged. The [Status Buff](status_buff_consumer.md) uses its own interaction rules.
+
+## Version history / 版本记录
+
+IV-B brought the total to 72, IV-C introduced the Status Buff and D.1 added the four global settings. The [IV-D review](final_global_audit.md) records acceptance at `f2653db9167d5b32bd76cba77678c8c03d147517`. V2 shipped in v4.1.1. V1 and V2 read the same sample. V2 reports availability directly, independent of the translated text.

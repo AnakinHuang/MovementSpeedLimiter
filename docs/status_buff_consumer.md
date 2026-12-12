@@ -1,6 +1,10 @@
 # MSL status Buff consumer
 
-Current released contract: the provider queries `GetStatusBuffRowsApiVersionV2` at setup and publishes typed V2 rows when supported; legacy V1 publication remains available with the same V1 registration. See [Statistics V2](api_statistics_v2.md), [release notes](../RELEASE_NOTES.md) and the historical acceptance record. Stage-specific observations below retain their original scope.
+Right-click the Status Buff to open MSL statistics. When SBM handles the icon, the same action opens its read-only panel. SBM is optional. If the buff bar is full, MSL waits for a free slot and leaves existing buffs in place.
+
+右键状态 Buff 打开 MSL 的统计窗口。由 SBM 显示这个图标时，右键可打开对应的只读面板。没有空位时会等待，不挤掉已有 Buff。完整统计共 76 项。
+
+Register the panel through V1 at preferred index 2. During setup, check `GetStatusBuffRowsApiVersionV2` and publish typed rows if supported. The V1 registration still works with older providers. See [Statistics V2](api_statistics_v2.md) and the [release notes](../RELEASE_NOTES.md). Earlier test results below apply to the builds named there.
 
 Default-on client-only ShowStatusBuff. Real ModBuff, no save/time, no effects, exact 30x30 small icon copied as an ordinary native asset. Only live local owner; actual Player.MaxBuffs must match both arrays. Add with at least one empty slot, use native quiet AddBuff (180 ticks, refresh at <=60), no direct array writes. Disabled/dead removes only its own slot. At full capacity an existing status remains; absent status is not forced in. Native overflow rules may evict any eligible Buff. Retry additions at 30 ticks, immediate on explicit enable transition. A real slot can still affect native overflow if other additions occur before our observation. No new packet or server-side changes; ordinary Terraria player sync may still include real Buffs. Native right click validates current own slot and input context, vetoes cancellation and toggles own window; no global input hook. Hover uses colored labels for mode, movement multiplier, maximum run speed, acceleration, jump boost and wing time from the existing completed sample, with a localized detailed-statistics hint. No extra class query for hover.
 

@@ -1,16 +1,16 @@
 v4.2.0 - Refined Controls
 
-- Protect the global scale in local and server settings: enable scaling before editing the multiplier; keep all six saved adjustments.
-- Keep synchronization and reversible scaling independent, with the same neutral defaults and multiplayer permissions.
-- Support the same editing protection in Live Mod Config v4.2.0.
-- Improve bilingual movement and configuration tooltips, retaining the existing visual style and statistics.
+- Turn on global scaling to edit the multiplier in local or server settings. Your six individual adjustments stay saved.
+- Sync sets all six values together. Scaling changes how strongly they apply. The defaults and multiplayer permissions are unchanged.
+- Live Mod Config v4.2.0 also keeps the multiplier locked until you turn on scaling.
+- The English and Chinese tooltips explain how each movement setting works. The layout and stats are unchanged.
 
 v4.2.0 - 配置体验优化
 
-- 保护本地及服务端全局倍率：开启倍率后才可调整，保留六项已保存的精调数值。
-- 全局同步与可逆倍率保持独立，原有中性默认值和联机权限不变。
-- Live Mod Config v4.2.0 同步支持倍率编辑保护。
-- 优化双语运动与配置说明，保留原有视觉风格及统计功能。
+- 本地和服务端设置都要先开启整体倍率才能改倍率值。六项单独设置的数值会保留。
+- 全局同步会把六项设成同一个值。整体倍率只改变调整幅度。默认值和联机权限保持不变。
+- 在 Live Mod Config v4.2.0 里也一样，先打开整体倍率才能调数值。
+- 中英文提示都补充了各项设置怎样影响移动。界面布局和统计项目保持不变。
 
 v4.1.3 - Documentation & Publication Alignment
 

@@ -6,26 +6,26 @@
 
 ## ✨ What's new
 
-- Protect the global scale in local and server settings: enable scaling before editing the multiplier; keep all six saved adjustments.
-- Keep synchronization and reversible scaling independent, with the same neutral defaults and multiplayer permissions.
-- Support the same editing protection in Live Mod Config v4.2.0.
-- Improve bilingual movement and configuration tooltips, retaining the existing visual style and statistics.
+- Turn on global scaling to edit the multiplier in local or server settings. Your six individual adjustments stay saved.
+- Sync sets all six values together. Scaling changes how strongly they apply. The defaults and multiplayer permissions are unchanged.
+- Live Mod Config v4.2.0 also keeps the multiplier locked until you turn on scaling.
+- The English and Chinese tooltips explain how each movement setting works. The layout and stats are unchanged.
 
 ## 🇨🇳 中文更新日志
 
-- 保护本地及服务端全局倍率：开启倍率后才可调整，保留六项已保存的精调数值。
-- 全局同步与可逆倍率保持独立，原有中性默认值和联机权限不变。
-- Live Mod Config v4.2.0 同步支持倍率编辑保护。
-- 优化双语运动与配置说明，保留原有视觉风格及统计功能。
+- 本地和服务端设置都要先开启整体倍率才能改倍率值。六项单独设置的数值会保留。
+- 全局同步会把六项设成同一个值。整体倍率只改变调整幅度。默认值和联机权限保持不变。
+- 在 Live Mod Config v4.2.0 里也一样，先打开整体倍率才能调数值。
+- 中英文提示都补充了各项设置怎样影响移动。界面布局和统计项目保持不变。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
-Both sides must install compatible versions in multiplayer; upgrade together (v1 and v2 packets differ). MSL does not impose a hard speed cap or grant wings. Special movement, mounts and custom flight may not follow all native adjustment paths. Statistics distinguish observed samples from unavailable values; later mods may change sampled values. The status Buff occupies one real native slot and waits when full; it grants no gameplay bonuses. This is a cooperative QoL tool, not anti-cheat. No additional mod dependencies; English and Simplified Chinese.
+Update clients and server together. Versions 1 and 2 use incompatible packets. MSL sets no fixed speed cap, grants no wings and offers no anti-cheat protection. Mounts and custom movement or flight can ignore some adjustments. Other mods may change a stat after MSL reads it. Unavailable readings are marked. The Status Buff waits for a free slot and gives no bonuses.
 
-联机双方均需安装兼容版本，并同步升级（v1 与 v2 数据包不兼容）。MSL 不强制设置移速上限，也不赋予翅膀。特殊移动、坐骑及自定义飞行可能不经过全部原生调整路径。统计区分实际观察与不可用数据，后续模组可能修改采样值。状态 Buff 占用一个原生 Buff 栏位，满栏时等待空位，不提供额外属性。本工具用于合作式体验优化，并非反作弊工具。中英双语，无额外前置依赖。
+联机时请一起更新，v1 和 v2 的数据包不兼容。MSL 不会强制锁定移速上限、赋予翅膀或提供反作弊功能。坐骑、特殊移动和自定义飞行可能不受部分设置影响。其他模组也可能在 MSL 读取后改变数值。读不到的项目会单独标明。状态 Buff 有空位时才显示，不加属性。
 
 ## 📦 Installation / 安装
 
 [🎮 Steam Workshop / 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3849511589) / [📦 Releases / 正式版本](https://github.com/AnakinHuang/MovementSpeedLimiter/releases)
 
-Update both client and server to matching versions via the existing Workshop subscription or the published `.tmod`. / 通过原有工坊订阅或已发行编译包同步更新客户端与服务端。
+Install the same version on every client and the server through the Workshop or the released `.tmod`. No other mods are required. / 通过创意工坊或发行版 `.tmod` 安装，所有玩家和服务端都要用相同版本。无需其他前置模组。

@@ -1,6 +1,6 @@
-# Real in-game screenshots
+# In-game screenshots / 实机截图
 
-Historical screenshots from the accepted v2.0.1 release candidate; see [README](../../README.md) for the current gallery.
+These images show the v2.0.1 release candidate. See the [README](../../README.md) for the current gallery. / 以下截图来自 v2.0.1 候选版，最新选图见首页。
 
 - [demo_en_1.png](demo_en_1.png)
 - [demo_zh_1.png](demo_zh_1.png)
@@ -13,11 +13,11 @@ Historical screenshots from the accepted v2.0.1 release candidate; see [README](
 - [settings_server_en.png](settings_server_en.png)
 - [settings_server_zh.png](settings_server_zh.png)
 
-Images are retained byte-for-byte. We corrected demo_zh_2.png before completing the 27/27 final validation on 41870b3. The ten screenshots now have distinct Git blob hashes; language, content and visual checks were accepted by us.
+The ten images have distinct Git blob IDs. The correction to `demo_zh_2.png` preceded the language, content and visual checks at `41870b3` (27/27). The files have been preserved since that review.
 
-## Current selected gallery / 当前精选截图
+## Current gallery / 当前精选截图
 
-README and Workshop order, English then Simplified Chinese. / README 与工坊顺序一致，每组英文在前。
+Each pair follows the README order, English first, then Simplified Chinese. Use the same order on the Workshop. / 每组先放英文，再放简体中文。创意工坊沿用首页的顺序。
 
 | Feature / 功能 | English | 简体中文 |
 | --- | --- | --- |
@@ -25,6 +25,6 @@ README and Workshop order, English then Simplified Chinese. / README 与工坊�
 | Local movement adjustments / 本地移动属性精确调整 | [EN](screenshot_native_local_en.png) | [ZH](screenshot_native_local_zh.png) |
 | Server permissions, modes and global controls / 服务端权限及全局倍率 | [EN](screenshot_native_server_en.png) | [ZH](screenshot_native_server_zh.png) |
 
-Real gameplay screenshots from different versions of AQoL. Some older captures show Icon v2 and earlier setting names; current mod icons remain Icon v3. New captures are cropped only. / 真实实机截图，部分旧图仍为 Icon v2 及旧版设置名称；当前模组图标沿用 Icon v3。新图仅裁切。
+Older screenshots may show Icon v2 or earlier setting names. The current artwork is Icon v3. Only the crop has changed in the latest captures. / 部分旧图仍使用 Icon v2 和旧版设置名，当前图标为 Icon v3。新增截图只做了裁切。
 
 [README gallery / 首页图册](../../README.md)
