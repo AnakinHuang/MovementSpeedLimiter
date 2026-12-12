@@ -24,7 +24,7 @@
 
 ### 💡 Why I made this mod
 
-By the time I reached late-game [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072), a quick tap to dodge an attack could send me halfway across the arena. I wanted to slow down a little and keep the gear I'd earned.
+Late in mods like [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) and [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), a tiny dodge can send you halfway across the arena. I wanted to keep my gear and slow down a little.
 
 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) gave me the idea for MSL. You can adjust running, jumping and flight separately or together. MSL changes Terraria's movement stats, so you can still pick up speed and there's no fixed speed cap.
 
@@ -56,7 +56,7 @@ Update the server and all clients together. Versions 1 and 2 use incompatible pa
 
 ### 💡 开发初衷
 
-玩灾厄到了后期，有时只想挪一步躲个弹幕，一按方向键就冲出去老远。装备好不容易才凑齐，我只想跑慢一点。
+玩 [Fargo's Souls（魂灵）](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[Calamity（灾厄）](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) 和 [Thorium（瑟银）](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416) 这类模组到了后期，有时只想挪一步躲个弹幕，一按方向键就冲出去老远。装备好不容易才凑齐，我只想跑慢一点。
 
 受 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 启发，我做了 MSL。跑、跳、飞可以分开调，也能一起调。改的是角色的移动属性，最终移速没有硬性上限。
 

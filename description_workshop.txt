@@ -5,7 +5,7 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-In late-game [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url], a tiny dodge could send me halfway across the arena. I wanted to keep my gear and slow down a little. MSL lets you adjust running, jumping and flight separately.
+Late in mods like [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], a tiny dodge can send you halfway across the arena. I wanted to keep my gear and slow down a little. MSL lets you adjust running, jumping and flight separately.
 
 [h2]✨ Features[/h2]
 [list]
@@ -30,7 +30,7 @@ Install matching versions on the server and every client. MSL doesn't enforce a 
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]后期想挪一步躲个弹幕，结果一按方向键就冲出去老远。装备好不容易才凑齐，我只想跑慢一点。用 MSL 就能把速度调到自己顺手的程度。
+玩 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls（魂灵）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url] 和 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 这类模组到了后期，有时只想挪一步躲个弹幕，一按方向键就冲出去老远。装备好不容易才凑齐，我只想跑慢一点。用 MSL 就能把速度调到自己顺手的程度。
 
 [h2]✨ 主要功能[/h2]
 [list]
