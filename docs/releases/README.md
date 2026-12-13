@@ -1,6 +1,6 @@
 # Releases / 发行记录
 
-Current release / 当前版本: [v4.2.1](../../RELEASE_NOTES.md)
+Current release / 当前版本: [v4.3.1](../../RELEASE_NOTES.md)
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -12,7 +12,8 @@ Current release / 当前版本: [v4.2.1](../../RELEASE_NOTES.md)
 | v4.1.1 | Movement Speed Limiter v4.1.1 - Series Consolidation | [Archived notes](v4.1.1.md) |
 | v4.1.3 | Movement Speed Limiter v4.1.3 - Documentation & Publication Alignment | [Archived notes](v4.1.3.md) / [Original / 原文](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/0c79cb88110477ccd4b4916363652ff9d1e1ae20/docs/releases/v4.1.3.md) |
 | v4.2.0 | Movement Speed Limiter v4.2.0 - Refined Controls | [Archived notes](v4.2.0.md) |
-| v4.2.1 | Movement Speed Limiter v4.2.1 - Stable Maintenance Release | [Current notes](../../RELEASE_NOTES.md) |
+| v4.2.1 | Movement Speed Limiter v4.2.1 - Stable Maintenance Release | [Archived notes](v4.2.1.md) |
+| v4.3.1 | Movement Speed Limiter v4.3.1 - Movement Rounding and Stat Tips | [Current notes](../../RELEASE_NOTES.md) |
 
 [Original v4.2.0 notes / v4.2.0 初版说明](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/0c79cb88110477ccd4b4916363652ff9d1e1ae20/RELEASE_NOTES.md)
 

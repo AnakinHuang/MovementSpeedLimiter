@@ -17,8 +17,8 @@ Configs: {
 			Label: Show welcome message
 			Tooltip:
 				'''
-				Default on. Show a short entry guide on entering a world.
-				Independent of debug mode.
+				Default on. Show a quick guide when you enter a world.
+				Works even with debug mode off.
 				'''
 		}
 
@@ -474,10 +474,18 @@ Statistics: {
 	Invisibility: Native invisibility flag
 	HealthTip: Current and effective maximum after equipment and Buffs.
 	DefenseTip: Your defense at the end of the last player update.
-	DefenseEffectivenessTip: How much damage each point of defense blocks. This is a multiplier, not a percentage.
+	DefenseEffectivenessTip: Damage blocked per point of defense, shown as a multiplier.
 	EnduranceTip: Your damage reduction before other effects modify the hit.
-	LifeRegenTip: Nominal lifeRegen / 2 HP per second at 60 updates per second; not measured healing.
-	ManaRegenTip: Terraria uses this value to calculate mana regeneration. It isn't mana restored per second.
+	LifeRegenTip:
+		'''
+		Estimated HP per second at 60 updates per second (lifeRegen / 2).
+		Actual healing can vary.
+		'''
+	ManaRegenTip:
+		'''
+		Terraria uses this value to calculate mana regeneration.
+		Actual mana restored per second can vary.
+		'''
 	ManaCostTip: Your mana cost multiplier. Individual items may change the final cost.
 	NativeFlagTip: Shows the state Terraria reports. Modded effects may work differently.
 	ClassDamageTip:
@@ -489,15 +497,31 @@ Statistics: {
 	ClassSpeedTip: Inherited class attack speed multiplier, not a weapon's actual use time.
 	ClassPenTip: Inherited class armor penetration, excluding item and hit-specific bonuses.
 	MinionSlotsTip: Minion slots used / total. Some minions use a fraction of a slot.
-	MinionCountTip: Terraria's minion count can differ from the number you see and the slots they use.
+	MinionCountTip:
+		'''
+		Terraria counts minions separately from the slots they use.
+		The number on screen can differ.
+		'''
 	SentryTip: Native maximum sentries; no active sentry scan is performed.
 	LuckTip: Native luck observation, not a universal probability bonus.
-	FishingSkillTip: Native fishingSkill bonus only; excludes pole, bait, environment and fishing hooks.
+	FishingSkillTip:
+		'''
+		Fishing skill bonus only. Excludes your pole, bait, surroundings
+		and changes applied when you fish.
+		'''
 	MiningTip: Native mining timing multiplier; lower normally means faster.
-	PlacementTip: Observed post-update native placement timing factor; not measured blocks per second.
+	PlacementTip:
+		'''
+		Placement time multiplier at the end of each update.
+		Actual placement speed can vary.
+		'''
 	BlockRangeTip: Extra block placement range, not total reach; item and base ranges excluded.
 	AggroTip: Native aggro offset, not a fixed targeting probability.
-	StealthTip: Native stealth field (1 = ordinary visibility baseline); not Calamity Rogue stealth.
+	StealthTip:
+		'''
+		Vanilla stealth. A value of 1 means normal visibility.
+		Calamity tracks Rogue stealth separately.
+		'''
 	DamageBase: Base
 	DamageFlat: Flat
 	StatusSource: Source Mod

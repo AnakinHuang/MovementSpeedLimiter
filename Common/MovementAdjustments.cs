@@ -27,9 +27,10 @@ internal readonly struct MovementAdjustments
         if (!float.IsFinite(value))
             return 0f;
 
-        double clamped = Math.Clamp((double)value, min, max);
-        return Math.Clamp((float)(Math.Round(clamped * 10d, MidpointRounding.AwayFromZero) / 10d),
-            min, max);
+        // Multiply in Single before rounding. Widening 0.35f first turns
+        // the intended half step into 3.49999994 instead of 3.5.
+        float tenths = Math.Clamp(value, min, max) * 10f;
+        return Math.Clamp(MathF.Round(tenths, MidpointRounding.AwayFromZero) / 10f, min, max);
     }
 
     internal static MovementAdjustments From(MovementSpeedClientConfig c) =>

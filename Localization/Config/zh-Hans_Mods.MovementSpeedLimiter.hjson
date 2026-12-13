@@ -465,10 +465,14 @@ Statistics: {
 	Invisibility: 原生隐身标志
 	HealthTip: 装备与 Buff 生效后的当前值及最大值。
 	DefenseTip: 上次更新角色属性时最终记录的防御力。
-	DefenseEffectivenessTip: 每点防御能抵消多少伤害。这里显示的是系数，不是减伤百分比。
+	DefenseEffectivenessTip: 每点防御能抵消的伤害量，按系数显示。
 	EnduranceTip: 其他受击效果还可能改变实际伤害。这里显示的是角色的减伤属性。
-	LifeRegenTip: 按每秒 60 次更新折算 lifeRegen / 2；并非实测回血速度。
-	ManaRegenTip: 游戏用这个数值计算魔力回复速度。它不代表每秒实际回复的魔力。
+	LifeRegenTip:
+		'''
+		按每秒 60 次更新估算，每秒回复量为 lifeRegen / 2。
+		实际回复量可能不同。
+		'''
+	ManaRegenTip: 游戏用这个数值计算魔力回复速度。实际每秒回复量可能不同。
 	ManaCostTip: 魔力消耗倍率。实际消耗还要看使用的物品。
 	NativeFlagTip: 这里显示游戏记录的状态。模组的特殊效果可能有自己的规则。
 	ClassDamageTip:
@@ -484,12 +488,12 @@ Statistics: {
 	MinionCountTip: 游戏记录的召唤物数量可能和画面上看到的数量或占用的栏位数不同。
 	SentryTip: 原生哨兵上限；不额外扫描当前哨兵实体。
 	LuckTip: 原生幸运值，并非通用概率加成。
-	FishingSkillTip: 仅原生 fishingSkill 加成；不包含鱼竿、鱼饵、环境及钓鱼 Hook。
+	FishingSkillTip: 只显示钓鱼技能加成，不含鱼竿、鱼饵、环境或模组的额外计算。
 	MiningTip: 原生挖掘时间倍率；通常越低越快。
-	PlacementTip: 更新结束时的原生放置时间系数；并非实测每秒放置量。
+	PlacementTip: 每次更新结束时的放置时间系数。实际放置速度还受其他因素影响。
 	BlockRangeTip: 额外方块放置距离，并非总距离；不包含物品及基础距离。
 	AggroTip: 原生仇恨偏移量，并非固定被选中概率。
-	StealthTip: 原生 stealth 参数（1 为普通可见性基准）；不是灾厄盗贼潜行值。
+	StealthTip: 原版潜行值，1 表示正常可见。灾厄的盗贼潜行值单独计算。
 	DamageBase: 基础加成
 	DamageFlat: 固定加成
 	StatusSource: 所属模组

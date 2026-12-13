@@ -33,6 +33,13 @@ Check("native factor positive", Eq(MovementAdjustments.Factor(2),3));
 Check("native factor negative", Eq(MovementAdjustments.Factor(-3),0.25f));
 Check("editor percent step", Eq(GlobalMovementPolicy.NormalizeEditor(99.6f,0,200,1),100));
 Check("editor tenths step", Eq(GlobalMovementPolicy.NormalizeEditor(-2.34f,-5,10,0.1f),-2.3f));
+// Decimal half steps arrive as Single from native input and JSON.
+Check("editor positive half tenth", Eq(GlobalMovementPolicy.NormalizeEditor(0.35f,-5,10,0.1f),0.4f));
+Check("editor negative half tenth", Eq(GlobalMovementPolicy.NormalizeEditor(-0.35f,-5,10,0.1f),-0.4f));
+Check("all 150 native half steps round away from zero", Enumerable.Range(-50,150).All(i =>
+    Eq(MovementAdjustments.Normalize((2*i+1)/20f,-5,10), (i<0?i:i+1)/10f)));
+Check("all legal values stay on their original tenth", Enumerable.Range(-50,151).All(i =>
+    MovementAdjustments.Normalize(i/10f,-5,10)==i/10f));
 Check("wire rejects wrong length", !MovementAdjustments.TryRead(new BinaryReader(new MemoryStream(new byte[23])), out _));
 
 void Test<T>(Func<T,MovementAdjustments> effective) where T : ModConfig,new()
@@ -100,5 +107,5 @@ invalidWriter.Write(float.NaN);
 for (int i=0;i<5;i++) invalidWriter.Write(0f);
 invalidWriter.Flush(); invalid.Position=0;
 Check("wire rejects nonfinite payload", !MovementAdjustments.TryRead(new BinaryReader(invalid),out _));
-Console.WriteLine($"MSL D.1 config and movement policy: {passed}/54 PASS");
-if (passed != 54) throw new Exception("Unexpected case count");
+if (passed != 58) throw new Exception($"Unexpected MSL policy cases: {passed}/58");
+Console.WriteLine($"MSL D.1 config and movement policy: {passed}/58 PASS");

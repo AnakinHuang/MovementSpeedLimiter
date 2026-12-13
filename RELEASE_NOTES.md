@@ -1,4 +1,4 @@
-# Movement Speed Limiter v4.2.1 - Stable Maintenance Release
+# Movement Speed Limiter v4.3.1 - Movement Rounding and Stat Tips
 
 **Your speed. Your control.**
 
@@ -6,13 +6,13 @@
 
 ## ✨ What's new
 
-- Added notes on using MSL with Fargo's Souls, Calamity and Thorium after testing all three in game.
-- Movement settings and multiplayer behavior are unchanged.
+- Fixed rounding when a movement value falls halfway between two steps. For example, 0.35 now rounds to 0.4 and -0.35 to -0.4. Values already on a step stay the same.
+- Clarified the tooltips for regeneration, fishing, stealth and other stats.
 
 ## 🇨🇳 中文更新日志
 
-- 补充了 MSL 搭配 Fargo's Souls、灾厄和瑟银的说明。三种搭配都已在游戏里试过。
-- 移动设置和联机方式保持不变。
+- 修正移动调整值刚好落在两档中间时的取整。现在输入 0.35 会得到 0.4，输入 -0.35 会得到 -0.4。原本就在档位上的数值不变。
+- 补充了生命和魔力回复、钓鱼、潜行等统计项的说明。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

@@ -1,5 +1,17 @@
 # 📋 Changelog
 
+## 4.3.1 - Movement Rounding and Stat Tips
+
+- Fixed rounding when a movement value falls halfway between two steps. For example, 0.35 now rounds to 0.4 and -0.35 to -0.4. Values already on a step stay the same.
+- Clarified the tooltips for regeneration, fishing, stealth and other stats.
+
+### 🇨🇳 中文更新日志
+
+- 修正移动调整值刚好落在两档中间时的取整。现在输入 0.35 会得到 0.4，输入 -0.35 会得到 -0.4。原本就在档位上的数值不变。
+- 补充了生命和魔力回复、钓鱼、潜行等统计项的说明。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md)
+
 ## 4.2.1 - Stable Maintenance Release
 
 - Added notes on using MSL with Fargo's Souls, Calamity and Thorium after testing all three in game.
