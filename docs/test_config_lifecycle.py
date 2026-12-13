@@ -40,6 +40,7 @@ with tempfile.TemporaryDirectory(prefix="msl_config_lifecycle_") as directory:
     for source, target in (
         ("Common/MovementSpeedClientConfig.cs", "MovementSpeedClientConfig.cs"),
         ("Common/MovementSpeedServerConfig.cs", "MovementSpeedServerConfig.cs"),
+        ("Common/ActionAdjustments.cs", "ActionAdjustments.cs"),
         ("Common/MovementAdjustments.cs", "MovementAdjustments.cs"),
         ("Common/GlobalMovementPolicy.cs", "GlobalMovementPolicy.cs"),
         ("docs/config_lifecycle_stubs.cs.txt", "NativeStubs.cs"),

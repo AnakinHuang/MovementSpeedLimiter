@@ -9,15 +9,16 @@ By the end of a playthrough with [url=https://steamcommunity.com/sharedfiles/fil
 
 [h2]✨ Features[/h2]
 [list]
-[*][b]Adjust six settings[/b] for movement speed, run acceleration, how long you can hold a jump, jump speed, flight time and wing speed. Type a value or use the buttons or sliders. Each runs from -5.0 to 10.0 in steps of 0.1 and starts at 0.0.
+[*][b]Adjust six settings[/b] for movement speed, run acceleration, how long you can hold a jump, jump speed, flight time and wing speed. Type a value or use the buttons or sliders. Set wing duration to -6.0 for zero wing time.
 [*][b]Adjust all six at once.[/b] Sync sets them to the same value. Scaling makes your adjustments stronger or weaker without changing the values you saved. Both are off by default. Scaling ranges from 0 to 200% in 1% steps and starts at 100%.
 [*][b]Playing with friends?[/b] Server (Shared) gives everyone the same settings by default. Switch to Local (Individual) to let each player choose. Only the host can change server settings by default.
-[*][b]Check your stats.[/b] Right-click the Status Buff to see 76 stats covering movement, survival, combat, summoning and utility. It's on by default. Bind the two stats shortcuts in Controls.
+[*][b]24 independent sliders[/b] for attack speed, mining, building, gravity, wings, hooks and more. +1 doubles a rate and -1 halves it.
+[*][b]Check your stats.[/b] Right-click the Status Buff to see 81 stats covering movement, survival, combat, summoning and utility. It's on by default. Bind the two stats shortcuts in Controls.
 [*][b]Optional integrations[/b] - Change settings and view stats in [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config (LMC)[/url] or open the stats panel through [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager (SBM)[/url].
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Open Server Settings and choose a mode. Try a small negative movement speed adjustment and save. Set it back to 0 to undo it. Editing one value turns sync off. Turn on scaling to change its multiplier. At 50%, an adjustment of -1.0 becomes -0.5. Your final speed depends on your gear and buffs too.
+Open Server Settings and choose a mode. Try a small negative movement speed adjustment and save. Set it back to 0 to undo it. Editing one of the six turns sync off. Turn on scaling to change its multiplier. At 50%, an adjustment of -1.0 becomes -0.5. Your final speed depends on your gear and buffs too.
 
 [h2]🛠️ Stability & Compatibility[/h2]
 Install matching versions on the server and every client. MSL doesn't enforce a speed limit or prevent cheating. Mounts and custom movement or flight may ignore some settings. Stats show what MSL can measure. The Status Buff waits for a free buff slot and gives no bonuses. No other mods required.
@@ -34,15 +35,16 @@ Install matching versions on the server and every client. MSL doesn't enforce a 
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*][b]六项可以分开调[/b]，包括移动速度、移动加速度、跳跃高度（按住跳跃键的持续时间）、跳跃速度、飞行续航和飞行速度。可以直接输入数值，也能用加减按钮或滑块。范围 -5.0 到 10.0，每次调 0.1，默认 0.0。
+[*][b]六项可以分开调[/b]，包括移动速度、移动加速度、跳跃高度（按住跳跃键的持续时间）、跳跃速度、飞行续航和飞行速度。可以直接输入数值，也能用加减按钮或滑块。飞行续航调到 -6.0，翅膀时间就会归零。
 [*][b]也能一起调。[/b]全局同步会把六项设成相同的值。全局倍率只改变调整幅度，保留各项原值。两项默认都关闭。倍率范围 0-200%，每次调 1%，默认 100%。
 [*][b]和朋友联机时[/b]，默认选「服务端统一控制」。切换到「本地独立控制」后，每个人都可以自己调。默认只有房主能改服务端设置。
-[*][b]想看看现在的属性？[/b]右键状态 Buff，就能查看移动、生存、各职业战斗、召唤和实用属性等 76 项统计。状态 Buff 默认开启，两个统计快捷键可以在控制设置里绑定。
+[*][b]24 项独立调整[/b]，包括攻速、挖掘、放置、重力、翅膀和抓钩等。+1 翻倍，-1 减半。
+[*][b]想看看现在的属性？[/b]右键状态 Buff，就能查看移动、生存、各职业战斗、召唤和实用属性等 81 项统计。状态 Buff 默认开启，两个统计快捷键可以在控制设置里绑定。
 [*][b]可选联动[/b] - 用[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]模组实时配置器（LMC）[/url]边玩边调、查看统计，或通过[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]召唤与Buff管理器（SBM）[/url]打开统计面板。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-先到服务端设置选好模式，把移动速度稍微调低一点，保存后试试手感。调回 0 就能取消这项调整。单独改一项会退出同步。开启全局倍率后才能调倍率。比如把倍率调到 50%，原来填的 -1.0 就按 -0.5 生效。最终移速还要看装备和 Buff。
+先到服务端设置选好模式，把移动速度稍微调低一点，保存后试试手感。调回 0 就能取消这项调整。单独修改六项中的任意一项会退出同步。开启全局倍率后才能调倍率。比如把倍率调到 50%，原来填的 -1.0 就按 -0.5 生效。最终移速还要看装备和 Buff。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
 联机时，服务端和所有玩家都要装相同版本。MSL 不会强制锁定移速上限，也没有反作弊功能。坐骑、特殊移动和自定义飞行可能不受部分设置影响，有些数值也可能统计不到。状态 Buff 不加属性，Buff 栏满了就等有空位再显示。无需其他前置模组。

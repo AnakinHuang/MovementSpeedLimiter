@@ -48,9 +48,9 @@ require((root / ".gitattributes").is_file() and "* text=auto eol=lf" in read(".g
 for name in ("Client", "Server"):
     config = read("Common/MovementSpeed" + name + "Config.cs")
     require("[BackgroundColor(32, 61, 57, 216)]" in config, name + ": native page theme")
-    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == (13 if name == "Client" else 12) and config.count("[SliderColor(110, 215, 180)]") == 8, name + ": row and slider theme")
+    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == (37 if name == "Client" else 36) and config.count("[SliderColor(110, 215, 180)]") == 32, name + ": row and slider theme")
     for attribute in ("[Increment(0.1f)]", "[DefaultValue(0f)]"):
-        require(config.count(attribute) == 7, name + ": expected six individual and one global " + attribute)
+        require(config.count(attribute) == 31, name + ": expected thirty individual and one global " + attribute)
     for field in ("Speed", "Acceleration", "JumpHeight", "JumpSpeed", "FlightHeight", "FlightSpeed"):
         require("public float " + field + "Adjustment { get =>" in config and
                 f"[Range(GlobalMovementPolicy.{field}Min, GlobalMovementPolicy.{field}Max)]" in config, name + ": missing or inconsistent " + field)
@@ -197,8 +197,9 @@ movement_statistics = read("Common/Diagnostics/MovementDiagnostics.cs")
 player_statistics = read("Common/Diagnostics/PlayerStatistics.cs")
 legacy_rows = re.findall(r'\bAdd\("([^"]+)", "([^"]+)"', movement_statistics)
 extra_rows = re.findall(r'\badd\("([^"]+)", "([^"]+)"', player_statistics)
+extra_rows += [("CombatSpeed", key) for key in re.findall(r'\bSpeed\("([^"]+)", latest\.', player_statistics)]
 all_rows = legacy_rows + extra_rows
-require(len(legacy_rows) == 39 and len(extra_rows) == 37 and len(set(all_rows)) == 76 and legacy_rows[-4:] == [("Mode", key) for key in ("SyncGlobalMovement", "GlobalMovementAdjustment", "ScaleGlobalMovement", "GlobalMovementScale")],
+require(len(legacy_rows) == 42 and len(extra_rows) == 39 and len(set(all_rows)) == 81 and legacy_rows[35:39] == [("Mode", key) for key in ("SyncGlobalMovement", "GlobalMovementAdjustment", "ScaleGlobalMovement", "GlobalMovementScale")],
         "Statistics unique stable row catalog")
 require(movement_statistics.index("PlayerStatistics.AppendRows(Add, Main.GameUpdateCount)") < movement_statistics.index('Add("Mode", "SyncGlobalMovement"'), "Global rows appended after existing catalog")
 require("PlayerStatistics.AppendRows(Add, Main.GameUpdateCount)" in movement_statistics and
@@ -208,6 +209,15 @@ require("GetFishingConditions(" not in player_statistics and "GetWeaponDamage(" 
         "No extra fishing or weapon hook probes")
 for lang in ("en-US", "zh-Hans"):
     loc_keys = set(keys(lang))
+    actions = re.findall(r"WriteStep\((\w+)\);", read("Common/ActionAdjustments.cs"))
+    require(len(set(actions)) == 24, "Independent adjustment catalog")
+    for scope in ("Client", "Server"):
+        config = read("Common/MovementSpeed" + scope + "Config.cs")
+        require(config.count("CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))") == 32, "Precision editors")
+        for field in actions:
+            require(f"public float {field}Adjustment " in config and
+                    all(f"Configs.MovementSpeed{scope}Config.{field}Adjustment.{leaf}" in loc_keys for leaf in ("Label","Tooltip")),
+                    f"{lang}: missing {scope} {field}")
     for group, field in all_rows:
         require("Statistics." + group in loc_keys and "Statistics." + field in loc_keys,
                 lang + ": missing statistics row " + group + "." + field)
@@ -277,7 +287,7 @@ require("NativePrecisionLabel.Draw" in read("Common/UI/MovementSpeedAdjustmentEl
 from native_section_contract import audit_native_sections
 require(all(token in read("Common/UI/MovementSpeedAdjustmentElement.cs") for token in ("client.ScaleGlobalMovement", "server.ScaleGlobalMovement", "if (!Editable", "editable() && MemberInfo.CanWrite")), "Global multiplier editor guard")
 contract_raw = (root / "docs/native_section_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "47d67acd677d7478562d829e75b70b7d373bc0b3", "Canonical native section contract")
+require(hashlib.sha1(b"blob " + str(len(contract_raw)).encode() + b"\0" + contract_raw).hexdigest() == "d5ae871f7516b82ab2d2ede813bee80546b48b5e", "Canonical native section contract")
 errors.extend(audit_native_sections(root, "MovementSpeedLimiter"))
 # Icon v3 publication assets: exact original bytes, including sibling documentation copies.
 for rel, expected_blob in {
@@ -310,7 +320,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "565db18a9c951b048addcc6d9b0831e7d85cb1b2", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "d1cbed59c43b61cdac81bd1107d480084b021ab1", "Canonical publication contract")
 errors.extend(audit_publication(root, "MovementSpeedLimiter"))
 for error in errors:
     print("ERROR:", error)

@@ -14,6 +14,20 @@ public sealed class JumpAdjustmentSystem : ModSystem
     [ThreadStatic] private static Player updatingPlayer;
     [ThreadStatic] private static bool adjusted;
 
+    // Unlike wingTimeMax, rocketTimeMax is not reset each tick. Keep the
+    // temporary value within the existing update scope, including exceptions.
+    [ThreadStatic] private static int? rocketBase;
+    [ThreadStatic] private static int rocketApplied;
+
+    internal static void ScaleRocketTime(Player player, float adjustment)
+    {
+        if (updatingPlayer != player || rocketBase.HasValue || player.rocketTimeMax <= 0) return;
+        rocketBase = player.rocketTimeMax;
+        rocketApplied = MovementAdjustments.ScalePositiveCount(player.rocketTimeMax, adjustment);
+        player.rocketTimeMax = rocketApplied;
+        if (player.rocketTime > rocketApplied) player.rocketTime = rocketApplied;
+    }
+
     public override void Load()
     {
         On_Player.Update += DuringPlayerUpdate;
@@ -30,6 +44,9 @@ public sealed class JumpAdjustmentSystem : ModSystem
 
     private static void DuringPlayerUpdate(On_Player.orig_Update orig, Player self, int i)
     {
+        int? previousRocket = rocketBase;
+        int previousApplied = rocketApplied;
+        rocketBase = null;
         Player previousPlayer = updatingPlayer;
         bool previousAdjusted = adjusted;
         int oldHeight = Player.jumpHeight;
@@ -54,6 +71,10 @@ public sealed class JumpAdjustmentSystem : ModSystem
                 Player.jumpHeight = oldHeight;
             if (previousPlayer != null)
                 Player.jumpSpeed = oldSpeed;
+            if (rocketBase.HasValue && self.rocketTimeMax == rocketApplied)
+                self.rocketTimeMax = rocketBase.Value;
+            rocketBase = previousRocket;
+            rocketApplied = previousApplied;
             updatingPlayer = previousPlayer;
             adjusted = previousAdjusted;
         }
@@ -71,6 +92,8 @@ public sealed class JumpAdjustmentSystem : ModSystem
             adjusted = true;
             Player.jumpHeight = MovementAdjustments.ScalePositiveCount(Player.jumpHeight, settings.JumpHeight);
         }
+        if (settings.Actions.SafeFall != 0)
+            self.extraFall = MovementAdjustments.ScalePositiveCount(self.extraFall, settings.Actions.SafeFall);
         if (MovementDiagnostics.IsLocal(self))
             MovementDiagnostics.CaptureJump(Player.jumpHeight, Player.jumpSpeed);
     }

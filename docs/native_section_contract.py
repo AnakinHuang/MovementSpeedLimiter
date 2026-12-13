@@ -26,6 +26,34 @@ PAGES = {
           493
         ],
         [
+          "ExtraGround",
+          898
+        ],
+        [
+          "Falling",
+          305
+        ],
+        [
+          "WingDetails",
+          128
+        ],
+        [
+          "Water",
+          187
+        ],
+        [
+          "Combat",
+          273
+        ],
+        [
+          "Building",
+          3509
+        ],
+        [
+          "Hooks",
+          84
+        ],
+        [
           "StatusDisplay",
           395
         ],
@@ -57,6 +85,34 @@ PAGES = {
         [
           "Flight",
           493
+        ],
+        [
+          "ExtraGround",
+          898
+        ],
+        [
+          "Falling",
+          305
+        ],
+        [
+          "WingDetails",
+          128
+        ],
+        [
+          "Water",
+          187
+        ],
+        [
+          "Combat",
+          273
+        ],
+        [
+          "Building",
+          3509
+        ],
+        [
+          "Hooks",
+          84
         ]
       ]
     ]

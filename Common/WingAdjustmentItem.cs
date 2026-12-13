@@ -13,7 +13,8 @@ public sealed class WingAdjustmentItem : GlobalItem
         if (player.mount.Active)
             return;
 
-        float adjustment = player.GetModPlayer<MovementSpeedPlayer>().GetAdjustments().FlightSpeed;
+        var settings = player.GetModPlayer<MovementSpeedPlayer>().GetAdjustments();
+        float adjustment = settings.FlightSpeed;
         if (adjustment != 0f)
         {
             float factor = MovementAdjustments.Factor(adjustment);
@@ -21,6 +22,8 @@ public sealed class WingAdjustmentItem : GlobalItem
             acceleration *= factor;
         }
 
+        speed *= MovementAdjustments.Factor(settings.Actions.WingHorizontal);
+        acceleration *= MovementAdjustments.Factor(settings.Actions.WingAcceleration);
         if (MovementDiagnostics.IsLocal(player))
             MovementDiagnostics.CaptureHorizontalWing(speed, acceleration);
     }
@@ -32,7 +35,8 @@ public sealed class WingAdjustmentItem : GlobalItem
         if (player.mount.Active)
             return;
 
-        float adjustment = player.GetModPlayer<MovementSpeedPlayer>().GetAdjustments().FlightSpeed;
+        var settings = player.GetModPlayer<MovementSpeedPlayer>().GetAdjustments();
+        float adjustment = settings.FlightSpeed;
         if (adjustment != 0f)
         {
             float factor = MovementAdjustments.Factor(adjustment);
@@ -43,6 +47,13 @@ public sealed class WingAdjustmentItem : GlobalItem
             constantAscend *= factor;
         }
 
+        float lift = MovementAdjustments.Factor(settings.Actions.WingLift);
+        float rise = MovementAdjustments.Factor(settings.Actions.WingRise);
+        ascentWhenFalling *= lift;
+        ascentWhenRising *= lift;
+        constantAscend *= lift;
+        maxCanAscendMultiplier *= rise;
+        maxAscentMultiplier *= rise;
         if (MovementDiagnostics.IsLocal(player))
             MovementDiagnostics.CaptureVerticalWing(ascentWhenFalling, ascentWhenRising,
                 maxCanAscendMultiplier, maxAscentMultiplier, constantAscend);

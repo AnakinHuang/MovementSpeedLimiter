@@ -15,8 +15,8 @@ public sealed class MovementSpeedLimiterMod : Mod
 
     private enum PacketType : byte
     {
-        // 0 was the v1 single-float message. Never interpret it as v2.
-        SyncLocalSettingsV2 = 1
+        // IDs 0 and 1 belong to the old packet formats.
+        SyncLocalSettingsV3 = 2
     }
 
     public override void Load()
@@ -43,7 +43,7 @@ public sealed class MovementSpeedLimiterMod : Mod
         if (!force && lastSent is MovementAdjustments previous && previous.SameAs(settings))
             return;
         ModPacket packet = Instance.GetPacket();
-        packet.Write((byte)PacketType.SyncLocalSettingsV2);
+        packet.Write((byte)PacketType.SyncLocalSettingsV3);
         settings.Write(packet);
         packet.Send();
         lastSent = settings;
@@ -81,7 +81,7 @@ public sealed class MovementSpeedLimiterMod : Mod
             reader.BaseStream.Length - reader.BaseStream.Position != 1 + MovementAdjustments.WireSize)
             return;
 
-        if ((PacketType)reader.ReadByte() != PacketType.SyncLocalSettingsV2 ||
+        if ((PacketType)reader.ReadByte() != PacketType.SyncLocalSettingsV3 ||
             !MovementAdjustments.TryRead(reader, out MovementAdjustments settings))
             return;
 

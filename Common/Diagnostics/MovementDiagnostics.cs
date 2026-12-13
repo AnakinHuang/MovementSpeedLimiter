@@ -25,7 +25,7 @@ internal sealed class MovementDiagnostics : ModSystem
         internal float GlobalMovementAdjustment, GlobalMovementScale;
         internal float Speed, MaxRun, AccRun, Acceleration, Slowdown;
         internal float JumpBase, JumpBoost, Gravity, GravityDirection, MaxFall;
-        internal int JumpHeight, JumpRemaining, WingMax, Rocket, RocketMax;
+        internal int ExtraFall, JumpHeight, JumpRemaining, WingMax, Rocket, RocketMax;
         internal float WingTime, WingSpeed, WingAcceleration;
         internal float AscentFalling, AscentRising, MaxCanAscend, MaxAscent, ConstantAscend;
         internal Vector2 Velocity;
@@ -142,6 +142,7 @@ internal sealed class MovementDiagnostics : ModSystem
         building.Slowdown = p.runSlowdown;
         building.JumpBoost = p.jumpSpeedBoost;
         building.JumpRemaining = p.jump;
+        building.ExtraFall = p.extraFall;
         building.Gravity = p.gravity;
         building.GravityDirection = p.gravDir;
         building.MaxFall = p.maxFallSpeed;
@@ -320,7 +321,7 @@ internal sealed class MovementDiagnostics : ModSystem
     private static string[][] BuildRows()
     {
         var s = latest;
-        var rows = new List<string[]>(76);
+        var rows = new List<string[]>(81);
         void Add(string group, string key, string value, string tip = "", StatisticsValueState state = StatisticsValueState.Normal) =>
             rows.Add(StatisticsRows.Row(group + "." + key, L(group), L(key), value, tip.Length == 0 ? "" : L(tip), state));
         string F(float v) => Number(v);
@@ -328,8 +329,8 @@ internal sealed class MovementDiagnostics : ModSystem
         string Tick(float v) => F(v) + " t";
         string Observed(bool valid, float v, string unit = "") =>
             valid && float.IsFinite(v) ? F(v) + unit : L("Unavailable");
-        string Adjustment(float v, bool additive = false) =>
-            Number(v, "+0.0;-0.0;0.0") + (additive ? "" : " (×" + F(MovementAdjustments.Factor(v)) + ")");
+        string Adjustment(float v, bool additive = false, bool wing = false) =>
+            Number(v, "+0.0;-0.0;0.0") + (additive ? "" : " (×" + F(wing ? MovementAdjustments.WingFactor(v) : MovementAdjustments.Factor(v)) + ")");
 
         Add("State", "Mode", Mode(s.Mode));
         Add("State", "Mounted", YesNo(s.Mounted));
@@ -364,7 +365,7 @@ internal sealed class MovementDiagnostics : ModSystem
         Add("Adjustments", "AccelerationAdjustment", Adjustment(s.Adjustments.Acceleration));
         Add("Adjustments", "JumpHeightAdjustment", Adjustment(s.Adjustments.JumpHeight));
         Add("Adjustments", "JumpSpeedAdjustment", Adjustment(s.Adjustments.JumpSpeed));
-        Add("Adjustments", "FlightHeightAdjustment", Adjustment(s.Adjustments.FlightHeight));
+        Add("Adjustments", "FlightHeightAdjustment", Adjustment(s.Adjustments.FlightHeight, wing: true));
         Add("Adjustments", "FlightSpeedAdjustment", Adjustment(s.Adjustments.FlightSpeed));
         PlayerStatistics.AppendRows(Add, Main.GameUpdateCount);
         // Append without moving the accepted 72 V1 rows.
@@ -372,6 +373,10 @@ internal sealed class MovementDiagnostics : ModSystem
         Add("Mode", "GlobalMovementAdjustment", Number(s.GlobalMovementAdjustment, "0.0"), state: StatisticsRows.Available(float.IsFinite(s.GlobalMovementAdjustment)));
         Add("Mode", "ScaleGlobalMovement", YesNo(s.ScaleGlobalMovement));
         Add("Mode", "GlobalMovementScale", Number(s.GlobalMovementScale, "0") + "%");
+        PlayerStatistics.AppendSpeedRows(Add, Main.GameUpdateCount);
+        Add("Jumping", "ExtraFall", F(s.ExtraFall));
+        Add("Adjustments", "HookPull", Adjustment(s.Adjustments.Actions.Pull));
+        Add("Adjustments", "HookReturn", Adjustment(s.Adjustments.Actions.Retreat));
         return rows.ToArray();
     }
 

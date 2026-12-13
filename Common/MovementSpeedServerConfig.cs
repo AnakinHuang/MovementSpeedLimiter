@@ -126,6 +126,207 @@ public class MovementSpeedServerConfig : ModConfig
     [SliderColor(110, 215, 180)]
     public float FlightSpeedAdjustment { get => flightSpeedAdjustment; set => SetBase(ref flightSpeedAdjustment, value, GlobalMovementPolicy.FlightSpeedMin, GlobalMovementPolicy.FlightSpeedMax); }
 
+    internal ActionAdjustments Actions;
+
+    [Header("ExtraGround")]
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float RunLimitAdjustment { get => Actions.RunLimit; set => Actions.RunLimit = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float SprintAdjustment { get => Actions.Sprint; set => Actions.Sprint = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float BrakingAdjustment { get => Actions.Braking; set => Actions.Braking = ActionAdjustments.Normalize(value); }
+
+    [Header("Falling")]
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float GravityAdjustment { get => Actions.Gravity; set => Actions.Gravity = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float FallAdjustment { get => Actions.Fall; set => Actions.Fall = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float SafeFallAdjustment { get => Actions.SafeFall; set => Actions.SafeFall = ActionAdjustments.Normalize(value); }
+
+    [Header("WingDetails")]
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float WingHorizontalAdjustment { get => Actions.WingHorizontal; set => Actions.WingHorizontal = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float WingAccelerationAdjustment { get => Actions.WingAcceleration; set => Actions.WingAcceleration = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float WingRiseAdjustment { get => Actions.WingRise; set => Actions.WingRise = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float WingLiftAdjustment { get => Actions.WingLift; set => Actions.WingLift = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float RocketAdjustment { get => Actions.Rocket; set => Actions.Rocket = ActionAdjustments.Normalize(value); }
+
+    [Header("Water")]
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float WaterSpeedAdjustment { get => Actions.WaterSpeed; set => Actions.WaterSpeed = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float WaterAccelerationAdjustment { get => Actions.WaterAcceleration; set => Actions.WaterAcceleration = ActionAdjustments.Normalize(value); }
+
+    [Header("Combat")]
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float MeleeAdjustment { get => Actions.Melee; set => Actions.Melee = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float RangedAdjustment { get => Actions.Ranged; set => Actions.Ranged = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float MagicAdjustment { get => Actions.Magic; set => Actions.Magic = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float SummonAdjustment { get => Actions.Summon; set => Actions.Summon = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float WhipAdjustment { get => Actions.Whip; set => Actions.Whip = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float ThrowingAdjustment { get => Actions.Throwing; set => Actions.Throwing = ActionAdjustments.Normalize(value); }
+
+    [Header("Building")]
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float MiningAdjustment { get => Actions.Mining; set => Actions.Mining = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float TileAdjustment { get => Actions.Tile; set => Actions.Tile = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float WallAdjustment { get => Actions.Wall; set => Actions.Wall = ActionAdjustments.Normalize(value); }
+
+    [Header("Hooks")]
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float PullAdjustment { get => Actions.Pull; set => Actions.Pull = ActionAdjustments.Normalize(value); }
+
+    [DefaultValue(0f)]
+    [Range(-2f, 2f)]
+    [Increment(0.1f)]
+    [CustomModConfigItem(typeof(MovementSpeedAdjustmentElement))]
+    [BackgroundColor(49, 89, 79, 224)]
+    [SliderColor(110, 215, 180)]
+    public float RetreatAdjustment { get => Actions.Retreat; set => Actions.Retreat = ActionAdjustments.Normalize(value); }
+
     // Scalar backing state is copied by value in pending clones.
     private bool populating, syncGlobalMovement;
     private float globalMovementAdjustment, globalMovementScale = 100f;

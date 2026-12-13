@@ -9,6 +9,13 @@ Configs: {
 			GroundMovement: "[i:54] Ground movement"
 			Jumping: "[i:53] Jumping"
 			Flight: "[i:493] Flight"
+			ExtraGround: "[i:898] Running and braking"
+			Falling: "[i:305] Gravity and falling"
+			WingDetails: "[i:128] Wings and rocket boots"
+			Water: "[i:187] In water"
+			Combat: "[i:273] Attack speed"
+			Building: "[i:3509] Mining and building"
+			Hooks: "[i:84] Grappling hooks"
 			StatusDisplay: "[i:395] Status display"
 			Diagnostics: "[i:3123] Debug Mode"
 		}
@@ -127,13 +134,10 @@ Configs: {
 			Label: Flight height / duration adjustment
 			Tooltip:
 				'''
-				Range −5.0 to 10.0, default 0.0, step 0.1.
-				Scales maximum wing flight time without granting wings
-				or infinite flight.
-				Positive x uses 1 + x; negative x uses 1 / (1 - x).
-				Zero makes no adjustment.
-				Applies in Local (Individual) mode only;
-				saved values are retained when inactive.
+				Default 0, step 0.1. Range -6.0 to 10.0.
+				-5 keeps one sixth of normal wing time. Lower it further for shorter flights.
+				-6 sets wing time to zero, even with global scaling.
+				Mounts and custom flight may still work.
 				'''
 		}
 
@@ -148,6 +152,222 @@ Configs: {
 				Zero makes no adjustment.
 				Applies in Local (Individual) mode only;
 				saved values are retained when inactive.
+				'''
+		}
+
+		RunLimitAdjustment: {
+			Label: Running speed
+			Tooltip:
+				'''
+				Scales normal running speed.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		SprintAdjustment: {
+			Label: Sprint speed
+			Tooltip:
+				'''
+				Scales the sprint speed from running boots.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		BrakingAdjustment: {
+			Label: Braking
+			Tooltip:
+				'''
+				Higher values stop you sooner.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		GravityAdjustment: {
+			Label: Gravity
+			Tooltip:
+				'''
+				Also changes how high you jump.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		FallAdjustment: {
+			Label: Fall speed
+			Tooltip:
+				'''
+				Scales the normal fall speed limit.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		SafeFallAdjustment: {
+			Label: Extra safe fall distance
+			Tooltip:
+				'''
+				Scales bonus safe distance only. No bonus stays zero.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WingHorizontalAdjustment: {
+			Label: Horizontal flight speed
+			Tooltip:
+				'''
+				Scales horizontal speed after the wing speed setting.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WingAccelerationAdjustment: {
+			Label: Horizontal acceleration
+			Tooltip:
+				'''
+				Scales horizontal acceleration after the wing speed setting.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WingRiseAdjustment: {
+			Label: Ascent speed
+			Tooltip:
+				'''
+				Scales the ascent limits after the wing speed setting.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WingLiftAdjustment: {
+			Label: Ascent acceleration
+			Tooltip:
+				'''
+				Scales lift when rising or falling.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		RocketAdjustment: {
+			Label: Rocket boot duration
+			Tooltip:
+				'''
+				Scales the rocket boot timer without granting flight.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WaterSpeedAdjustment: {
+			Label: Underwater speed
+			Tooltip:
+				'''
+				Scales running and sprinting in water only.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WaterAccelerationAdjustment: {
+			Label: Underwater acceleration
+			Tooltip:
+				'''
+				Scales horizontal acceleration in water only.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		MeleeAdjustment: {
+			Label: Melee attack speed
+			Tooltip:
+				'''
+				Affects weapons that use melee speed bonuses.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		RangedAdjustment: {
+			Label: Ranged attack speed
+			Tooltip:
+				'''
+				Changes attack speed, not projectile velocity.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		MagicAdjustment: {
+			Label: Casting speed
+			Tooltip:
+				'''
+				Scales magic attack speed.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		SummonAdjustment: {
+			Label: Summon speed
+			Tooltip:
+				'''
+				Changes summon weapon use. Minion AI stays unchanged.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WhipAdjustment: {
+			Label: Whip speed
+			Tooltip:
+				'''
+				Your melee and summon sliders do not change whip speed.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		ThrowingAdjustment: {
+			Label: Throwing speed
+			Tooltip:
+				'''
+				Affects classes that inherit throwing speed.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		MiningAdjustment: {
+			Label: Mining speed
+			Tooltip:
+				'''
+				Higher speeds lower the mining time shown in stats.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		TileAdjustment: {
+			Label: Block placement speed
+			Tooltip:
+				'''
+				Higher speeds lower the block placement time shown in stats.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WallAdjustment: {
+			Label: Wall placement speed
+			Tooltip:
+				'''
+				Higher speeds lower the wall placement time shown in stats.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		PullAdjustment: {
+			Label: Grapple pull speed
+			Tooltip:
+				'''
+				Scales how fast the hook pulls you in.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		RetreatAdjustment: {
+			Label: Hook return speed
+			Tooltip:
+				'''
+				Scales how fast the hook returns.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
 
@@ -185,6 +405,13 @@ Configs: {
 			GroundMovement: "[i:54] Ground movement"
 			Jumping: "[i:53] Jumping"
 			Flight: "[i:493] Flight"
+			ExtraGround: "[i:898] Running and braking"
+			Falling: "[i:305] Gravity and falling"
+			WingDetails: "[i:128] Wings and rocket boots"
+			Water: "[i:187] In water"
+			Combat: "[i:273] Attack speed"
+			Building: "[i:3509] Mining and building"
+			Hooks: "[i:84] Grappling hooks"
 		}
 
 		RestrictServerConfigChanges: {
@@ -315,13 +542,10 @@ Configs: {
 			Label: Flight height / duration adjustment
 			Tooltip:
 				'''
-				Range −5.0 to 10.0, default 0.0, step 0.1.
-				Scales maximum wing flight time without granting wings
-				or infinite flight.
-				Positive x uses 1 + x; negative x uses 1 / (1 - x).
-				Zero makes no adjustment.
-				Applies in Server (Shared) mode only;
-				saved values are retained when inactive.
+				Default 0, step 0.1. Range -6.0 to 10.0.
+				-5 keeps one sixth of normal wing time. Lower it further for shorter flights.
+				-6 sets wing time to zero, even with global scaling.
+				Mounts and custom flight may still work.
 				'''
 		}
 
@@ -336,6 +560,222 @@ Configs: {
 				Zero makes no adjustment.
 				Applies in Server (Shared) mode only;
 				saved values are retained when inactive.
+				'''
+		}
+
+		RunLimitAdjustment: {
+			Label: Running speed
+			Tooltip:
+				'''
+				Scales normal running speed.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		SprintAdjustment: {
+			Label: Sprint speed
+			Tooltip:
+				'''
+				Scales the sprint speed from running boots.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		BrakingAdjustment: {
+			Label: Braking
+			Tooltip:
+				'''
+				Higher values stop you sooner.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		GravityAdjustment: {
+			Label: Gravity
+			Tooltip:
+				'''
+				Also changes how high you jump.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		FallAdjustment: {
+			Label: Fall speed
+			Tooltip:
+				'''
+				Scales the normal fall speed limit.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		SafeFallAdjustment: {
+			Label: Extra safe fall distance
+			Tooltip:
+				'''
+				Scales bonus safe distance only. No bonus stays zero.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WingHorizontalAdjustment: {
+			Label: Horizontal flight speed
+			Tooltip:
+				'''
+				Scales horizontal speed after the wing speed setting.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WingAccelerationAdjustment: {
+			Label: Horizontal acceleration
+			Tooltip:
+				'''
+				Scales horizontal acceleration after the wing speed setting.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WingRiseAdjustment: {
+			Label: Ascent speed
+			Tooltip:
+				'''
+				Scales the ascent limits after the wing speed setting.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WingLiftAdjustment: {
+			Label: Ascent acceleration
+			Tooltip:
+				'''
+				Scales lift when rising or falling.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		RocketAdjustment: {
+			Label: Rocket boot duration
+			Tooltip:
+				'''
+				Scales the rocket boot timer without granting flight.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WaterSpeedAdjustment: {
+			Label: Underwater speed
+			Tooltip:
+				'''
+				Scales running and sprinting in water only.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WaterAccelerationAdjustment: {
+			Label: Underwater acceleration
+			Tooltip:
+				'''
+				Scales horizontal acceleration in water only.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		MeleeAdjustment: {
+			Label: Melee attack speed
+			Tooltip:
+				'''
+				Affects weapons that use melee speed bonuses.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		RangedAdjustment: {
+			Label: Ranged attack speed
+			Tooltip:
+				'''
+				Changes attack speed, not projectile velocity.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		MagicAdjustment: {
+			Label: Casting speed
+			Tooltip:
+				'''
+				Scales magic attack speed.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		SummonAdjustment: {
+			Label: Summon speed
+			Tooltip:
+				'''
+				Changes summon weapon use. Minion AI stays unchanged.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WhipAdjustment: {
+			Label: Whip speed
+			Tooltip:
+				'''
+				Your melee and summon sliders do not change whip speed.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		ThrowingAdjustment: {
+			Label: Throwing speed
+			Tooltip:
+				'''
+				Affects classes that inherit throwing speed.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		MiningAdjustment: {
+			Label: Mining speed
+			Tooltip:
+				'''
+				Higher speeds lower the mining time shown in stats.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		TileAdjustment: {
+			Label: Block placement speed
+			Tooltip:
+				'''
+				Higher speeds lower the block placement time shown in stats.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		WallAdjustment: {
+			Label: Wall placement speed
+			Tooltip:
+				'''
+				Higher speeds lower the wall placement time shown in stats.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		PullAdjustment: {
+			Label: Grapple pull speed
+			Tooltip:
+				'''
+				Scales how fast the hook pulls you in.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
+				'''
+		}
+
+		RetreatAdjustment: {
+			Label: Hook return speed
+			Tooltip:
+				'''
+				Scales how fast the hook returns.
+				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
 	}
@@ -455,6 +895,11 @@ Statistics: {
 	MeleeAttackSpeed: Melee attack speed
 	RangedAttackSpeed: Ranged attack speed
 	MagicAttackSpeed: Magic attack speed
+	SummonSpeed: Summoning speed
+	ThrowingSpeed: Throwing speed
+	ExtraFall: Extra safe fall distance (tiles)
+	HookPull: Grapple pull adjustment
+	HookReturn: Hook return adjustment
 	WhipAttackSpeed: Whip attack speed
 	MeleeArmorPen: Melee armor penetration
 	RangedArmorPen: Ranged armor penetration

@@ -1,5 +1,19 @@
 # 📋 Changelog
 
+## 4.4.0 - More Speed Controls
+
+- Adjust running, braking, gravity, falling, movement in water, wings, rocket boots and grappling hooks separately.
+- Tune attack speed by class, including whips, and adjust mining and placement speed. Summon speed affects casting, not minion AI.
+- Set wing duration to -6.0 for zero wing time. Your previous values still work. The 24 new sliders start at zero and stay independent of global sync and scaling.
+
+### 🇨🇳 中文更新日志
+
+- 新增跑动、制动、重力、下落、水中移动、翅膀、火箭靴和抓钩的独立调整。
+- 各职业攻速、鞭速、挖掘和放置速度可以分开调。召唤速度只影响施放，不改变随从自身的攻击频率。
+- 飞行续航拉到 -6.0，翅膀时间就会归零。原有设置不变，新增的 24 项默认都为 0，不参与全局同步和倍率调整。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md)
+
 ## 4.3.1 - Movement Rounding and Stat Tips
 
 - Fixed rounding when a movement value falls halfway between two steps. For example, 0.35 now rounds to 0.4 and -0.35 to -0.4. Values already on a step stay the same.

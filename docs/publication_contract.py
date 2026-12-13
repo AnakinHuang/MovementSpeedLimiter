@@ -12,7 +12,7 @@ SIBLINGS = {
 COLLECTION = "3850056975"
 # Releases are independent. Updating one mod never advances its siblings.
 VERSIONS = {
-    "MovementSpeedLimiter": ("4.2.1", "4.3.1"),
+    "MovementSpeedLimiter": ("4.3.1", "4.4.0"),
     "LiveModConfig": ("4.2.1", "4.3.1"),
     "OpacityTransparencyController": ("4.3.0", "4.3.1"),
     "SummonBuffManager": ("4.3.0", "4.3.1"),

@@ -1,4 +1,5 @@
 using System;
+using static MovementSpeedLimiter.Common.MovementAdjustments;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -10,6 +11,7 @@ namespace MovementSpeedLimiter.Players;
 public class MovementSpeedPlayer : ModPlayer
 {
     private MovementAdjustments localSettings;
+    private bool zeroWingTime;
 
     internal void SetLocalAdjustments(MovementAdjustments settings) => localSettings = settings;
 
@@ -67,21 +69,92 @@ public class MovementSpeedPlayer : ModPlayer
 
     public override void PostUpdateMiscEffects()
     {
-        float adjustment = GetAdjustments().FlightHeight;
-        if (adjustment == 0f || Player.mount.Active || Player.wingTimeMax <= 0)
-            return;
+        var settings = GetAdjustments();
+        var a = settings.Actions;
+        ApplyAttackSpeeds(a);
 
-        Player.wingTimeMax = MovementAdjustments.ScalePositiveCount(Player.wingTimeMax, adjustment);
-        // Do not refill while airborne. Native landing/refill behavior still applies.
-        if (Player.wingTime > Player.wingTimeMax)
-            Player.wingTime = Player.wingTimeMax;
+        // Terraria has already converted placement speed to time at this hook.
+        if (a.Mining != 0) Player.pickSpeed /= Factor(a.Mining);
+        if (a.Tile != 0) Player.tileSpeed /= Factor(a.Tile);
+        if (a.Wall != 0) Player.wallSpeed /= Factor(a.Wall);
+
+        zeroWingTime = !Player.mount.Active && settings.FlightHeight <= GlobalMovementPolicy.FlightHeightMin;
+        if (Player.mount.Active) return;
+        if (a.Gravity != 0) Player.gravity *= Factor(a.Gravity);
+        if (a.Fall != 0) Player.maxFallSpeed *= Factor(a.Fall);
+        if (a.Rocket != 0) JumpAdjustmentSystem.ScaleRocketTime(Player, a.Rocket);
+
+        if (zeroWingTime)
+        {
+            Player.wingTimeMax = 0;
+            Player.wingTime = 0;
+        }
+        else if (settings.FlightHeight != 0f && Player.wingTimeMax > 0)
+        {
+            Player.wingTimeMax = WingTicks(Player.wingTimeMax, settings.FlightHeight);
+            if (Player.wingTime > Player.wingTimeMax)
+                Player.wingTime = Player.wingTimeMax;
+        }
+    }
+
+    public override void PostUpdate()
+    {
+        // Vanilla can transfer rocket time into wingTime after WingMovement.
+        if (zeroWingTime && !Player.mount.Active)
+            Player.wingTime = 0;
+    }
+
+    private void ApplyAttackSpeeds(ActionAdjustments a)
+    {
+        // Keep equipment inheritance. Remove only our own melee/summon deltas
+        // from whips before applying the independent whip adjustment.
+        float melee = AdjustClass(DamageClass.Melee, a.Melee);
+        float summon = AdjustClass(DamageClass.Summon, a.Summon);
+        if (melee != 0 || summon != 0)
+            Player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) -= melee + summon;
+        AdjustClass(DamageClass.SummonMeleeSpeed, a.Whip);
+        AdjustClass(DamageClass.Ranged, a.Ranged);
+        AdjustClass(DamageClass.Throwing, a.Throwing);
+        float magic = AdjustClass(DamageClass.Magic, a.Magic);
+
+        // Two inherited penalties must never make the hybrid rate nonpositive.
+        if (magic + summon < 0)
+        {
+            var hybrid = DamageClass.MagicSummonHybrid;
+            float total = Player.GetTotalAttackSpeed(hybrid);
+            if (total < 0.1f && float.IsFinite(total))
+                Player.GetAttackSpeed(hybrid) += 0.1f - total;
+        }
+    }
+
+    private float AdjustClass(DamageClass type, float adjustment)
+    {
+        if (adjustment == 0) return 0;
+        float total = Player.GetTotalAttackSpeed(type);
+        float delta = total * (Factor(adjustment) - 1f);
+        if (total <= 0 || !float.IsFinite(total + delta)) return 0;
+        Player.GetAttackSpeed(type) += delta;
+        return delta;
     }
 
     public override void PostUpdateRunSpeeds()
     {
-        float adjustment = GetAdjustments().Acceleration;
-        if (adjustment != 0f && !Player.mount.Active)
-            Player.runAcceleration *= MovementAdjustments.Factor(adjustment);
+        var settings = GetAdjustments();
+        var a = settings.Actions;
+        if (!Player.mount.Active)
+        {
+            if (settings.Acceleration != 0) Player.runAcceleration *= Factor(settings.Acceleration);
+            if (a.Braking != 0) Player.runSlowdown *= Factor(a.Braking);
+            if (a.RunLimit != 0) Player.maxRunSpeed *= Factor(a.RunLimit);
+            if (a.Sprint != 0) Player.accRunSpeed *= Factor(a.Sprint);
+            if (Player.wet && !Player.honeyWet && !Player.lavaWet && !Player.shimmerWet)
+            {
+                float water = Factor(a.WaterSpeed);
+                Player.maxRunSpeed *= water;
+                Player.accRunSpeed *= water;
+                Player.runAcceleration *= Factor(a.WaterAcceleration);
+            }
+        }
         if (MovementDiagnostics.IsLocal(Player))
             MovementDiagnostics.CaptureGrappling(Player.grapCount > 0);
     }

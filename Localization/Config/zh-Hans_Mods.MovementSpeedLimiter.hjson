@@ -9,6 +9,13 @@ Configs: {
 			GroundMovement: "[i:54] 地面移动"
 			Jumping: "[i:53] 跳跃"
 			Flight: "[i:493] 飞行"
+			ExtraGround: "[i:898] 跑动与制动"
+			Falling: "[i:305] 重力与下落"
+			WingDetails: "[i:128] 翅膀与火箭靴"
+			Water: "[i:187] 水中移动"
+			Combat: "[i:273] 攻击速度"
+			Building: "[i:3509] 挖掘与建造"
+			Hooks: "[i:84] 抓钩"
 			StatusDisplay: "[i:395] 状态显示"
 			Diagnostics: "[i:3123] 调试模式"
 		}
@@ -27,7 +34,7 @@ Configs: {
 			Tooltip:
 				'''
 				开启后，把六项移动调整值统一设为下方数值。
-				关闭后保留最后一次同步的值；修改任意单项会退出同步。
+				关闭后保留最后一次同步的值；修改六项中的任意一项会退出同步。
 				各项原有范围不变。
 				仅在本地独立控制模式下生效。
 				默认关闭。
@@ -126,13 +133,10 @@ Configs: {
 			Label: 飞行高度 / 续航调整量
 			Tooltip:
 				'''
-				范围 −5.0～10.0，默认 0.0，步长 0.1。
-				调整翅膀最大飞行时间。
-				不赋予翅膀或无限飞行能力。
-				正数 x 使用 1 + x，负数 x 使用 1 / (1 - x)。
-				0 表示不调整。
-				仅在本地独立控制模式下生效；
-				未使用时保留已保存的数值。
+				范围 -6.0 到 10.0，默认 0，步长 0.1。
+				-5 保留约六分之一的翅膀时间，再往下调会继续缩短。
+				-6 将翅膀时间设为 0，不受全局倍率影响。
+				坐骑和自定义飞行可能仍可使用。
 				'''
 		}
 
@@ -147,6 +151,222 @@ Configs: {
 				0 表示不调整。
 				仅在本地独立控制模式下生效；
 				未使用时保留已保存的数值。
+				'''
+		}
+
+		RunLimitAdjustment: {
+			Label: 跑动速度
+			Tooltip:
+				'''
+				调整普通跑动的最高速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		SprintAdjustment: {
+			Label: 跑鞋冲刺速度
+			Tooltip:
+				'''
+				调整跑鞋提供的最高跑速，不影响冲刺技能。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		BrakingAdjustment: {
+			Label: 移动减速度
+			Tooltip:
+				'''
+				数值越大，松开方向键后停得越快。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		GravityAdjustment: {
+			Label: 重力加速度
+			Tooltip:
+				'''
+				也会影响跳跃高度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		FallAdjustment: {
+			Label: 最大下落速度
+			Tooltip:
+				'''
+				调整自然下落的速度上限。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		SafeFallAdjustment: {
+			Label: 额外安全下落距离
+			Tooltip:
+				'''
+				只调整已有的额外安全距离，不提供摔伤免疫。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WingHorizontalAdjustment: {
+			Label: 水平飞行速度
+			Tooltip:
+				'''
+				在飞行速度调整后，单独调整水平速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WingAccelerationAdjustment: {
+			Label: 水平飞行加速度
+			Tooltip:
+				'''
+				在飞行速度调整后，单独调整水平加速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WingRiseAdjustment: {
+			Label: 上升速度
+			Tooltip:
+				'''
+				在飞行速度调整后，单独调整上升速度上限。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WingLiftAdjustment: {
+			Label: 上升加速度
+			Tooltip:
+				'''
+				调整翅膀在上升和下落时的升力。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		RocketAdjustment: {
+			Label: 火箭靴持续时间
+			Tooltip:
+				'''
+				调整火箭靴的喷射时间，不提供飞行能力。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WaterSpeedAdjustment: {
+			Label: 水中水平速度
+			Tooltip:
+				'''
+				只调整水中的水平跑速，不影响水上行走。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WaterAccelerationAdjustment: {
+			Label: 水中移动加速度
+			Tooltip:
+				'''
+				只调整水中的水平加速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		MeleeAdjustment: {
+			Label: 近战攻击速度
+			Tooltip:
+				'''
+				只影响受近战攻速加成的武器。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		RangedAdjustment: {
+			Label: 远程攻击速度
+			Tooltip:
+				'''
+				调整攻击频率，不改变弹速。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		MagicAdjustment: {
+			Label: 魔法施法速度
+			Tooltip:
+				'''
+				调整魔法武器的施法速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		SummonAdjustment: {
+			Label: 召唤施放速度
+			Tooltip:
+				'''
+				调整召唤武器的使用速度，不改变随从自身的攻击频率。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WhipAdjustment: {
+			Label: 鞭子攻击速度
+			Tooltip:
+				'''
+				单独调整鞭速，不重复计入本模组的近战和召唤调整。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		ThrowingAdjustment: {
+			Label: 投掷攻击速度
+			Tooltip:
+				'''
+				影响继承投掷攻速的职业。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		MiningAdjustment: {
+			Label: 挖掘速度
+			Tooltip:
+				'''
+				提高速度会降低统计面板上的挖掘时间倍率。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		TileAdjustment: {
+			Label: 物块放置速度
+			Tooltip:
+				'''
+				提高速度会降低统计面板上的方块放置时间系数。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WallAdjustment: {
+			Label: 背景墙放置速度
+			Tooltip:
+				'''
+				提高速度会降低统计面板上的墙壁放置时间系数。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		PullAdjustment: {
+			Label: 抓钩牵引速度
+			Tooltip:
+				'''
+				调整抓钩拉动角色的速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		RetreatAdjustment: {
+			Label: 抓钩回收速度
+			Tooltip:
+				'''
+				调整抓钩收回时的速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
 				'''
 		}
 
@@ -182,6 +402,13 @@ Configs: {
 			GroundMovement: "[i:54] 地面移动"
 			Jumping: "[i:53] 跳跃"
 			Flight: "[i:493] 飞行"
+			ExtraGround: "[i:898] 跑动与制动"
+			Falling: "[i:305] 重力与下落"
+			WingDetails: "[i:128] 翅膀与火箭靴"
+			Water: "[i:187] 水中移动"
+			Combat: "[i:273] 攻击速度"
+			Building: "[i:3509] 挖掘与建造"
+			Hooks: "[i:84] 抓钩"
 		}
 
 		RestrictServerConfigChanges: {
@@ -211,7 +438,7 @@ Configs: {
 			Tooltip:
 				'''
 				开启后，把六项移动调整值统一设为下方数值。
-				关闭后保留最后一次同步的值；修改任意单项会退出同步。
+				关闭后保留最后一次同步的值；修改六项中的任意一项会退出同步。
 				各项原有范围不变。
 				仅在服务端统一控制模式下生效。
 				默认关闭。
@@ -310,13 +537,10 @@ Configs: {
 			Label: 飞行高度 / 续航调整量
 			Tooltip:
 				'''
-				范围 −5.0～10.0，默认 0.0，步长 0.1。
-				调整翅膀最大飞行时间。
-				不赋予翅膀或无限飞行能力。
-				正数 x 使用 1 + x，负数 x 使用 1 / (1 - x)。
-				0 表示不调整。
-				仅在服务端统一控制模式下生效；
-				未使用时保留已保存的数值。
+				范围 -6.0 到 10.0，默认 0，步长 0.1。
+				-5 保留约六分之一的翅膀时间，再往下调会继续缩短。
+				-6 将翅膀时间设为 0，不受全局倍率影响。
+				坐骑和自定义飞行可能仍可使用。
 				'''
 		}
 
@@ -331,6 +555,222 @@ Configs: {
 				0 表示不调整。
 				仅在服务端统一控制模式下生效；
 				未使用时保留已保存的数值。
+				'''
+		}
+
+		RunLimitAdjustment: {
+			Label: 跑动速度
+			Tooltip:
+				'''
+				调整普通跑动的最高速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		SprintAdjustment: {
+			Label: 跑鞋冲刺速度
+			Tooltip:
+				'''
+				调整跑鞋提供的最高跑速，不影响冲刺技能。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		BrakingAdjustment: {
+			Label: 移动减速度
+			Tooltip:
+				'''
+				数值越大，松开方向键后停得越快。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		GravityAdjustment: {
+			Label: 重力加速度
+			Tooltip:
+				'''
+				也会影响跳跃高度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		FallAdjustment: {
+			Label: 最大下落速度
+			Tooltip:
+				'''
+				调整自然下落的速度上限。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		SafeFallAdjustment: {
+			Label: 额外安全下落距离
+			Tooltip:
+				'''
+				只调整已有的额外安全距离，不提供摔伤免疫。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WingHorizontalAdjustment: {
+			Label: 水平飞行速度
+			Tooltip:
+				'''
+				在飞行速度调整后，单独调整水平速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WingAccelerationAdjustment: {
+			Label: 水平飞行加速度
+			Tooltip:
+				'''
+				在飞行速度调整后，单独调整水平加速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WingRiseAdjustment: {
+			Label: 上升速度
+			Tooltip:
+				'''
+				在飞行速度调整后，单独调整上升速度上限。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WingLiftAdjustment: {
+			Label: 上升加速度
+			Tooltip:
+				'''
+				调整翅膀在上升和下落时的升力。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		RocketAdjustment: {
+			Label: 火箭靴持续时间
+			Tooltip:
+				'''
+				调整火箭靴的喷射时间，不提供飞行能力。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WaterSpeedAdjustment: {
+			Label: 水中水平速度
+			Tooltip:
+				'''
+				只调整水中的水平跑速，不影响水上行走。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WaterAccelerationAdjustment: {
+			Label: 水中移动加速度
+			Tooltip:
+				'''
+				只调整水中的水平加速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		MeleeAdjustment: {
+			Label: 近战攻击速度
+			Tooltip:
+				'''
+				只影响受近战攻速加成的武器。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		RangedAdjustment: {
+			Label: 远程攻击速度
+			Tooltip:
+				'''
+				调整攻击频率，不改变弹速。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		MagicAdjustment: {
+			Label: 魔法施法速度
+			Tooltip:
+				'''
+				调整魔法武器的施法速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		SummonAdjustment: {
+			Label: 召唤施放速度
+			Tooltip:
+				'''
+				调整召唤武器的使用速度，不改变随从自身的攻击频率。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WhipAdjustment: {
+			Label: 鞭子攻击速度
+			Tooltip:
+				'''
+				单独调整鞭速，不重复计入本模组的近战和召唤调整。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		ThrowingAdjustment: {
+			Label: 投掷攻击速度
+			Tooltip:
+				'''
+				影响继承投掷攻速的职业。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		MiningAdjustment: {
+			Label: 挖掘速度
+			Tooltip:
+				'''
+				提高速度会降低统计面板上的挖掘时间倍率。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		TileAdjustment: {
+			Label: 物块放置速度
+			Tooltip:
+				'''
+				提高速度会降低统计面板上的方块放置时间系数。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		WallAdjustment: {
+			Label: 背景墙放置速度
+			Tooltip:
+				'''
+				提高速度会降低统计面板上的墙壁放置时间系数。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		PullAdjustment: {
+			Label: 抓钩牵引速度
+			Tooltip:
+				'''
+				调整抓钩拉动角色的速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
+				'''
+		}
+
+		RetreatAdjustment: {
+			Label: 抓钩回收速度
+			Tooltip:
+				'''
+				调整抓钩收回时的速度。
+				默认 0，步长 0.1。+1 翻倍，-1 减半。
 				'''
 		}
 	}
@@ -446,6 +886,11 @@ Statistics: {
 	MeleeAttackSpeed: 近战攻击速度
 	RangedAttackSpeed: 远程攻击速度
 	MagicAttackSpeed: 魔法攻击速度
+	SummonSpeed: 召唤施放速度
+	ThrowingSpeed: 投掷攻击速度
+	ExtraFall: 额外安全下落距离（格）
+	HookPull: 抓钩牵引调整量
+	HookReturn: 抓钩回收调整量
 	WhipAttackSpeed: 鞭类攻击速度
 	MeleeArmorPen: 近战护甲穿透
 	RangedArmorPen: 远程护甲穿透

@@ -8,7 +8,7 @@ Call the provider on the game thread. Check `GetStatisticsApiVersionV2` before r
 
 | Provider / 模组 | Rows / 项数 | Provider ID / 内部名称 |
 | --- | ---: | --- |
-| MSL | 76 | `MovementSpeedLimiter` |
+| MSL | 81 | `MovementSpeedLimiter` |
 | LMC | 24 | `LiveModConfig` |
 | OTC | 42 | `ProjectileEffectOpacity` |
 | SBM | 15 | `SummonBuffManager` |

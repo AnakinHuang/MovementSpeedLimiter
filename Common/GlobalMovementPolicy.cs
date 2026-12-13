@@ -11,7 +11,7 @@ internal static class GlobalMovementPolicy
     internal const float AccelerationMin = Min, AccelerationMax = Max;
     internal const float JumpHeightMin = Min, JumpHeightMax = Max;
     internal const float JumpSpeedMin = Min, JumpSpeedMax = Max;
-    internal const float FlightHeightMin = Min, FlightHeightMax = Max;
+    internal const float FlightHeightMin = -6f, FlightHeightMax = Max;
     internal const float FlightSpeedMin = Min, FlightSpeedMax = Max;
 
     internal static float NormalizeScale(float value) =>
@@ -21,6 +21,13 @@ internal static class GlobalMovementPolicy
     {
         float basis = MovementAdjustments.Normalize(value, min, max);
         if (!enabled) return basis;
+        // Explicit wing-only extension. Existing saved values still saturate
+        // at -5 even at 200%. The zero-time endpoint stays zero at any scale.
+        if (min == FlightHeightMin)
+        {
+            if (basis == FlightHeightMin) return basis;
+            if (basis >= Min) min = Min;
+        }
         // Integer tenths and whole percentages give deterministic ties.
         double tenths = Math.Round(basis * 10d, MidpointRounding.AwayFromZero);
         double scaled = Math.Round(tenths * NormalizeScale(percent) / 100d, MidpointRounding.AwayFromZero);

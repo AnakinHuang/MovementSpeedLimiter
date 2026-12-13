@@ -1,8 +1,8 @@
 # MSL public statistics and HUD V1
 
-Request up to 76 movement and player stats from the last completed local sample. For typed states, use [Statistics V2](api_statistics_v2.md). The original V1 calls below still work.
+Request up to 81 movement and player stats from the last completed local sample. For typed states, use [Statistics V2](api_statistics_v2.md). The original V1 calls below still work.
 
-从最近一次完成的本地采样读取移动和角色属性，共 76 项。需要区分不可用、关闭和已观测等状态时，请用统计接口 V2。以下 V1 调用仍然有效。
+从最近一次完成的本地采样读取移动和角色属性，共 81 项。需要区分不可用、关闭和已观测等状态时，请用统计接口 V2。以下 V1 调用仍然有效。
 
 | Call | Return |
 | --- | --- |
@@ -24,9 +24,9 @@ The first 35 IDs keep their original order. The next [37 player observations](pl
 - `Mode.ScaleGlobalMovement`
 - `Mode.GlobalMovementScale`
 
-Both V1 calls report all 76 rows when the sample is complete. Scaling is already included in the six effective adjustments. The 24-byte multiplayer payload still carries only six effective floats. An unavailable base sample produces an empty array on the common call and the legacy status row on the named call.
+Both V1 calls report all 81 rows when the sample is complete. Scaling is already included in the six effective adjustments. Packet v3 carries six effective floats and 24 signed tenths (48 bytes plus the message ID). An unavailable base sample produces an empty array on the common call and the legacy status row on the named call.
 
-请求有效时，两套 V1 接口都能返回 76 项。前 35 项保留原顺序，接着是 37 项角色属性，最后四项是全局设置。六项实际调整量已经包含整体倍率，无需再次相乘。基础采样不可用时，通用接口返回空数组，旧版专用接口保留提示行。
+请求有效时，两套 V1 接口都能返回 81 项。前 35 项保留原顺序，接着是 37 项角色属性，再接四项全局设置，末尾新增五项。六项实际调整量已经包含整体倍率，无需再次相乘。基础采样不可用时，通用接口返回空数组，旧版专用接口保留提示行。
 
 Requesting either call keeps optional sampling active for 12 ticks. Sampling runs after the next completed local Player.Update, at most once per six ticks unless explicitly printed. Before the first sample or after expiry, optional rows show localized N/A. An exception disables optional sampling until world reset and logs once. Base movement stays available. Formatted rows are cached for six ticks and invalidated on culture or sample availability changes. Large finite values may use scientific notation. Treat formatted values as display text.
 

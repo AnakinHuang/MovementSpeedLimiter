@@ -21,7 +21,7 @@ internal static class PlayerStatistics
     {
         internal int Life, LifeMax, Mana, ManaMax, Defense, LifeRegen, ManaRegen;
         internal int MaxMinions, MinionCount, MaxTurrets, FishingSkill, BlockRange, Aggro;
-        internal float DefenseFactor, Endurance, ManaCost, Slots, Luck, PickSpeed, TileSpeed, WallSpeed, Stealth, WhipSpeed;
+        internal float DefenseFactor, Endurance, ManaCost, Slots, Luck, PickSpeed, TileSpeed, WallSpeed, Stealth, WhipSpeed, SummonSpeed, ThrowingSpeed;
         internal bool NoKnockback, NoFallDamage, Invisible;
         internal ClassSample Melee, Ranged, Magic, Summon;
     }
@@ -56,6 +56,8 @@ internal static class PlayerStatistics
                 Ranged = ReadClass(p, DamageClass.Ranged, true),
                 Magic = ReadClass(p, DamageClass.Magic, true),
                 Summon = ReadClass(p, DamageClass.Summon, false),
+                SummonSpeed = p.GetTotalAttackSpeed(DamageClass.Summon),
+                ThrowingSpeed = p.GetTotalAttackSpeed(DamageClass.Throwing),
                 WhipSpeed = p.GetTotalAttackSpeed(DamageClass.SummonMeleeSpeed),
                 Slots = p.slotsMinions, MaxMinions = p.maxMinions, MinionCount = p.numMinions, MaxTurrets = p.maxTurrets,
                 Luck = p.luck, FishingSkill = p.fishingSkill, PickSpeed = p.pickSpeed, TileSpeed = p.tileSpeed,
@@ -85,6 +87,18 @@ internal static class PlayerStatistics
     {
         Invalidate();
         failed = false;
+    }
+
+    internal static void AppendSpeedRows(Action<string, string, string, string, StatisticsValueState> add, ulong now)
+    {
+        void Speed(string key, float value)
+        {
+            bool valid = HasFresh(now) && float.IsFinite(value * 100f);
+            add("CombatSpeed", key, valid ? MovementStatisticsPolicy.FiniteText(value * 100f) + "%" :
+                MovementDiagnostics.L("Unavailable"), "ClassSpeedTip", StatisticsRows.Available(valid));
+        }
+        Speed("SummonSpeed", latest.SummonSpeed);
+        Speed("ThrowingSpeed", latest.ThrowingSpeed);
     }
 
     internal static void AppendRows(Action<string, string, string, string, StatisticsValueState> add, ulong now)
