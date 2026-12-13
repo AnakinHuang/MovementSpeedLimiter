@@ -131,9 +131,10 @@ Configs: {
 		}
 
 		FlightHeightAdjustment: {
-			Label: Flight height / duration adjustment
+			Label: Wing duration
 			Tooltip:
 				'''
+				Adjusts flight time for wings and boots in wing mode.
 				Default 0, step 0.1. Range -6.0 to 10.0.
 				-5 keeps one sixth of normal wing time. Lower it further for shorter flights.
 				-6 sets wing time to zero, even with global scaling.
@@ -168,7 +169,8 @@ Configs: {
 			Label: Sprint speed
 			Tooltip:
 				'''
-				Scales the sprint speed from running boots.
+				Adjusts running speed even if your boots also let you fly.
+				Does not affect flight speed or dashes.
 				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
@@ -246,10 +248,12 @@ Configs: {
 		}
 
 		RocketAdjustment: {
-			Label: Rocket boot duration
+			Label: Rocket boot boost time
 			Tooltip:
 				'''
-				Scales the rocket boot timer without granting flight.
+				Adjusts boost time for Rocket Boots and their upgrades.
+				Use this in boot mode. In wing mode, adjust Wing duration.
+				With wings equipped, leftover boost time can extend your flight.
 				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
@@ -539,9 +543,10 @@ Configs: {
 		}
 
 		FlightHeightAdjustment: {
-			Label: Flight height / duration adjustment
+			Label: Wing duration
 			Tooltip:
 				'''
+				Adjusts flight time for wings and boots in wing mode.
 				Default 0, step 0.1. Range -6.0 to 10.0.
 				-5 keeps one sixth of normal wing time. Lower it further for shorter flights.
 				-6 sets wing time to zero, even with global scaling.
@@ -576,7 +581,8 @@ Configs: {
 			Label: Sprint speed
 			Tooltip:
 				'''
-				Scales the sprint speed from running boots.
+				Adjusts running speed even if your boots also let you fly.
+				Does not affect flight speed or dashes.
 				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
@@ -654,10 +660,12 @@ Configs: {
 		}
 
 		RocketAdjustment: {
-			Label: Rocket boot duration
+			Label: Rocket boot boost time
 			Tooltip:
 				'''
-				Scales the rocket boot timer without granting flight.
+				Adjusts boost time for Rocket Boots and their upgrades.
+				Use this in boot mode. In wing mode, adjust Wing duration.
+				With wings equipped, leftover boost time can extend your flight.
 				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
@@ -837,9 +845,9 @@ Statistics: {
 	GravityDirection: Gravity direction
 	MaxFall: Maximum fall speed
 	JumpTip: Recorded when Terraria calculates your jump.
-	Flight: Flight (wing hook samples)
+	Flight: Wings and rocket boots
 	WingTime: Wing time (remaining / max)
-	RocketTime: Rocket time (remaining / max)
+	RocketTime: Rocket boot boost time (remaining / max)
 	WingSpeed: Wing horizontal speed
 	WingAcceleration: Wing horizontal acceleration
 	AscentFalling: Ascent when falling
@@ -849,8 +857,7 @@ Statistics: {
 	ConstantAscend: Constant ascent
 	WingTip:
 		'''
-		Observed at the MSL hook during this update;
-		later mods may change it.
+		Recorded while wings are active. Other mods may change this value later.
 		'''
 	SyncGlobalMovement: Global synchronization
 	GlobalMovementAdjustment: Global movement adjustment
