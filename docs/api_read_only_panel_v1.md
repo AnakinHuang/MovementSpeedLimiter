@@ -1,8 +1,8 @@
 # Read-only Panel API v1
 
-MSL can show its 76 stats in LMC. Register a read-only panel to display them. Use the separate scalar editor API to edit settings. LMC has supported V1 since v3.0.0. Current versions negotiate V2 when available.
+MSL can show its 81 stats in LMC. Register a read-only panel to display them. Use the separate scalar editor API to edit settings. LMC has supported V1 since v3.0.0. Current versions negotiate V2 when available.
 
-MSL 可把 76 项统计显示在 LMC 的只读面板中。面板不修改配置。需要编辑设置时，请使用单独的标量控件接口。
+MSL 可把 81 项统计显示在 LMC 的只读面板中。面板不修改配置。需要编辑设置时，请使用单独的标量控件接口。
 
 In `PostSetupContent`, check that `GetReadOnlyPanelApiVersion` returns 1. Pass these arguments to `RegisterReadOnlyPanel` in order.
 

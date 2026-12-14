@@ -30,23 +30,25 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 
 ### ✨ Features
 
-- **Six movement settings** - Tune movement speed, run acceleration, how long you can hold a jump, jump speed, flight time and wing speed. Type a value or use the buttons or sliders. Set wing duration to -6.0 for zero wing time.
-- **Global controls** - Sync sets all six values to the same number. Scaling changes the strength of each adjustment while keeping the values you saved. Both are off by default. Turn scaling on to set the multiplier from 0 to 200% in 1% steps. It starts at 100%.
-- **Multiplayer** - Server (Shared) gives everyone the same settings by default. Local (Individual) lets each player choose. Only the host can change server settings by default.
-- **24 independent settings** - Tune attack speed, mining, building, gravity, wing movement, hooks and more. Each starts at 0. Use +1 to double or -1 to halve a rate. Global controls leave these settings alone.
+- **Six basic settings** - Adjust movement speed, acceleration, jump height, jump speed, wing duration and flight speed. Use the sliders, enter a value or fine-tune it with the buttons.
+- **Global controls** - Sync sets all six to the same value. Scaling changes the size of each adjustment while keeping your saved values. Both are off by default. The scale starts at 100% and ranges from 0 to 200% in 1% steps.
+- **24 independent settings** - Adjust sprint speed, braking, gravity, fall speed, wings, rocket boots, swimming, hooks, attack speed, mining and building. Each starts at 0. Global sync and scaling leave these settings alone.
+- **Multiplayer** - Server (Shared) gives everyone the same settings by default. Switch to Local (Individual) to let each player choose. Only the host can change server settings by default.
 - **Live stats** - Right-click the Status Buff to see 81 stats covering movement, survival, class bonuses, summoning and utility. The Status Buff is on by default. You can bind both stats shortcuts in Controls.
 - **Optional integrations** - Use [Live Mod Config (LMC)](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) to change settings while playing and view read-only stats. [Summon & Buff Manager (SBM)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) can open the stats panel from the Status Buff.
 - **Other options** - Move the stats window, read tooltips in either language or turn on the welcome guide. Local debug logging is off by default.
 
 ### 🎮 Getting started
 
-Open Mod Configuration -> Movement Speed Limiter -> Server Settings. Pick a mode, then open the corresponding page. Try a small negative movement speed adjustment and save. Set it to 0 to undo the change. Editing one of the six turns sync off. If both global controls are on, MSL syncs first, then scales each adjustment, rounds to the nearest tenth and keeps it within range. At 50%, an adjustment of -1.0 becomes -0.5. Your final speed still depends on your gear and buffs.
+Open Mod Configuration -> Movement Speed Limiter -> Server Settings. Choose a mode, then open the matching settings page. If you keep overshooting, try -0.2 for Movement speed adjustment and save. This takes a 150% movement multiplier down to 130%. Set the adjustment back to 0 to undo it.
 
-MSL adds the movement speed adjustment to Terraria's own multiplier. The other five settings use `1+x` when x is zero or positive and `1/(1-x)` when x is negative. Jump height controls how long holding the jump key helps you rise. The number of tiles you clear can vary. Increasing flight time won't give you infinite flight.
+For the 24 independent sliders, +1 doubles the rate or amount and -1 halves it. For example, you can speed up mining without changing how fast you place blocks or walls. Jump height controls how long holding jump helps you rise. Wing duration at -5.0 gives you about a sixth of your usual flight time. At -6.0 you get none, even with global scaling at 0%.
+
+Editing one of the six basic settings turns sync off. With both global options on, MSL syncs first, then scales. At 50%, an adjustment of -1.0 becomes -0.5. Your gear and buffs still matter.
 
 ### 🛠️ Stability & Compatibility
 
-Update the server and all clients together. This version uses v3 packets. MSL doesn't grant wings or prevent cheating. Mounts, special movement and custom flight may ignore some settings. The stats window marks unavailable readings, and other mods may change values after MSL reads them. The Status Buff takes one buff slot, waits if the bar is full and gives no bonuses. English and Simplified Chinese are supported. No other mods required.
+Use the same version on every client and the server. Mounts and modded flight may use their own movement rules. The stats window marks unavailable readings. The Status Buff takes one slot, waits if the bar is full and gives no bonuses. English and Simplified Chinese are supported. No other mods required.
 
 <a id="simplified-chinese"></a>
 
@@ -63,23 +65,27 @@ Update the server and all clients together. This version uses v3 packets. MSL do
 
 ### ✨ 主要功能
 
-- **六项移动设置** - 移动速度、移动加速度、跳跃高度（按住跳跃键的持续时间）、跳跃速度、飞行续航和飞行速度。可以直接输入，也能用加减按钮或滑块。飞行续航调到 -6.0，翅膀时间就会归零。
-- **全局调整** - 同步会把六项设为相同的值。全局倍率只改变调整幅度，保留各项原值。两项默认都关闭。开启全局倍率后可以在 0-200% 之间调整，每次调 1%，默认 100%。
+- **六项基础设置** - 移动速度、移动加速度、跳跃高度、跳跃速度、翅膀续航和飞行速度。可以拖动滑块、直接输入数值，也能用加减按钮微调。
+- **全局调整** - 全局同步会把这六项设成相同的值。全局倍率可以放大或缩小调整幅度，保留你填的原值。两个开关默认都关。倍率默认 100%，范围 0-200%，每次调 1%。
+- **24 项独立调整** - 跑鞋冲刺、减速、重力、下落、翅膀、火箭靴、水中移动、抓钩、攻速、挖掘和放置等都能单独调。默认都是 0，不受全局同步和倍率影响。
 - **联机设置** - 默认选「服务端统一控制」。切换到「本地独立控制」后，每个人都可以自己调。默认只有房主能改服务端设置。
-- **24 项独立调整** - 攻速、挖掘、放置、重力、翅膀和抓钩等都能单独调。默认 0，+1 翻倍，-1 减半，不受全局设置影响。
 - **实时统计** - 右键状态 Buff 可以查看移动、生存、各职业战斗、召唤和实用属性等 81 项统计。状态 Buff 默认开启，两个统计快捷键可以在控制设置里绑定。
 - **可选联动** - 用[模组实时配置器（LMC）](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)边玩边调、查看统计，或通过[召唤与Buff管理器（SBM）](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)打开统计面板。
 - **其他选项** - 统计窗口可以移动，悬停提示支持中英文，还可以打开欢迎指南。本地调试日志默认关闭。
 
 ### 🎮 使用方式
 
-打开模组配置 -> 移动速度限制器 -> 服务端设置。选好模式，到对应页面把移动速度稍微调低一点，保存后试试手感。调回 0 就能取消这项调整。单独修改六项中的任意一项会退出同步。如果两个全局开关都开着，MSL 会先同步，再按倍率计算各项调整量，四舍五入到一位小数，并限制在原范围内。比如倍率为 50% 时，填的 -1.0 就按 -0.5 生效。最终移速还要看装备和 Buff。
+打开模组配置 -> 移动速度限制器 -> 服务端设置。选好模式，再到对应的设置页。想跑慢一点，可以先把「移动速度调整量」设为 -0.2，保存后试试手感。比如原来的移速倍率是 150%，这样就会降到 130%。调回 0 就能恢复。
 
-移动速度的调整值直接加到游戏原有的移速倍率上。其余五项按倍率计算，调整值 x 大于或等于 0 时用 `1+x`，小于 0 时用 `1/(1-x)`。跳跃高度控制的是按住跳跃键能持续起跳多久，实际能跳几格还会受到其他因素影响。延长飞行续航也不会获得无限飞行。
+24 项独立调整里，+1 翻倍，-1 减半。比如只想挖矿快一点，就调「挖掘速度」，放物块和铺背景墙的速度都不会变。
+
+「跳跃高度」调的是按住跳跃键能持续上升多久。「翅膀续航」调到 -5.0，还能飞原来约六分之一的时间。调到 -6.0，翅膀时间就会归零，即使全局倍率设为 0% 也一样。
+
+单独修改六项基础设置中的任意一项会退出同步。两个全局开关都打开时，先同步，再按倍率调整。比如倍率设为 50%，填的 -1.0 就按 -0.5 生效。最终移速还要看装备和 Buff。
 
 ### 🛠️ 稳定性与兼容性
 
-联机时请把服务端和客户端一起更新，新版使用 v3 数据包。MSL 不会赋予翅膀，也没有反作弊功能。坐骑、特殊移动和自定义飞行可能不受部分设置影响。统计窗口会标明哪些值无法读取，其他模组也可能在读取后改变数值。状态 Buff 占一格，满栏时会等到有空位再显示，不加属性。支持中英双语，无需其他前置模组。
+联机时请把客户端和服务端更新到同一版本。部分坐骑和模组翅膀有自己的移动方式，可能不受这些设置影响。读不到的数值会在统计窗口里标明。状态 Buff 占一格，满栏时会等到有空位再显示，不加属性。支持中英双语，无需其他前置模组。
 
 <a id="screenshots"></a>
 

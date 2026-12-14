@@ -223,6 +223,17 @@ for lang in ("en-US", "zh-Hans"):
                 lang + ": missing statistics row " + group + "." + field)
     for tip in re.findall(r'\badd\("[^"]+", "[^"]+", .*?, "([^"]+)"\);', player_statistics):
         require("Statistics." + tip in loc_keys, lang + ": missing statistics tooltip " + tip)
+# Match published counts to the actual local row catalog. The sibling counts
+# describe the specific versions named in the table and can change independently.
+catalog = read("docs/api_statistics_v2.md")
+counts = {mod: int(count) for mod, count in re.findall(r"^\| ([A-Z]+) \| (\d+) \|", catalog, re.M)}
+require(set(counts) == {"MSL", "LMC", "OTC", "SBM", "EVS"} and counts.get("MSL") == len(all_rows),
+        "V2 provider list and MSL row count")
+total = sum(counts.values())
+require(f"{total} entries" in catalog and f"{total} 项" in catalog, "Bilingual V2 catalog totals")
+for page in ("docs/api_read_only_panel_v1.md", "docs/status_buff_consumer.md", "docs/api_public_v1.md"):
+    require(f"{len(all_rows)} 项" in read(page) and re.search(rf"\b{len(all_rows)} (?:MSL stats|stats|rows)\b", read(page)),
+            "Current bilingual statistics count in " + page)
 # Native status icon and optional consumer: protect scope and source asset identity.
 status = read("Common/Status/MovementStatusBuff.cs")
 status_system = read("Common/Status/MovementStatusSystem.cs")

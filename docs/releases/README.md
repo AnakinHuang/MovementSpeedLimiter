@@ -20,4 +20,4 @@ Current release / 当前版本: [v4.4.0](../../RELEASE_NOTES.md)
 
 ## Repository About / 仓库简介
 
-Adjust how you run, jump and fly without changing your gear. Choose shared or personal settings in multiplayer. / 装备照穿，跑、跳、飞分别调。联机可以统一设置，也能各自调整。
+Tune movement, attack speed, mining and building in Terraria. Choose shared or personal settings in multiplayer. / 装备照穿，跑、跳、飞、攻速、挖掘和放置速度自己调。联机可以统一设置，也能各自调整。

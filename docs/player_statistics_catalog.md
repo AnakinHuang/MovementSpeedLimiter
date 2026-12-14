@@ -1,8 +1,8 @@
-# IV-B player observations - source and validation
+# MSL player statistics / 角色统计
 
-The v4.2.0 catalog contains 76 rows. This table covers the 37 player observations added in IV-B after the original 35 movement rows. The final four global settings are listed in the [statistics API](api_public_v1.md). Match by ID, since a displayed value can be unavailable.
+MSL v4.4.0 exposes 81 rows. The table below covers rows 36-72, after the original 35 movement rows. Rows 73-76 describe [global settings](api_public_v1.md). The [five additions](#v440) follow them. Match by ID and check availability.
 
-v4.2.0 共 76 项。下表列出原有 35 项之后新增的 37 项角色属性，最后四项全局设置见统计接口。请按 ID 读取，暂时无法取得的数据不能当作零。
+v4.4.0 共 81 项。前 35 项是移动统计，下表列出第 36-72 项角色属性。第 73-76 项是全局设置，末尾追加 5 项。请按 ID 读取，区分数值为零和暂时不可用。
 
 | Stable ID | English label | Source/meaning |
 | --- | --- | --- |

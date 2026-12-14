@@ -33,9 +33,9 @@ Configs: {
 			Label: Enable global synchronization
 			Tooltip:
 				'''
-				Turn on to set all six movement adjustments to the value below.
-				Turn off to keep the last values. Editing any individual setting exits sync.
-				Each setting keeps its original limits.
+				Set the six basic running, jumping and flight adjustments to one value.
+				Editing one of the six ends sync. Turning sync off keeps the current values.
+				The other 24 settings stay independent.
 				Applies in Local (Individual) mode only.
 				Default off.
 				'''
@@ -56,10 +56,10 @@ Configs: {
 			Label: Enable global scaling
 			Tooltip:
 				'''
-				Scale all adjustment effects without changing the individual settings.
-				Turn off to restore unscaled effects and keep the scale value.
-				If sync is also on, synchronize values before applying the scale.
-				Scales adjustments, not the character's final movement speed.
+				Scale the six basic movement adjustments without changing saved values.
+				Turn off to use the original values and keep the scale for later.
+				With both options on, MSL syncs first, then scales.
+				At 50%, an adjustment of -1.0 becomes -0.5.
 				Applies in Local (Individual) mode only.
 				Default off.
 				'''
@@ -71,7 +71,8 @@ Configs: {
 				'''
 				Range 0–200%, default 100%, step 1%.
 				Editable only when global scaling is enabled.
-				0% applies no adjustments; 100% keeps the original adjustment effects.
+				0% pauses the six basic adjustments. 100% uses the saved values.
+				Wing duration at -6.0 stays at zero. The other 24 settings are unaffected.
 				Results round to one decimal and respect each setting's limits.
 				Applies in Local (Individual) mode only.
 				'''
@@ -445,9 +446,9 @@ Configs: {
 			Label: Enable global synchronization
 			Tooltip:
 				'''
-				Turn on to set all six movement adjustments to the value below.
-				Turn off to keep the last values. Editing any individual setting exits sync.
-				Each setting keeps its original limits.
+				Set the six basic running, jumping and flight adjustments to one value.
+				Editing one of the six ends sync. Turning sync off keeps the current values.
+				The other 24 settings stay independent.
 				Applies in Server (Shared) mode only.
 				Default off.
 				'''
@@ -468,10 +469,10 @@ Configs: {
 			Label: Enable global scaling
 			Tooltip:
 				'''
-				Scale all adjustment effects without changing the individual settings.
-				Turn off to restore unscaled effects and keep the scale value.
-				If sync is also on, synchronize values before applying the scale.
-				Scales adjustments, not the character's final movement speed.
+				Scale the six basic movement adjustments without changing saved values.
+				Turn off to use the original values and keep the scale for later.
+				With both options on, MSL syncs first, then scales.
+				At 50%, an adjustment of -1.0 becomes -0.5.
 				Applies in Server (Shared) mode only.
 				Default off.
 				'''
@@ -483,7 +484,8 @@ Configs: {
 				'''
 				Range 0–200%, default 100%, step 1%.
 				Editable only when global scaling is enabled.
-				0% applies no adjustments; 100% keeps the original adjustment effects.
+				0% pauses the six basic adjustments. 100% uses the saved values.
+				Wing duration at -6.0 stays at zero. The other 24 settings are unaffected.
 				Results round to one decimal and respect each setting's limits.
 				Applies in Server (Shared) mode only.
 				'''

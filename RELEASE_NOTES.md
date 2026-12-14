@@ -6,21 +6,25 @@
 
 ## ✨ What's new
 
-- Adjust running, braking, gravity, falling, movement in water, wings, rocket boots and grappling hooks separately.
-- Tune attack speed by class, including whips, and adjust mining and placement speed. Summon speed affects casting, not minion AI.
-- Set wing duration to -6.0 for zero wing time. Your previous values still work. The 24 new sliders start at zero and stay independent of global sync and scaling.
+- Fine-tune running, braking, gravity, falling, movement in water, wings, rocket boots and grappling hooks.
+- Adjust attack speed by class and set whip speed separately. Summon speed changes how quickly you cast. Minions keep their own attack timing.
+- Set separate speeds for mining, placing blocks and placing walls.
+- Set Wing duration to -6.0 for zero wing time. Your existing settings carry over. All 24 new sliders start at 0 and work independently of global sync and scaling.
+- Check five new stats, including summon speed and throwing speed, in the stats window.
 
 ## 🇨🇳 中文更新日志
 
-- 新增跑动、制动、重力、下落、水中移动、翅膀、火箭靴和抓钩的独立调整。
-- 各职业攻速、鞭速、挖掘和放置速度可以分开调。召唤速度只影响施放，不改变随从自身的攻击频率。
-- 飞行续航拉到 -6.0，翅膀时间就会归零。原有设置不变，新增的 24 项默认都为 0，不参与全局同步和倍率调整。
+- 跑鞋冲刺、减速、重力、下落、水中移动、翅膀、火箭靴和抓钩都能单独调了。
+- 各职业攻速可以分开调，鞭子也有自己的滑块。调快召唤施放速度能更快召出随从，随从自己的攻击频率不变。
+- 挖矿、放物块、铺背景墙，三种速度可以分别设置。
+- 「翅膀续航」调到 -6.0，翅膀时间就会归零。原有设置不用重填，新增的 24 项默认都是 0，不受全局同步和倍率影响。
+- 统计窗口新增召唤施放速度、投掷攻速等 5 项。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
-Update clients and server together. The new settings use packet version 3. MSL sets no fixed speed cap, grants no wings and offers no anti-cheat protection. Mounts and custom movement or flight can ignore some adjustments. Other mods may change a stat after MSL reads it. Unavailable readings are marked. The Status Buff waits for a free slot and gives no bonuses.
+For boots that switch modes, adjust Rocket boot boost time in boot mode and Wing duration in wing mode. Mounts and custom flight may use their own timers.
 
-联机时请一起更新，新版使用 v3 数据包。MSL 不会强制锁定移速上限、赋予翅膀或提供反作弊功能。坐骑、特殊移动和自定义飞行可能不受部分设置影响。其他模组也可能在 MSL 读取后改变数值。读不到的项目会单独标明。状态 Buff 有空位时才显示，不加属性。
+能切换模式的鞋子，在靴子模式下调「火箭靴喷射时间」，切到翅膀模式就调「翅膀续航」。坐骑和部分模组装备可能有自己的飞行计时。
 
 ## 📦 Installation / 安装
 

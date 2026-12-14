@@ -101,6 +101,15 @@ void Test<T>(Func<T,MovementAdjustments> effective) where T : ModConfig,new()
     Set(edited,"RunLimitAdjustment",50f);
     Check(tag+"extended clone and clamp", effective(edited).Actions.RunLimit == 2 && effective(c).Actions.RunLimit == -1.2f);
     var before = effective(c).Actions;
+    Set(c,"SpeedAdjustment",2f);
+    Set(c,"GlobalMovementScale",0f);
+    var paused = effective(c);
+    Check(tag+"zero scale preserves explicit wing cutoff", paused.Speed == 0 && paused.FlightHeight == -6);
+    Check(tag+"zero scale leaves all 24 independent values active", paused.Actions == before && before != default);
+    Set(c,"GlobalMovementScale",200f);
+    Set(c,"FlightHeightAdjustment",-5f);
+    Check(tag+"old minimum never disables wings", effective(c).FlightHeight == -5);
+    Set(c,"GlobalMovementScale",50f);
     Set(c,"SyncGlobalMovement",true);
     Set(c,"GlobalMovementAdjustment",-4f);
     Check(tag+"sync ignores independent settings", effective(c).Actions == before && before != default);
@@ -141,5 +150,5 @@ bool Reject(byte[] bytes) => !MovementAdjustments.TryRead(new BinaryReader(new M
 Check("reject v2",Reject(new byte[24]));
 Check("reject truncated or padded",Reject(new byte[47]) && Reject(new byte[49]));
 Check("reject invalid tenths", Enumerable.Range(24,24).All(i=>{var b=stream.ToArray(); b[i]=21;return Reject(b);}));
-if (passed != 83) throw new Exception($"Unexpected MSL policy cases: {passed}/83");
-Console.WriteLine($"MSL config and movement policy: {passed}/83 PASS");
+if (passed != 89) throw new Exception($"Unexpected MSL policy cases: {passed}/89");
+Console.WriteLine($"MSL config and movement policy: {passed}/89 PASS");

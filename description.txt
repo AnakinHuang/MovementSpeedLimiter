@@ -2,17 +2,17 @@ Movement Speed Limiter
 Your speed. Your control.
 Sometimes, faster isn't better.
 
-Overshooting every time you try to dodge? Keep your gear and adjust how you run, jump and fly. Tune attack speed, mining, building and more. Global sync and scaling only affect the original six controls. Right-click the Status Buff for 81 stats. LMC and SBM are optional.
+Keep your gear and tune how you run, jump and fly. Adjust attack speed, mining and building separately. Open Server Settings to choose shared or personal settings. Right-click the Status Buff to see 81 stats.
 
-MSL adjusts your movement without setting a hard speed limit. By default only the host can change server settings. Install the same version on clients and server. No other mods required. English and Simplified Chinese.
+Use the same version on every client and the server. Only the host can change server settings by default. No other mods required. English and Simplified Chinese.
 
 移动速度限制器
 你的速度，由你掌控。
 有时候，更快并不意味着更好。
 
-想挪一步躲弹幕，结果冲出去老远？装备照穿，跑、跳、飞可以分开调。还能调攻速、挖掘和放置速度。全局同步和倍率只影响原来的六项。右键状态 Buff 查看 81 项统计。可搭配 LMC 和 SBM。
+装备照穿，跑、跳、飞自己调。各职业攻速、挖掘和放置速度也能单独调。到服务端设置选择统一控制或各自调整。右键状态 Buff 查看 81 项统计。
 
-MSL 不会强制锁定移速上限。服务端设置默认只有房主能改。联机时所有玩家和服务端都要安装相同版本。无需其他前置模组，支持中英双语。
+联机时所有玩家和服务端都要装相同版本。默认只有房主能改服务端设置。无需其他前置模组，支持中英双语。
 
 Anakin's QoL Collection / Anakin的自制模组合集
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975

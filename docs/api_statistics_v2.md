@@ -4,19 +4,19 @@ Call the provider on the game thread. Check `GetStatisticsApiVersionV2` before r
 
 在游戏主线程调用，先查询版本，再读取统计行。V2 在 V1 的五个字符串字段后追加 `ValueState`，原有 V1 调用仍然可用。字段上限、颜色和数据归属见开发规范第 6.4 节。
 
-## v4.2.0 catalog / 统计项
+## Catalog / 统计项 (MSL v4.4.0, LMC / OTC / SBM / EVS v4.3.1)
 
 | Provider / 模组 | Rows / 项数 | Provider ID / 内部名称 |
 | --- | ---: | --- |
 | MSL | 81 | `MovementSpeedLimiter` |
 | LMC | 24 | `LiveModConfig` |
-| OTC | 42 | `ProjectileEffectOpacity` |
+| OTC | 44 | `ProjectileEffectOpacity` |
 | SBM | 15 | `SummonBuffManager` |
 | EVS | 47 | `EquipmentVanitySwitch` |
 
-The five catalogs total 204 entries. EVS adds `Visibility.FunctionalArmor` to the previous 46 IDs. Match by ID and enumerate the returned rows. A provider can return an empty array when data is unavailable.
+The listed catalogs total 211 entries. MSL appends [five IDs](player_statistics_catalog.md#v440) after the original 76. Match by ID and enumerate the returned rows. A provider can return an empty array when data is unavailable.
 
-五个模组合计 204 项。EVS 在原有 46 个 ID 的基础上增加了 `Visibility.FunctionalArmor`。按 ID 读取实际返回的行，数据不可用时可能返回空数组。
+表中五个模组合计 211 项。MSL 保留前 76 项的顺序，在末尾追加 5 项。按 ID 读取实际返回的行，数据不可用时可能返回空数组。
 
 ## Reading rows / 读取统计
 

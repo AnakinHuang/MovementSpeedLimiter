@@ -22,7 +22,7 @@ I've tested all five AQoL mods with [Fargo's Souls](https://steamcommunity.com/s
 
 | Mod | What works together |
 | --- | --- |
-| [MSL](https://github.com/AnakinHuang/MovementSpeedLimiter) | Keep your gear and adjust how you move. Use LMC to fine-tune settings or SBM to view stats. |
+| [MSL](https://github.com/AnakinHuang/MovementSpeedLimiter) | Adjust movement, attack speed, mining and building. Use LMC to fine-tune settings or SBM to view stats. |
 | [LMC](https://github.com/AnakinHuang/LiveModConfig) | Search and change supported settings while you play. Star your favorites and view stats from mods that share them. |
 | [OTC](https://github.com/AnakinHuang/OpacityTransparencyController) | Fade supported projectiles, summons and gear. Adjust opacity in LMC or check your settings in SBM. |
 | [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) | Show or hide armor and vanity gear. Tested with Wing Slot Extra and Shoe Slot. EVS skips bonuses it can tell Antisocial already applies. |
@@ -31,6 +31,10 @@ I've tested all five AQoL mods with [Fargo's Souls](https://steamcommunity.com/s
 LMC and OTC are client-only. MSL, EVS and SBM need matching versions on clients and server. Experimental settings retain their own warnings in the mod README.
 
 ### 🛠️ Specific integrations
+
+- **MSL and boots** - Use Sprint speed for running and Rocket boot boost time for jet bursts. If your boots switch to wing mode, use Wing duration. With wings equipped, leftover rocket time can extend your flight.
+- **MSL and combat** - Use Summon speed for casting and Whip speed for swings. Minions keep their own timing. Modded weapons that inherit throwing speed can use the throwing slider. Weapons with custom timers may ignore it.
+- **MSL and water** - Water settings apply while in ordinary water. Walking on the surface, honey, lava and Shimmer use different rules.
 
 - [Quality of Terraria](https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634): SBM supports the Hide option and automatic switching between the regular and equipment Buff pages.
 - [Wing Slot Extra](https://steamcommunity.com/sharedfiles/filedetails/?id=2597324266) and [Shoe Slot](https://github.com/stormytuna/ShoeSlot): EVS supports the tested equipment setups.
@@ -48,7 +52,7 @@ LMC and OTC are client-only. MSL, EVS and SBM need matching versions on clients 
 
 | 模组 | 目前支持的内容 |
 | --- | --- |
-| [MSL 移动速度限制器](https://github.com/AnakinHuang/MovementSpeedLimiter) | 不用换装备就能调跑、跳、飞。可以用 LMC 边玩边调，用 SBM 查看统计。 |
+| [MSL 移动速度限制器](https://github.com/AnakinHuang/MovementSpeedLimiter) | 跑、跳、飞、攻速、挖掘和放置速度都能调。可以用 LMC 边玩边调，用 SBM 查看统计。 |
 | [LMC 模组实时配置器](https://github.com/AnakinHuang/LiveModConfig) | 跨模组搜索设置，收藏常用选项，边玩边改。支持联动的模组还能在这里显示统计。 |
 | [OTC 透明度控制器](https://github.com/AnakinHuang/OpacityTransparencyController) | 把挡视线的弹幕、召唤物和装备调淡。可以用 LMC 调不透明度，用 SBM 查看设置。 |
 | [EVS 装备与时装切换器](https://github.com/AnakinHuang/EquipmentVanitySwitch) | 盔甲和时装可以分开显示或隐藏。已搭配翅膀栏和鞋靴栏测试。能确认由 Antisocial 提供的加成，EVS 会跳过。 |
@@ -57,6 +61,10 @@ LMC and OTC are client-only. MSL, EVS and SBM need matching versions on clients 
 LMC 和 OTC 只需自己安装，MSL、EVS 和 SBM 联机时要和服务端装同一版本。实验性设置的说明见各模组介绍。
 
 ### 🛠️ 已有的适配
+
+- **MSL 和鞋子** - 跑起来有多快，调「跑鞋冲刺速度」。能喷多久，调「火箭靴喷射时间」。鞋子切到翅膀模式后，调「翅膀续航」。同时装备翅膀时，剩余喷射时间还能转成飞行时间。
+- **MSL 和攻速** - 想更快召出随从就调「召唤施放速度」，想加快挥鞭就调「鞭子攻击速度」。随从自己的攻击频率不变。继承投掷攻速的模组武器可以用「投掷攻击速度」，自行计时的武器可能不受影响。
+- **MSL 和水中移动** - 水中设置只在角色浸入普通水时生效。水面行走、蜂蜜、熔岩和微光不在这个范围内。
 
 - [Quality of Terraria（更好的体验）](https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634)：SBM 支持它的隐藏选项，并可在常规页和装备页之间自动切换。
 - [Wing Slot Extra（翅膀栏）](https://steamcommunity.com/sharedfiles/filedetails/?id=2597324266) 和 [Shoe Slot（鞋靴栏）](https://github.com/stormytuna/ShoeSlot)：EVS 已测试相应装备搭配。
