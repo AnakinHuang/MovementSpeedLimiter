@@ -17,7 +17,7 @@ I made MSL to slow down without changing gear. Four more mods followed. I've tes
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
 [*][b]Summon & Buff Manager (SBM)[/b] - Choose which minions to dismiss first when you run out of slots. Group your buffs, check what's active and adjust the buff limit separately. Right-click SBM's Status Buff to toggle HUD grouping. The 93 entries on its whitelist cover HUD grouping only. Install on both client and server.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-[*][b]Equipment & Vanity Switch (EVS)[/b] - Hide your helmet without losing its defense. You can also let vanity gear grant bonuses if the server allows it. Extra effects are off by default. Install on both client and server.
+[*][b]Equipment & Vanity Switch (EVS)[/b] - Toggle armor and vanity pieces separately. With server approval, vanity gear can also grant bonuses (off by default). Install on both client and server.
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Workshop[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 [/list]
 
@@ -47,7 +47,7 @@ LMC and OTC are client-only. Match MSL, SBM and EVS versions with the server. Th
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
 [*][b]召唤与Buff管理器 (SBM)[/b] - 召唤栏不够时，自己定先换掉哪只召唤物。可以把 Buff 分组，查看哪些还在生效，也能单独调整 Buff 数量上限。右键 SBM 状态 Buff 开关 HUD 整理。93 项白名单只用于 HUD 分组。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
-[*][b]装备与时装切换器 (EVS)[/b] - 隐藏头盔也能保留防御。服务端允许时，还可以让时装栏里的装备提供属性和套装奖励。额外效果默认关闭。联机时客户端和服务端都要装。
+[*][b]装备与时装切换器 (EVS)[/b] - 盔甲和时装各有显示按钮。服务端允许时，时装栏还能提供属性和套装奖励，默认关闭。联机时客户端和服务端都要装。
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]创意工坊[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 [/list]
 
