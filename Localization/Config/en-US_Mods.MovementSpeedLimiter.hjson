@@ -29,6 +29,18 @@ Configs: {
 				'''
 		}
 
+		EditingProfile: {
+			Label: Edit preset
+			Tooltip:
+				'''
+				Choose which preset to edit below.
+				Carry one Super Kinetic Recycler to use its preset.
+				With none or more than one, you use the default preset.
+				[c/E3C989:Resetting this page in tML clears all five presets.]
+				LMC resets the edited preset and the general settings on this page.
+				'''
+		}
+
 		SyncGlobalMovement: {
 			Label: Enable global synchronization
 			Tooltip:
@@ -436,9 +448,21 @@ Configs: {
 			Label: Configuration mode
 			Tooltip:
 				'''
-				Default: Server (Shared). The server applies the same
-				movement adjustments to all players in this mode.
+				Server (Shared) is the default. Everyone uses the server's five presets.
+				Each character chooses one with a recycler.
 				Local (Individual) uses each player's own local settings.
+				'''
+		}
+
+		EditingProfile: {
+			Label: Edit preset
+			Tooltip:
+				'''
+				Choose which preset to edit below.
+				Carry one Super Kinetic Recycler to use its preset.
+				With none or more than one, you use the default preset.
+				[c/E3C989:Resetting this page in tML clears all five presets.]
+				LMC resets the edited preset and the general settings on this page.
 				'''
 		}
 
@@ -790,13 +814,42 @@ Configs: {
 		}
 	}
 
+	MovementProfileId: {
+		Default: {
+			Label: Default
+			Tooltip: ""
+		}
+
+		Profile2: {
+			Label: Preset 2
+			Tooltip: ""
+		}
+
+		Profile3: {
+			Label: Preset 3
+			Tooltip: ""
+		}
+
+		Profile4: {
+			Label: Preset 4
+			Tooltip: ""
+		}
+
+		Profile5: {
+			Label: Preset 5
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+
 	MovementSpeedControlMode: {
 		Server: {
 			Label: Server (Shared)
 			Tooltip:
 				'''
-				The host/server applies the same movement adjustments to
-				everyone.
+				Everyone uses the server's five presets.
+				Each character chooses one with a recycler.
 				'''
 		}
 
@@ -806,6 +859,43 @@ Configs: {
 		}
 
 		Tooltip: ""
+	}
+}
+
+Recycler: {
+	Active: Active preset: [c/6ED7B4:{0}]
+	Conflict: "[c/E3C989:Multiple recyclers] - using {0}"
+}
+
+Items: {
+	SuperKineticRecycler: {
+		DisplayName: Super Kinetic Recycler - Default
+		Tooltip:
+			'''
+			Works in your inventory, Void Vault, accessory or vanity accessory slots
+			Carry just one to use its preset. Multiple recyclers select the default
+			[c/E3C989:Craft it into another recycler by hand]
+			'''
+	}
+
+	SuperKineticRecycler2: {
+		DisplayName: Super Kinetic Recycler - Preset 2
+		Tooltip: "{$Mods.MovementSpeedLimiter.Items.SuperKineticRecycler.Tooltip}"
+	}
+
+	SuperKineticRecycler3: {
+		DisplayName: Super Kinetic Recycler - Preset 3
+		Tooltip: "{$Mods.MovementSpeedLimiter.Items.SuperKineticRecycler.Tooltip}"
+	}
+
+	SuperKineticRecycler4: {
+		DisplayName: Super Kinetic Recycler - Preset 4
+		Tooltip: "{$Mods.MovementSpeedLimiter.Items.SuperKineticRecycler.Tooltip}"
+	}
+
+	SuperKineticRecycler5: {
+		DisplayName: Super Kinetic Recycler - Preset 5
+		Tooltip: "{$Mods.MovementSpeedLimiter.Items.SuperKineticRecycler.Tooltip}"
 	}
 }
 
@@ -857,10 +947,7 @@ Statistics: {
 	MaxCanAscend: Maximum ascent threshold multiplier
 	MaxAscent: Maximum ascent multiplier
 	ConstantAscend: Constant ascent
-	WingTip:
-		'''
-		Recorded while wings are active. Other mods may change this value later.
-		'''
+	WingTip: Recorded while wings are active. Other mods may change this value later.
 	SyncGlobalMovement: Global synchronization
 	GlobalMovementAdjustment: Global movement adjustment
 	ScaleGlobalMovement: Overall scaling

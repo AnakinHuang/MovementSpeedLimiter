@@ -45,16 +45,20 @@ for pattern in (".git/*", ".idea/*", ".vs/*", "bin/*", "obj/*", "*.csproj", "*.m
     require(pattern in build.get("buildIgnore", "").split(", "), "Missing exclusion " + pattern)
 require(".gitattributes" in build.get("buildIgnore", "").split(", "), "Exclude Git attributes")
 require((root / ".gitattributes").is_file() and "* text=auto eol=lf" in read(".gitattributes"), "LF checkout policy")
+profile = read("Common/MovementProfile.cs")
+require(all(t in profile for t in ("[OnSerializing]", "[OnSerialized]", "[OnDeserializing]", "[OnDeserialized]", "MovementProfileId.Default", "internal struct MovementProfile")), "Profile storage lifecycle")
+require((root / "Common/Items/SuperKineticRecycler.png").read_bytes() ==
+        (root / "docs/assets/movement_speed_limiter/icon/small/body.png").read_bytes(), "Recycler uses original 30px MSL dial")
 for name in ("Client", "Server"):
     config = read("Common/MovementSpeed" + name + "Config.cs")
     require("[BackgroundColor(32, 61, 57, 216)]" in config, name + ": native page theme")
-    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == (37 if name == "Client" else 36) and config.count("[SliderColor(110, 215, 180)]") == 32, name + ": row and slider theme")
+    require(config.count("[BackgroundColor(49, 89, 79, 224)]") == (38 if name == "Client" else 37) and config.count("[SliderColor(110, 215, 180)]") == 32, name + ": row and slider theme")
     for attribute in ("[Increment(0.1f)]", "[DefaultValue(0f)]"):
         require(config.count(attribute) == 31, name + ": expected thirty individual and one global " + attribute)
     for field in ("Speed", "Acceleration", "JumpHeight", "JumpSpeed", "FlightHeight", "FlightSpeed"):
         require("public float " + field + "Adjustment { get =>" in config and
                 f"[Range(GlobalMovementPolicy.{field}Min, GlobalMovementPolicy.{field}Max)]" in config, name + ": missing or inconsistent " + field)
-    require(all(t in config for t in ("public bool SyncGlobalMovement", "public float GlobalMovementAdjustment", "public bool ScaleGlobalMovement", "public float GlobalMovementScale", "[Range(GlobalMovementPolicy.Min, GlobalMovementPolicy.Max)]", "[Range(0f, 200f)]", "[Increment(1f)]", "[DefaultValue(100f)]", "[OnDeserializing]", "[OnDeserialized]")), name + ": global control and lifecycle contract")
+    require(all(t in config for t in ("public bool SyncGlobalMovement", "public float GlobalMovementAdjustment", "public bool ScaleGlobalMovement", "public float GlobalMovementScale", "[Range(GlobalMovementPolicy.Min, GlobalMovementPolicy.Max)]", "[Range(0f, 200f)]", "[Increment(1f)]", "[DefaultValue(100f)]", "public MovementProfileId EditingProfile", " : MovementProfileConfig")), name + ": global control and lifecycle contract")
     require(not re.search(r"public (?:bool|float|MovementSpeedControlMode) \w+(?:\s*=\s*[^;]+)?;", config), name + ": avoid field/property order drift")
 def keys(lang):
     data = read("Localization/Config/" + lang + "_Mods.MovementSpeedLimiter.hjson")
@@ -331,7 +335,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "d1cbed59c43b61cdac81bd1107d480084b021ab1", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "c6af41948b7f9753af71760b33c7e1d96107f111", "Canonical publication contract")
 errors.extend(audit_publication(root, "MovementSpeedLimiter"))
 for error in errors:
     print("ERROR:", error)

@@ -29,6 +29,18 @@ Configs: {
 				'''
 		}
 
+		EditingProfile: {
+			Label: 编辑预设
+			Tooltip:
+				'''
+				选择要修改的预设，下方的数值会随之切换。
+				每个角色只带一个超级动能回收器，就能启用对应预设。
+				没带或带了多个时，使用默认预设。
+				[c/E3C989:原生配置页恢复默认值会重置全部五套预设。]
+				LMC 恢复默认值只重置当前编辑的预设及页面上的通用设置。
+				'''
+		}
+
 		SyncGlobalMovement: {
 			Label: 启用全局同步
 			Tooltip:
@@ -434,8 +446,20 @@ Configs: {
 			Tooltip:
 				'''
 				默认使用服务端统一控制模式。
-				此模式下，服务端为所有玩家应用相同调整量。
+				所有玩家共用服务端的五套预设，各自用回收器切换。
 				本地独立控制模式使用各玩家自己的本地设置。
+				'''
+		}
+
+		EditingProfile: {
+			Label: 编辑预设
+			Tooltip:
+				'''
+				选择要修改的预设，下方的数值会随之切换。
+				每个角色只带一个超级动能回收器，就能启用对应预设。
+				没带或带了多个时，使用默认预设。
+				[c/E3C989:原生配置页恢复默认值会重置全部五套预设。]
+				LMC 恢复默认值只重置当前编辑的预设及页面上的通用设置。
 				'''
 		}
 
@@ -787,10 +811,39 @@ Configs: {
 		}
 	}
 
+	MovementProfileId: {
+		Default: {
+			Label: 默认预设
+			Tooltip: ""
+		}
+
+		Profile2: {
+			Label: 预设 2
+			Tooltip: ""
+		}
+
+		Profile3: {
+			Label: 预设 3
+			Tooltip: ""
+		}
+
+		Profile4: {
+			Label: 预设 4
+			Tooltip: ""
+		}
+
+		Profile5: {
+			Label: 预设 5
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+
 	MovementSpeedControlMode: {
 		Server: {
 			Label: 服务端统一控制
-			Tooltip: 房主或服务器为所有玩家应用相同的运动属性调整量。
+			Tooltip: 所有玩家共用服务端的五套预设，各自用回收器切换。
 		}
 
 		Local: {
@@ -799,6 +852,43 @@ Configs: {
 		}
 
 		Tooltip: ""
+	}
+}
+
+Recycler: {
+	Active: 当前生效：[c/6ED7B4:{0}]
+	Conflict: "[c/E3C989:带了多个回收器]，当前使用{0}"
+}
+
+Items: {
+	SuperKineticRecycler: {
+		DisplayName: 超级动能回收器 - 默认
+		Tooltip:
+			'''
+			放在背包、虚空袋、饰品栏或时装饰品栏即可生效
+			只带一个时启用对应预设，带多个时使用默认预设
+			[c/E3C989:徒手即可换成其他预设的回收器]
+			'''
+	}
+
+	SuperKineticRecycler2: {
+		DisplayName: 超级动能回收器 - 预设 2
+		Tooltip: "{$Mods.MovementSpeedLimiter.Items.SuperKineticRecycler.Tooltip}"
+	}
+
+	SuperKineticRecycler3: {
+		DisplayName: 超级动能回收器 - 预设 3
+		Tooltip: "{$Mods.MovementSpeedLimiter.Items.SuperKineticRecycler.Tooltip}"
+	}
+
+	SuperKineticRecycler4: {
+		DisplayName: 超级动能回收器 - 预设 4
+		Tooltip: "{$Mods.MovementSpeedLimiter.Items.SuperKineticRecycler.Tooltip}"
+	}
+
+	SuperKineticRecycler5: {
+		DisplayName: 超级动能回收器 - 预设 5
+		Tooltip: "{$Mods.MovementSpeedLimiter.Items.SuperKineticRecycler.Tooltip}"
 	}
 }
 
@@ -850,10 +940,7 @@ Statistics: {
 	MaxCanAscend: 最大可上升阈值倍率
 	MaxAscent: 最大上升倍率
 	ConstantAscend: 恒定上升参数
-	WingTip:
-		'''
-		翅膀生效时记录的数值，其他模组仍可能调整。
-		'''
+	WingTip: 翅膀生效时记录的数值，其他模组仍可能调整。
 	SyncGlobalMovement: 全局同步调整
 	GlobalMovementAdjustment: 全局运动属性调整量
 	ScaleGlobalMovement: 整体倍率缩放

@@ -47,3 +47,17 @@ Global sync writes the six base values. Scaling rounds the effective adjustments
 The payload is 49 bytes including message ID `2`. Six little-endian `Single` values follow in `MovementAdjustments.Write` order, then 24 signed bytes in [ActionAdjustments.Write](../Common/ActionAdjustments.cs) order. Each byte encodes tenths from -20 to 20 inclusive. The server identifies the sender by `whoAmI` and caches the values even in shared mode. Only Local mode uses them for gameplay.
 
 含消息编号 `2` 共 49 字节。前六项按 `MovementAdjustments.Write` 的顺序写入小端单精度浮点数，随后按 `ActionAdjustments.Write` 的顺序写入 24 个有符号字节，取值 -20 到 20，读取时除以 10。服务端根据 `whoAmI` 识别发送者。统一控制时也会缓存本地设置，切到本地独立控制后才生效。
+
+## v5.0.0 presets / 预设
+
+Each scope has its own five presets. The original 34 public controls read and write the preset selected by `EditingProfile` (0-4). The runtime chooses a preset per player from the current physical slots. The 81 row IDs and order are unchanged. The localized mode value now includes the active preset. Consumers should display that value directly.
+
+The v4 flat JSON fields still store Default, independently of the editor. `Profile2` through `Profile5` hold the other four sets of values. A missing preset has zero adjustments and a 100% scale. Use tML's populated clone and SaveChanges for edits. A full native page reset clears all five presets in that scope.
+
+The server computes each player's choice from synchronized inventory, Void Vault and active equipment. Message ID `3` is server to peers only, with a one-byte player slot and a one-byte preset index. It initializes late joiners and updates peers when the selected index changes. Message ID `2` still carries only the active Local values. A change to those values triggers a send, including a change caused by moving a recycler. The server ignores client-provided adjustment values in Shared mode.
+
+本地和服务端各有五套预设。原有的 34 个公开设置读写 `EditingProfile` 指向的预设（0 到 4）。角色实际生效的预设取决于物品所在的栏位。81 项统计的 ID 和顺序保持不变，模式一栏会附带当前预设名，直接显示本地化文本即可。
+
+原有 JSON 字段始终保存默认预设，另四套分别存入 `Profile2` 到 `Profile5`。预设缺失时，各项调整量为 0，全局倍率为 100%。修改时使用 tML 的配置副本和 SaveChanges。原生配置整页重置会清空这一页的五套预设。
+
+服务端根据同步后的背包、虚空袋和当前装备判断每个角色的预设。消息 `3` 由服务端发给其他客户端，在中途加入或切换预设时同步玩家编号和预设编号，各占一个字节。消息 `2` 仍只传当前本地预设的有效数值，包括移动回收器导致的数值变化。服务端统一控制时，角色使用服务端预设中的数值。

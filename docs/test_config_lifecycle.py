@@ -38,6 +38,7 @@ with tempfile.TemporaryDirectory(prefix="msl_config_lifecycle_") as directory:
         '<ItemGroup><Reference Include="Newtonsoft.Json"><HintPath>'
         + escape(str(dll)) + '</HintPath></Reference></ItemGroup></Project>\n', encoding="utf-8")
     for source, target in (
+        ("Common/MovementProfile.cs", "MovementProfile.cs"),
         ("Common/MovementSpeedClientConfig.cs", "MovementSpeedClientConfig.cs"),
         ("Common/MovementSpeedServerConfig.cs", "MovementSpeedServerConfig.cs"),
         ("Common/ActionAdjustments.cs", "ActionAdjustments.cs"),

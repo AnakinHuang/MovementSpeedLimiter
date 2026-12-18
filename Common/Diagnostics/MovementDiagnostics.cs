@@ -8,6 +8,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using MovementSpeedLimiter.Players;
+using MovementSpeedLimiter.Common.Items;
 using MovementSpeedLimiter.Common.UI;
 
 namespace MovementSpeedLimiter.Common.Diagnostics;
@@ -20,6 +21,7 @@ internal sealed class MovementDiagnostics : ModSystem
     {
         internal bool Valid, JumpValid, HorizontalValid, VerticalValid;
         internal MovementSpeedControlMode Mode;
+        internal MovementProfileId Profile;
         internal MovementAdjustments Adjustments;
         internal bool SyncGlobalMovement, ScaleGlobalMovement;
         internal float GlobalMovementAdjustment, GlobalMovementScale;
@@ -118,23 +120,17 @@ internal sealed class MovementDiagnostics : ModSystem
         building.Valid = true;
         building.Mode = ModContent.GetInstance<MovementSpeedServerConfig>().ControlMode == MovementSpeedControlMode.Local
             ? MovementSpeedControlMode.Local : MovementSpeedControlMode.Server;
-        if (building.Mode == MovementSpeedControlMode.Local)
-        {
-            var config = ModContent.GetInstance<MovementSpeedClientConfig>();
-            building.SyncGlobalMovement = config.SyncGlobalMovement;
-            building.ScaleGlobalMovement = config.ScaleGlobalMovement;
-            building.GlobalMovementAdjustment = config.GlobalMovementAdjustment;
-            building.GlobalMovementScale = config.GlobalMovementScale;
-        }
-        else
-        {
-            var config = ModContent.GetInstance<MovementSpeedServerConfig>();
-            building.SyncGlobalMovement = config.SyncGlobalMovement;
-            building.ScaleGlobalMovement = config.ScaleGlobalMovement;
-            building.GlobalMovementAdjustment = config.GlobalMovementAdjustment;
-            building.GlobalMovementScale = config.GlobalMovementScale;
-        }
-        building.Adjustments = p.GetModPlayer<MovementSpeedPlayer>().GetAdjustments();
+        var movement = p.GetModPlayer<MovementSpeedPlayer>();
+        building.Profile = movement.ActiveProfile;
+        MovementProfileConfig source = building.Mode == MovementSpeedControlMode.Local
+            ? ModContent.GetInstance<MovementSpeedClientConfig>()
+            : ModContent.GetInstance<MovementSpeedServerConfig>();
+        ref var config = ref source.Resolve(building.Profile);
+        building.SyncGlobalMovement = config.SyncGlobalMovement;
+        building.ScaleGlobalMovement = config.ScaleGlobalMovement;
+        building.GlobalMovementAdjustment = config.GlobalMovementAdjustment;
+        building.GlobalMovementScale = config.GlobalMovementScale;
+        building.Adjustments = movement.GetAdjustments();
         building.Speed = p.moveSpeed;
         building.MaxRun = p.maxRunSpeed;
         building.AccRun = p.accRunSpeed;
@@ -310,7 +306,7 @@ internal sealed class MovementDiagnostics : ModSystem
             return L("Unavailable");
         var s = latest;
         string Line(string key, string value) => "[c/E3C989:" + L(key) + ":] [c/6ED7B4:" + value + "]";
-        return Line("Mode", Mode(s.Mode)) + "\n" +
+        return Line("Mode", Mode(s.Mode) + " / " + KineticRecycler.ProfileName(s.Profile)) + "\n" +
             Line("MoveSpeed", Number(s.Speed * 100f, "0.0") + "%") + "\n" +
             Line("MaxRun", Number(s.MaxRun) + " px/t") + "\n" +
             Line("RunAcceleration", Number(s.Acceleration)) + "\n" +
@@ -332,7 +328,7 @@ internal sealed class MovementDiagnostics : ModSystem
         string Adjustment(float v, bool additive = false, bool wing = false) =>
             Number(v, "+0.0;-0.0;0.0") + (additive ? "" : " (×" + F(wing ? MovementAdjustments.WingFactor(v) : MovementAdjustments.Factor(v)) + ")");
 
-        Add("State", "Mode", Mode(s.Mode));
+        Add("State", "Mode", Mode(s.Mode) + " / " + KineticRecycler.ProfileName(s.Profile));
         Add("State", "Mounted", YesNo(s.Mounted));
         Add("State", "Wet", YesNo(s.Wet));
         Add("State", "Grappling", s.GrapplingValid ? YesNo(s.Grappling) : L("Unavailable"), state: StatisticsRows.Available(s.GrapplingValid));

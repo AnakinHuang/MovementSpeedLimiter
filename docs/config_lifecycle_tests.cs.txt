@@ -150,5 +150,62 @@ bool Reject(byte[] bytes) => !MovementAdjustments.TryRead(new BinaryReader(new M
 Check("reject v2",Reject(new byte[24]));
 Check("reject truncated or padded",Reject(new byte[47]) && Reject(new byte[49]));
 Check("reject invalid tenths", Enumerable.Range(24,24).All(i=>{var b=stream.ToArray(); b[i]=21;return Reject(b);}));
-if (passed != 89) throw new Exception($"Unexpected MSL policy cases: {passed}/89");
-Console.WriteLine($"MSL config and movement policy: {passed}/89 PASS");
+
+// Exercise the same public properties used by tML and LMC in both scopes.
+void Profiles<T>() where T : MovementProfileConfig, new()
+{
+    string label = typeof(T).Name + " presets: ";
+    var settings = new JsonSerializerSettings
+    {
+        DefaultValueHandling = DefaultValueHandling.IgnoreAndPopulate,
+        ObjectCreationHandling = ObjectCreationHandling.Replace
+    };
+    var editor = typeof(T).GetProperty("EditingProfile")!;
+    var properties = typeof(T).GetProperties().Where(p => p.PropertyType == typeof(float) &&
+        p.Name.EndsWith("Adjustment") && p.Name != "GlobalMovementAdjustment").ToArray();
+    Check(label+"all 30 exposed", properties.Length == 30);
+    void Select(T config, MovementProfileId id) => editor.SetValue(config,id);
+    string Save(T config) => JsonConvert.SerializeObject(config,settings);
+    T Read(string json) => JsonConvert.DeserializeObject<T>(json,settings)!;
+    const string legacy = "{\"SpeedAdjustment\":-0.9,\"FlightHeightAdjustment\":-6,\"WallAdjustment\":0.8,\"GlobalMovementScale\":57}";
+    T c = Read(legacy);
+    var old = MovementAdjustments.From(c);
+    Check(label+"imports v4", old.Speed == -.9f && old.FlightHeight == -6 && old.Actions.Wall == .8f);
+    foreach (var id in Enum.GetValues<MovementProfileId>().Skip(1))
+    {
+        Select(c,id);
+        Check(label+id+" starts neutral", MovementAdjustments.From(c,id).SameAs(default) &&
+            c.Resolve(id).GlobalMovementScale == 100 && !c.Resolve(id).ScaleGlobalMovement && !c.Resolve(id).SyncGlobalMovement);
+        foreach (var property in properties) property.SetValue(c,(int)id / 10f);
+    }
+    var saved = Save(c);
+    Check(label+"editor never changes active default", MovementAdjustments.From(c).SameAs(old) &&
+        (MovementProfileId)editor.GetValue(c)! == MovementProfileId.Profile5);
+    var loaded = Read(saved);
+    foreach (var id in Enum.GetValues<MovementProfileId>().Skip(1))
+    {
+        Select(loaded,id);
+        Check(label+id+" all sliders round trip", properties.All(p=>(float)p.GetValue(loaded)! == (int)id / 10f));
+    }
+    var pending = (T)c.Clone();
+    pending.Resolve(MovementProfileId.Profile2).SpeedAdjustment = -1f;
+    Check(label+"clone isolated", MovementAdjustments.From(c,MovementProfileId.Profile2).Speed == .1f);
+    JsonConvert.PopulateObject("{}",pending,settings);
+    Check(label+"LMC default target stays on viewed preset", (MovementProfileId)editor.GetValue(pending)! == MovementProfileId.Profile5);
+    Check(label+"native page reset", Enum.GetValues<MovementProfileId>().All(id =>
+        MovementAdjustments.From(pending,id).SameAs(default) && pending.Resolve(id).GlobalMovementScale == 100));
+    JsonConvert.PopulateObject(legacy,c,settings);
+    Check(label+"reload old file while editing 5", (MovementProfileId)editor.GetValue(c)! == MovementProfileId.Default &&
+        MovementAdjustments.From(c).SameAs(old) && MovementAdjustments.From(c,MovementProfileId.Profile5).SameAs(default));
+    c = Read("{\"EditingProfile\":1,\"Profile2\":{\"SyncGlobalMovement\":true,\"GlobalMovementAdjustment\":-1,\"GlobalMovementScale\":50,\"ScaleGlobalMovement\":true,\"RunLimitAdjustment\":2},\"SpeedAdjustment\":0.7}");
+    var second = MovementAdjustments.From(c,MovementProfileId.Profile2);
+    Check(label+"order independent / scoped sync", MovementAdjustments.From(c).Speed==.7f &&
+        Values(second).All(v=>v==-.5f) && second.Actions.RunLimit == 2);
+    c.Resolve(MovementProfileId.Profile4).GlobalMovementScale = 0;
+    Check(label+"all-zero struct preserved", Read(Save(c)).Resolve(MovementProfileId.Profile4).GlobalMovementScale == 0);
+    Check(label+"invalid editor falls back", (MovementProfileId)editor.GetValue(Read("{\"EditingProfile\":99}"))! == MovementProfileId.Default);
+}
+Profiles<MovementSpeedClientConfig>();
+Profiles<MovementSpeedServerConfig>();
+if (passed != 125) throw new Exception($"Unexpected MSL policy cases: {passed}/125");
+Console.WriteLine($"MSL config and movement policy: {passed}/125 PASS");

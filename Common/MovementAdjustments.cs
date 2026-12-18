@@ -35,15 +35,13 @@ internal readonly struct MovementAdjustments
         return Math.Clamp(MathF.Round(tenths, MidpointRounding.AwayFromZero) / 10f, min, max);
     }
 
-    internal static MovementAdjustments From(MovementSpeedClientConfig c) =>
-        new(c.EffectiveAdjustment(c.SpeedAdjustment, GlobalMovementPolicy.SpeedMin, GlobalMovementPolicy.SpeedMax),
-            c.EffectiveAdjustment(c.AccelerationAdjustment, GlobalMovementPolicy.AccelerationMin, GlobalMovementPolicy.AccelerationMax),
-            c.EffectiveAdjustment(c.JumpHeightAdjustment, GlobalMovementPolicy.JumpHeightMin, GlobalMovementPolicy.JumpHeightMax),
-            c.EffectiveAdjustment(c.JumpSpeedAdjustment, GlobalMovementPolicy.JumpSpeedMin, GlobalMovementPolicy.JumpSpeedMax),
-            c.EffectiveAdjustment(c.FlightHeightAdjustment, GlobalMovementPolicy.FlightHeightMin, GlobalMovementPolicy.FlightHeightMax),
-            c.EffectiveAdjustment(c.FlightSpeedAdjustment, GlobalMovementPolicy.FlightSpeedMin, GlobalMovementPolicy.FlightSpeedMax), c.Actions);
+    internal static MovementAdjustments From(MovementProfileConfig config, MovementProfileId id) =>
+        From(ref config.Resolve(id));
 
-    internal static MovementAdjustments From(MovementSpeedServerConfig c) =>
+    internal static MovementAdjustments From(MovementProfileConfig config) =>
+        From(config, MovementProfileId.Default);
+
+    internal static MovementAdjustments From(ref MovementProfile c) =>
         new(c.EffectiveAdjustment(c.SpeedAdjustment, GlobalMovementPolicy.SpeedMin, GlobalMovementPolicy.SpeedMax),
             c.EffectiveAdjustment(c.AccelerationAdjustment, GlobalMovementPolicy.AccelerationMin, GlobalMovementPolicy.AccelerationMax),
             c.EffectiveAdjustment(c.JumpHeightAdjustment, GlobalMovementPolicy.JumpHeightMin, GlobalMovementPolicy.JumpHeightMax),

@@ -21,7 +21,8 @@ namespace Terraria.ModLoader.Config
         public abstract ConfigScope Mode { get; }
         public virtual void OnChanged() {}
         public virtual bool AcceptClientChanges(ModConfig pending, int who, ref Terraria.Localization.NetworkText message) => true;
-        public ModConfig TestClone() => (ModConfig)MemberwiseClone();
+        public virtual ModConfig Clone() => (ModConfig)MemberwiseClone();
+        public ModConfig TestClone() => Clone();
     }
     public sealed class BackgroundColorAttribute : Attribute { public BackgroundColorAttribute(int r,int g,int b,int a) {} }
     public sealed class SliderColorAttribute : Attribute { public SliderColorAttribute(int r,int g,int b) {} }

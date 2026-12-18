@@ -5,6 +5,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using MovementSpeedLimiter.Common;
 using MovementSpeedLimiter.Common.Diagnostics;
+using MovementSpeedLimiter.Common.Items;
 
 namespace MovementSpeedLimiter.Players;
 
@@ -15,33 +16,65 @@ public class MovementSpeedPlayer : ModPlayer
 
     internal void SetLocalAdjustments(MovementAdjustments settings) => localSettings = settings;
 
-    public override void Initialize() => localSettings = default;
-    public override void PlayerDisconnect() => localSettings = default;
+    internal MovementProfileId ActiveProfile { get; private set; }
+
+    internal void SetRemoteProfile(MovementProfileId id) => ActiveProfile = id;
+
+    public override void Initialize()
+    {
+        ActiveProfile = MovementProfileId.Default;
+        localSettings = default;
+        zeroWingTime = false;
+    }
+
+    public override void PlayerDisconnect() => Initialize();
 
     public override void OnEnterWorld()
     {
+        ActiveProfile = RecyclerSelection.Find(Player).Id;
         MovementSpeedLimiterMod.SendLocalSettings(force: true);
+    }
+
+    // Scan once before equipment effects. tML syncs the physical slots to the
+    // server. Peers joining later may not have the contents of a player's vault.
+    public override void PreUpdate()
+    {
+        if (Main.netMode == NetmodeID.MultiplayerClient && Player.whoAmI != Main.myPlayer)
+            return;
+        MovementProfileId next = RecyclerSelection.Find(Player).Id;
+        if (next == ActiveProfile) return;
+        ActiveProfile = next;
+        if (Main.netMode == NetmodeID.Server)
+            MovementSpeedLimiterMod.SendProfile(Player.whoAmI, next, -1);
+        else if (Main.netMode == NetmodeID.MultiplayerClient)
+            MovementSpeedLimiterMod.SendLocalSettings();
+    }
+
+    public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
+    {
+        if (Main.netMode == NetmodeID.Server && toWho != Player.whoAmI)
+            MovementSpeedLimiterMod.SendProfile(Player.whoAmI, RecyclerSelection.Find(Player).Id, toWho);
     }
 
     internal MovementAdjustments GetAdjustments()
     {
         MovementSpeedServerConfig server = ModContent.GetInstance<MovementSpeedServerConfig>();
         if (server.ControlMode != MovementSpeedControlMode.Local)
-            return MovementAdjustments.From(server);
+            return MovementAdjustments.From(server, ActiveProfile);
 
         if (Main.netMode == NetmodeID.Server)
         {
             // Preserve the v1 host path; remote player settings are received by packet.
             if (Main.myPlayer >= 0 && Main.myPlayer < Main.maxPlayers &&
                 Player.whoAmI == Main.myPlayer)
-                return MovementAdjustments.From(ModContent.GetInstance<MovementSpeedClientConfig>());
+                return MovementAdjustments.From(ModContent.GetInstance<MovementSpeedClientConfig>(), ActiveProfile);
             return localSettings;
         }
 
         if (Main.netMode == NetmodeID.MultiplayerClient && Player.whoAmI != Main.myPlayer)
             return default;
 
-        return MovementAdjustments.From(ModContent.GetInstance<MovementSpeedClientConfig>());
+        return MovementAdjustments.From(ModContent.GetInstance<MovementSpeedClientConfig>(), ActiveProfile);
     }
 
     public override void PostUpdateEquips()

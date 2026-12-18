@@ -9,7 +9,7 @@
 **你的速度，由你掌控。**  
 *Sometimes, faster isn't better.*
 
-![Source version](https://img.shields.io/badge/version-v4.4.0-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v5.0.0-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
 
@@ -30,15 +30,22 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 
 ### ✨ Features
 
+- **Five presets** - Keep your finely tuned endgame settings in Default. Each of the other four presets starts at vanilla speed. Every preset has its own 30 adjustments, global sync and scaling.
 - **Six basic settings** - Adjust movement speed, acceleration, jump height, jump speed, wing duration and flight speed. Use the sliders, enter a value or fine-tune it with the buttons.
 - **Global controls** - Sync sets all six to the same value. Scaling changes the size of each adjustment while keeping your saved values. Both are off by default. The scale starts at 100% and ranges from 0 to 200% in 1% steps.
 - **24 independent settings** - Adjust sprint speed, braking, gravity, fall speed, wings, rocket boots, swimming, hooks, attack speed, mining and building. Each starts at 0. Global sync and scaling leave these settings alone.
-- **Multiplayer** - Server (Shared) gives everyone the same settings by default. Switch to Local (Individual) to let each player choose. Only the host can change server settings by default.
+- **Multiplayer** - Server (Shared) lets each character pick from the server's five presets. Local (Individual) uses each player's own presets. Only the host can change server settings by default.
 - **Live stats** - Right-click the Status Buff to see 81 stats covering movement, survival, class bonuses, summoning and utility. The Status Buff is on by default. You can bind both stats shortcuts in Controls.
 - **Optional integrations** - Use [Live Mod Config (LMC)](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) to change settings while playing and view read-only stats. [Summon & Buff Manager (SBM)](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157) can open the stats panel from the Status Buff.
 - **Other options** - Move the stats window, read tooltips in either language or turn on the welcome guide. Local debug logging is off by default.
 
 ### 🎮 Getting started
+
+**Starting a new character?** Craft a Super Kinetic Recycler - Preset 2 by hand with 10 Stone Blocks. Leave it in your inventory for vanilla speed. You can craft any recycler into any of the other four, one for one.
+
+MSL counts recyclers in your inventory, Void Vault (even when closed), accessory slots and vanity accessory slots. Exactly one activates its preset. With none or more than one, even duplicates, you get Default. Keep spares in a chest or Piggy Bank.
+
+Use **Edit preset** to choose which settings to change. Check the Status Buff to see which preset is active. The native page reset clears all five presets on that page. Live Mod Config resets the visible controls, including the preset being edited.
 
 Open Mod Configuration -> Movement Speed Limiter -> Server Settings. Choose a mode, then open the matching settings page. If you keep overshooting, try -0.2 for Movement speed adjustment and save. This takes a 150% movement multiplier down to 130%. Set the adjustment back to 0 to undo it.
 
@@ -65,15 +72,22 @@ Use the same version on every client and the server. Mounts and modded flight ma
 
 ### ✨ 主要功能
 
+- **五套预设** - 毕业号调好的数值会保留在默认预设里。预设 2 到 5 从原速开始。每套都有独立的 30 项调整、全局同步和倍率。
 - **六项基础设置** - 移动速度、移动加速度、跳跃高度、跳跃速度、翅膀续航和飞行速度。可以拖动滑块、直接输入数值，也能用加减按钮微调。
 - **全局调整** - 全局同步会把这六项设成相同的值。全局倍率可以放大或缩小调整幅度，保留你填的原值。两个开关默认都关。倍率默认 100%，范围 0-200%，每次调 1%。
 - **24 项独立调整** - 跑鞋冲刺、减速、重力、下落、翅膀、火箭靴、水中移动、抓钩、攻速、挖掘和放置等都能单独调。默认都是 0，不受全局同步和倍率影响。
-- **联机设置** - 默认选「服务端统一控制」。切换到「本地独立控制」后，每个人都可以自己调。默认只有房主能改服务端设置。
+- **联机设置** - 默认选「服务端统一控制」，共用五套预设，每个角色可以各选一套。切到「本地独立控制」后，每位玩家用自己的五套预设。默认只有房主能改服务端设置。
 - **实时统计** - 右键状态 Buff 可以查看移动、生存、各职业战斗、召唤和实用属性等 81 项统计。状态 Buff 默认开启，两个统计快捷键可以在控制设置里绑定。
 - **可选联动** - 用[模组实时配置器（LMC）](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384)边玩边调、查看统计，或通过[召唤与Buff管理器（SBM）](https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157)打开统计面板。
 - **其他选项** - 统计窗口可以移动，悬停提示支持中英文，还可以打开欢迎指南。本地调试日志默认关闭。
 
 ### 🎮 使用方式
+
+**刚开新号，跑不动？** 用 10 个石块徒手做一个「超级动能回收器 - 预设 2」，放在背包里就能按原速跑。想换一档，直接拿手上这个合成另一个就行。
+
+背包、虚空袋、饰品栏和时装饰品栏里合计只有一个回收器时，对应的预设才会生效。虚空袋关着也算。没带或带了多个都会用默认预设，同款也算多个。备用的可以放在箱子或猪猪储蓄罐里。
+
+「编辑预设」决定你改哪一套，当前生效的是哪套可以看状态 Buff。原生配置页的「恢复默认值」会重置该页全部五套预设。LMC 只重置页面上的可见设置，预设数值只重置正在编辑的这一套。
 
 打开模组配置 -> 移动速度限制器 -> 服务端设置。选好模式，再到对应的设置页。想跑慢一点，可以先把「移动速度调整量」设为 -0.2，保存后试试手感。比如原来的移速倍率是 150%，这样就会降到 130%。调回 0 就能恢复。
 

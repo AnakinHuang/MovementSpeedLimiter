@@ -16,7 +16,8 @@ public sealed class MovementSpeedLimiterMod : Mod
     private enum PacketType : byte
     {
         // IDs 0 and 1 belong to the old packet formats.
-        SyncLocalSettingsV3 = 2
+        SyncLocalSettingsV3 = 2,
+        ActiveServerProfile = 3
     }
 
     public override void Load()
@@ -39,7 +40,8 @@ public sealed class MovementSpeedLimiterMod : Mod
             return;
 
         MovementAdjustments settings = MovementAdjustments.From(
-            ModContent.GetInstance<MovementSpeedClientConfig>());
+            ModContent.GetInstance<MovementSpeedClientConfig>(),
+            Main.LocalPlayer.GetModPlayer<MovementSpeedPlayer>().ActiveProfile);
         if (!force && lastSent is MovementAdjustments previous && previous.SameAs(settings))
             return;
         ModPacket packet = Instance.GetPacket();
@@ -74,23 +76,57 @@ public sealed class MovementSpeedLimiterMod : Mod
         return null;
     }
 
+    internal static void SendProfile(int owner, MovementProfileId id, int toWho)
+    {
+        if (owner < 0 || owner >= Main.maxPlayers) return;
+        ModPacket packet = Instance.GetPacket();
+        packet.Write((byte)PacketType.ActiveServerProfile);
+        packet.Write((byte)owner);
+        packet.Write((byte)id);
+        packet.Send(toWho, owner);
+    }
+
     public override void HandlePacket(BinaryReader reader, int whoAmI)
     {
-        if (Main.netMode != NetmodeID.Server ||
-            whoAmI < 0 || whoAmI >= Main.maxPlayers ||
-            reader.BaseStream.Length - reader.BaseStream.Position != 1 + MovementAdjustments.WireSize)
+        // tML passes a shared receive buffer. Its unused tail is not part of
+        // this message. Read the same envelope for 1- and 2-byte mod IDs.
+        Stream stream = reader.BaseStream;
+        int header = 3 + (ModNet.NetModCount < 256 ? 1 : 2);
+        long start = stream.Position;
+        if (!stream.CanSeek || start < header) return;
+        stream.Position = start - header;
+        int size = reader.ReadUInt16() - header;
+        int message = reader.ReadByte();
+        stream.Position = start;
+        if (message != MessageID.ModPacket || size < 1 || size > stream.Length - start)
             return;
 
-        if ((PacketType)reader.ReadByte() != PacketType.SyncLocalSettingsV3 ||
-            !MovementAdjustments.TryRead(reader, out MovementAdjustments settings))
-            return;
+        try
+        {
+            PacketType type = (PacketType)reader.ReadByte();
+            if (Main.netMode == NetmodeID.MultiplayerClient &&
+                type == PacketType.ActiveServerProfile && size == 3)
+            {
+                int owner = reader.ReadByte();
+                int index = reader.ReadByte();
+                if (owner < Main.maxPlayers && owner != Main.myPlayer && index <= (int)MovementProfileId.Profile5)
+                    Main.player[owner].GetModPlayer<MovementSpeedPlayer>().SetRemoteProfile((MovementProfileId)index);
+                return;
+            }
+            if (Main.netMode != NetmodeID.Server || type != PacketType.SyncLocalSettingsV3 ||
+                size != 1 + MovementAdjustments.WireSize || whoAmI < 0 || whoAmI >= Main.maxPlayers ||
+                Main.player[whoAmI] is not { active: true } player)
+                return;
 
-        Player player = Main.player[whoAmI];
-        if (player == null || !player.active)
-            return;
-
-        // Cache even in Server mode, so switching to Local is immediate.
-        // Sender identity comes from tML, never from the packet payload.
-        player.GetModPlayer<MovementSpeedPlayer>().SetLocalAdjustments(settings);
+            // Cache only the sender's Local values. Server mode always reads
+            // the server's own profile, even when both presets have equal values.
+            using var payload = new BinaryReader(new MemoryStream(reader.ReadBytes(MovementAdjustments.WireSize)));
+            if (MovementAdjustments.TryRead(payload, out MovementAdjustments settings))
+                player.GetModPlayer<MovementSpeedPlayer>().SetLocalAdjustments(settings);
+        }
+        finally
+        {
+            stream.Position = start + size;
+        }
     }
 }

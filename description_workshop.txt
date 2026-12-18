@@ -9,16 +9,17 @@ By the end of a playthrough with [url=https://steamcommunity.com/sharedfiles/fil
 
 [h2]✨ Features[/h2]
 [list]
+[*][b]New character barely moving?[/b] Your old settings stay in Default. Craft a Super Kinetic Recycler - Preset 2 with 10 Stone Blocks for vanilla speed. Recraft it to switch presets.
 [*][b]Tune how you move.[/b] Adjust movement speed, acceleration, jump height, jump speed, wing duration and flight speed. Drag a slider, type a number or use the buttons.
 [*][b]Adjust all six together.[/b] Sync gives them the same value. Scaling changes the strength of your adjustments from 0 to 200%. Both are off by default. Wing duration at -6.0 always gives you zero wing time.
-[*][b]Playing with friends?[/b] Server (Shared) gives everyone the same settings by default. Switch to Local (Individual) to let each player choose. Only the host can change server settings by default.
+[*][b]Playing with friends?[/b] Server (Shared) offers five presets. Local (Individual) uses your own. Only the host can change server settings by default.
 [*][b]Just want to mine faster?[/b] Leave your building speed alone. You get 24 independent sliders for mining, building, class attack speeds, whips, wings, hooks and more. +1 doubles the value and -1 halves it.
 [*][b]Check your stats.[/b] Right-click the Status Buff to see 81 stats covering movement, survival, combat, summoning and utility. It's on by default. Bind the two stats shortcuts in Controls.
 [*][b]Optional integrations[/b] - Change settings and view stats in [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config (LMC)[/url] or open the stats panel through [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager (SBM)[/url].
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Choose a mode in Server Settings. Try -0.2 for Movement speed adjustment and save. Set it back to 0 to undo it. Editing one of the six basic settings turns sync off. The 24 independent sliders ignore both global controls.
+Carry just one recycler across your inventory, Void Vault and accessory or vanity slots. Otherwise you get Default. Try -0.2 for Movement speed adjustment and save. Set it back to 0 to undo it. Editing one of the six basic settings turns sync off. The 24 independent sliders ignore both global controls.
 
 [h2]🛠️ Stability & Compatibility[/h2]
 Use the same version on every client and the server. Mounts and some modded items handle movement themselves. Summon speed changes how fast you cast. Minions keep their own attack timing. No other mods required.
@@ -35,16 +36,17 @@ Use the same version on every client and the server. Mounts and some modded item
 
 [h2]✨ 主要功能[/h2]
 [list]
+[*][b]换了新号跑不动？[/b]毕业号的设置留在默认预设里。新号用 10 个石块徒手做个「超级动能回收器 - 预设 2」，放背包里就能按原速跑。五种回收器可以互相转换。
 [*][b]跑、跳、飞分开调。[/b]移动速度、移动加速度、跳跃高度、跳跃速度、翅膀续航和飞行速度都能调。可以拖滑块、直接输入，也能用加减按钮微调。
 [*][b]六项也能一起调。[/b]全局同步会把六项设成相同的值。全局倍率可以调到 0-200%。两个开关默认都关。翅膀续航设为 -6.0 时，无论倍率多少，翅膀时间都为零。
-[*][b]和朋友联机时[/b]，默认选「服务端统一控制」。切换到「本地独立控制」后，每个人都可以自己调。默认只有房主能改服务端设置。
+[*][b]和朋友联机时[/b]，「服务端统一控制」共用五套预设，「本地独立控制」用自己的。默认只有房主能改服务端设置。
 [*][b]只想挖矿快点，盖房子还按原来的速度？[/b]单独调挖掘速度就行。各职业攻速、鞭速、翅膀、抓钩等也能分开调。一共 24 项，+1 翻倍，-1 减半。
 [*][b]想看看现在的属性？[/b]右键状态 Buff，就能查看移动、生存、各职业战斗、召唤和实用属性等 81 项统计。状态 Buff 默认开启，两个统计快捷键可以在控制设置里绑定。
 [*][b]可选联动[/b] - 用[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]模组实时配置器（LMC）[/url]边玩边调、查看统计，或通过[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]召唤与Buff管理器（SBM）[/url]打开统计面板。
 [/list]
 
 [h2]🎮 使用方式[/h2]
-先到服务端设置选好模式，再把「移动速度调整量」设为 -0.2，保存后试试手感。调回 0 就能恢复。单独改动六项基础设置中的任意一项会退出同步。其余 24 项不受全局同步和倍率影响。
+背包、虚空袋和两种饰品栏合计只带一个，没带或带多个就用默认预设。把「移动速度调整量」设为 -0.2，保存后试试手感。调回 0 就能恢复。单独改动六项基础设置中的任意一项会退出同步。其余 24 项不受全局同步和倍率影响。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
 联机时，服务端和所有玩家都要装相同版本。部分坐骑和模组装备有自己的移动方式。调快召唤施放速度能更快召出随从，随从自己的攻击频率不变。无需其他前置模组。
