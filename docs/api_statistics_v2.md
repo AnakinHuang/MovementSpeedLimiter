@@ -4,19 +4,23 @@ Call the provider on the game thread. Check `GetStatisticsApiVersionV2` before r
 
 在游戏主线程调用，先查询版本，再读取统计行。V2 在 V1 的五个字符串字段后追加 `ValueState`，原有 V1 调用仍然可用。字段上限、颜色和数据归属见开发规范第 6.4 节。
 
-## Catalog / 统计项 (MSL v4.4.0, LMC / OTC / SBM / EVS v4.3.1)
+## v5.0.0 catalog / 统计项
 
 | Provider / 模组 | Rows / 项数 | Provider ID / 内部名称 |
 | --- | ---: | --- |
 | MSL | 81 | `MovementSpeedLimiter` |
 | LMC | 24 | `LiveModConfig` |
-| OTC | 44 | `ProjectileEffectOpacity` |
+| OTC | 46 | `ProjectileEffectOpacity` |
 | SBM | 15 | `SummonBuffManager` |
 | EVS | 47 | `EquipmentVanitySwitch` |
 
-The listed catalogs total 211 entries. MSL appends [five IDs](player_statistics_catalog.md#v440) after the original 76. Match by ID and enumerate the returned rows. A provider can return an empty array when data is unavailable.
+The five catalogs contain 213 entries. Match rows by ID and read the array the provider returns. A provider without a sample may return an empty array.
 
-表中五个模组合计 211 项。MSL 保留前 76 项的顺序，在末尾追加 5 项。按 ID 读取实际返回的行，数据不可用时可能返回空数组。
+五个模组共 213 项。请按 ID 匹配实际返回的行。没有可用数据时，模组可能返回空数组。
+
+MSL keeps the [81 IDs from v4.4.0](player_statistics_catalog.md#v440) in order. The localized `State.Mode` value now includes the active preset.
+
+MSL 沿用 v4.4.0 的 81 个 ID 和原有顺序。`State.Mode` 的本地化显示值包含当前生效的预设名。
 
 ## Reading rows / 读取统计
 

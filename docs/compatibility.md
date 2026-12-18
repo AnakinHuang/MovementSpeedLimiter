@@ -22,22 +22,24 @@ I've tested all five AQoL mods with [Fargo's Souls](https://steamcommunity.com/s
 
 | Mod | What works together |
 | --- | --- |
-| [MSL](https://github.com/AnakinHuang/MovementSpeedLimiter) | Adjust movement, attack speed, mining and building. Use LMC to fine-tune settings or SBM to view stats. |
-| [LMC](https://github.com/AnakinHuang/LiveModConfig) | Search and change supported settings while you play. Star your favorites and view stats from mods that share them. |
-| [OTC](https://github.com/AnakinHuang/OpacityTransparencyController) | Fade supported projectiles, summons and gear. Adjust opacity in LMC or check your settings in SBM. |
-| [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) | Toggle each armor piece and its vanity counterpart separately. The buttons also work with functional vanity off. Tested with Wing Slot Extra and Shoe Slot. EVS skips bonuses it can tell Antisocial already applies. |
+| [MSL](https://github.com/AnakinHuang/MovementSpeedLimiter) | Switch between five presets for movement, attack speed, mining and building. Use LMC to fine-tune settings or SBM to view stats. |
+| [LMC](https://github.com/AnakinHuang/LiveModConfig) | Star a mod to pin its pages or star individual settings. Hide the list to give sliders more room. |
+| [OTC](https://github.com/AnakinHuang/OpacityTransparencyController) | Fade a custom list of projectiles together. Pick them in tModLoader's Mod Configuration, then adjust the slider in LMC. |
+| [EVS](https://github.com/AnakinHuang/EquipmentVanitySwitch) | Show or hide armor and vanity gear separately, even with vanity bonuses off. Add up to four armor columns or wear a Super Armor Pocket. EVS skips bonuses it can tell Antisocial already applies. |
 | [SBM](https://github.com/AnakinHuang/SummonBuffManager) | Choose which minions go first and group your buffs. SBM works with Quality of Terraria's Hide option. If you install FIFO Minions, it handles replacements when you use a summon staff. |
 
 LMC and OTC are client-only. MSL, EVS and SBM need matching versions on clients and server. Experimental settings retain their own warnings in the mod README.
 
 ### 🛠️ Specific integrations
 
+- **Which preset is active?** Check the Status Buff. MSL counts recyclers in your inventory, Void Vault (even when closed) and enabled accessory and vanity accessory slots on your current loadout. A spare in any of those slots brings you back to Default. Items inside AccBag, in other loadouts or on your cursor don't count.
+- **Editing in LMC** - Choose the preset to edit, then carry its recycler to try it. Resetting in LMC resets the visible controls for the selected preset. The native reset clears all five presets on that page.
 - **MSL and boots** - Use Sprint speed for running and Rocket boot boost time for jet bursts. If your boots switch to wing mode, use Wing duration. With wings equipped, leftover rocket time can extend your flight.
 - **MSL and combat** - Use Summon speed for casting and Whip speed for swings. Minions keep their own timing. Modded weapons that inherit throwing speed can use the throwing slider. Weapons with custom timers may ignore it.
 - **MSL and water** - Water settings apply while in ordinary water. Walking on the surface, honey, lava and Shimmer use different rules.
 
 - [Quality of Terraria](https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634): SBM supports the Hide option and automatic switching between the regular and equipment Buff pages.
-- [Wing Slot Extra](https://steamcommunity.com/sharedfiles/filedetails/?id=2597324266) and [Shoe Slot](https://github.com/stormytuna/ShoeSlot): EVS supports the tested equipment setups.
+- [Wing Slot Extra](https://steamcommunity.com/sharedfiles/filedetails/?id=2597324266) and [Shoe Slot](https://github.com/stormytuna/ShoeSlot). Both work with EVS visibility controls. With Wing Slot Extra 1.4.9, EVS may skip vanity accessory bonuses in Standard Mode. [See the EVS compatibility notes](https://github.com/AnakinHuang/EquipmentVanitySwitch/blob/main/docs/compatibility.md).
 - [Antisocial](https://steamcommunity.com/sharedfiles/filedetails/?id=2564872136): EVS avoids double-applying bonuses it can verify Antisocial already handles.
 - [FIFO Minions](https://github.com/tieeeeen1994/tModLoader-FIFO-Minions): SBM leaves staff replacement to it when installed.
 - Right-click the MSL, OTC or EVS Status Buff to see stats in SBM. Right-click LMC's to open its editor.
@@ -52,22 +54,24 @@ LMC and OTC are client-only. MSL, EVS and SBM need matching versions on clients 
 
 | 模组 | 目前支持的内容 |
 | --- | --- |
-| [MSL 移动速度限制器](https://github.com/AnakinHuang/MovementSpeedLimiter) | 跑、跳、飞、攻速、挖掘和放置速度都能调。可以用 LMC 边玩边调，用 SBM 查看统计。 |
-| [LMC 模组实时配置器](https://github.com/AnakinHuang/LiveModConfig) | 跨模组搜索设置，收藏常用选项，边玩边改。支持联动的模组还能在这里显示统计。 |
-| [OTC 透明度控制器](https://github.com/AnakinHuang/OpacityTransparencyController) | 把挡视线的弹幕、召唤物和装备调淡。可以用 LMC 调不透明度，用 SBM 查看设置。 |
-| [EVS 装备与时装切换器](https://github.com/AnakinHuang/EquipmentVanitySwitch) | 盔甲和对应的时装各有显示按钮。只想改外观，不用开时装栏功能化。已搭配翅膀栏和鞋靴栏测试。能确认由 Antisocial 提供的加成，EVS 会跳过。 |
+| [MSL 移动速度限制器](https://github.com/AnakinHuang/MovementSpeedLimiter) | 跑、跳、飞、攻速、挖掘和放置速度都能调，还能用回收器切换五套预设。可以用 LMC 边玩边调，用 SBM 查看统计。 |
+| [LMC 模组实时配置器](https://github.com/AnakinHuang/LiveModConfig) | 点模组旁的星标置顶整组配置页，也可以只收藏单项设置。窗口小时可以收起模组列表。 |
+| [OTC 透明度控制器](https://github.com/AnakinHuang/OpacityTransparencyController) | 在游戏自带的模组配置里把弹幕加入自定义列表，再用 LMC 的滑块一起调淡。 |
+| [EVS 装备与时装切换器](https://github.com/AnakinHuang/EquipmentVanitySwitch) | 盔甲和时装各有显示开关，只改外观就不用开时装栏功能化。还可以加最多四列盔甲栏，或戴上超级盔甲袋。能确认由 Antisocial 提供的加成，EVS 会跳过。 |
 | [SBM 召唤与Buff管理器](https://github.com/AnakinHuang/SummonBuffManager) | 选择先换掉哪只召唤物，给 Buff 分组。可以配合「更好的体验」的隐藏选项使用。装了 FIFO Minions 后，用召唤杖时由它决定换掉哪只。 |
 
 LMC 和 OTC 只需自己安装，MSL、EVS 和 SBM 联机时要和服务端装同一版本。实验性设置的说明见各模组介绍。
 
 ### 🛠️ 已有的适配
 
+- **怎么又回到默认预设了？** 先看状态 Buff，再检查背包、虚空袋和当前配装里可用的饰品栏、时装饰品栏。回收器只留一个，关着的虚空袋也算。放在 AccBag 里、其他配装上或拿在鼠标上的都不算。
+- **用 LMC 调预设** - 先选要编辑的预设，带上对应的回收器就能试手感。LMC 恢复默认值时会重置可见选项，预设只重置正在编辑的那套。原生配置整页重置会把这一页的五套预设一起还原。
 - **MSL 和鞋子** - 跑起来有多快，调「跑鞋冲刺速度」。能喷多久，调「火箭靴喷射时间」。鞋子切到翅膀模式后，调「翅膀续航」。同时装备翅膀时，剩余喷射时间还能转成飞行时间。
 - **MSL 和攻速** - 想更快召出随从就调「召唤施放速度」，想加快挥鞭就调「鞭子攻击速度」。随从自己的攻击频率不变。继承投掷攻速的模组武器可以用「投掷攻击速度」，自行计时的武器可能不受影响。
 - **MSL 和水中移动** - 水中设置只在角色浸入普通水时生效。水面行走、蜂蜜、熔岩和微光不在这个范围内。
 
 - [Quality of Terraria（更好的体验）](https://steamcommunity.com/sharedfiles/filedetails/?id=2797518634)：SBM 支持它的隐藏选项，并可在常规页和装备页之间自动切换。
-- [Wing Slot Extra（翅膀栏）](https://steamcommunity.com/sharedfiles/filedetails/?id=2597324266) 和 [Shoe Slot（鞋靴栏）](https://github.com/stormytuna/ShoeSlot)：EVS 已测试相应装备搭配。
+- [Wing Slot Extra（翅膀栏）](https://steamcommunity.com/sharedfiles/filedetails/?id=2597324266) 和 [Shoe Slot（鞋靴栏）](https://github.com/stormytuna/ShoeSlot) 均可配合 EVS 控制外观。安装翅膀栏 1.4.9 时，EVS 标准模式下的时装饰品加成可能不生效。详见 [EVS 兼容说明](https://github.com/AnakinHuang/EquipmentVanitySwitch/blob/main/docs/compatibility.md)。
 - [Antisocial](https://steamcommunity.com/sharedfiles/filedetails/?id=2564872136)：EVS 会避开已确认由它处理的加成，不重复计算。
 - [FIFO Minions](https://github.com/tieeeeen1994/tModLoader-FIFO-Minions)：安装后，用召唤杖时由它代替 SBM 决定先移除哪只召唤物。
 - 装了 SBM，右键 MSL、OTC 或 EVS 的状态 Buff 可以查看统计，右键 LMC 的状态 Buff 仍会打开实时配置。

@@ -30,7 +30,7 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 
 ### ✨ Features
 
-- **Five presets** - Keep your finely tuned endgame settings in Default. Each of the other four presets starts at vanilla speed. Every preset has its own 30 adjustments, global sync and scaling.
+- **Five presets** - Keep your finely tuned endgame settings in Default. Presets 2-5 start with every adjustment at zero. Every preset has its own 30 adjustments, global sync and scaling.
 - **Six basic settings** - Adjust movement speed, acceleration, jump height, jump speed, wing duration and flight speed. Use the sliders, enter a value or fine-tune it with the buttons.
 - **Global controls** - Sync sets all six to the same value. Scaling changes the size of each adjustment while keeping your saved values. Both are off by default. The scale starts at 100% and ranges from 0 to 200% in 1% steps.
 - **24 independent settings** - Adjust sprint speed, braking, gravity, fall speed, wings, rocket boots, swimming, hooks, attack speed, mining and building. Each starts at 0. Global sync and scaling leave these settings alone.
@@ -41,7 +41,7 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 
 ### 🎮 Getting started
 
-**Starting a new character?** Craft a Super Kinetic Recycler - Preset 2 by hand with 10 Stone Blocks. Leave it in your inventory for vanilla speed. You can craft any recycler into any of the other four, one for one.
+**Starting a new character?** Craft a Super Kinetic Recycler - Preset 2 by hand with 10 Stone Blocks. It works right from your inventory. You can turn it into any of the other four recyclers at no extra cost.
 
 MSL counts recyclers in your inventory, Void Vault (even when closed), accessory slots and vanity accessory slots. Exactly one activates its preset. With none or more than one, even duplicates, you get Default. Keep spares in a chest or Piggy Bank.
 
@@ -72,7 +72,7 @@ Use the same version on every client and the server. Mounts and modded flight ma
 
 ### ✨ 主要功能
 
-- **五套预设** - 毕业号调好的数值会保留在默认预设里。预设 2 到 5 从原速开始。每套都有独立的 30 项调整、全局同步和倍率。
+- **五套预设** - 毕业号调好的数值会保留在默认预设里。预设 2 到 5 的调整量初始都为 0。每套都有独立的 30 项调整、全局同步和倍率。
 - **六项基础设置** - 移动速度、移动加速度、跳跃高度、跳跃速度、翅膀续航和飞行速度。可以拖动滑块、直接输入数值，也能用加减按钮微调。
 - **全局调整** - 全局同步会把这六项设成相同的值。全局倍率可以放大或缩小调整幅度，保留你填的原值。两个开关默认都关。倍率默认 100%，范围 0-200%，每次调 1%。
 - **24 项独立调整** - 跑鞋冲刺、减速、重力、下落、翅膀、火箭靴、水中移动、抓钩、攻速、挖掘和放置等都能单独调。默认都是 0，不受全局同步和倍率影响。
@@ -83,7 +83,7 @@ Use the same version on every client and the server. Mounts and modded flight ma
 
 ### 🎮 使用方式
 
-**刚开新号，跑不动？** 用 10 个石块徒手做一个「超级动能回收器 - 预设 2」，放在背包里就能按原速跑。想换一档，直接拿手上这个合成另一个就行。
+**刚开新号，跑不动？** 用 10 个石块徒手做一个「超级动能回收器 - 预设 2」，放在背包里就能生效，不占饰品栏。想换一档，直接拿它合成另一个就行。
 
 背包、虚空袋、饰品栏和时装饰品栏里合计只有一个回收器时，对应的预设才会生效。虚空袋关着也算。没带或带了多个都会用默认预设，同款也算多个。备用的可以放在箱子或猪猪储蓄罐里。
 

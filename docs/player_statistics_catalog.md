@@ -1,8 +1,8 @@
 # MSL player statistics / 角色统计
 
-MSL v4.4.0 exposes 81 rows. The table below covers rows 36-72, after the original 35 movement rows. Rows 73-76 describe [global settings](api_public_v1.md). The [five additions](#v440) follow them. Match by ID and check availability.
+MSL v5.0.0 keeps the 81 rows introduced through v4.4.0. The table below covers rows 36-72, after the original 35 movement rows. Rows 73-76 describe [global settings](api_public_v1.md). The [five additions](#v440) follow them. Match by ID and check availability.
 
-v4.4.0 共 81 项。前 35 项是移动统计，下表列出第 36-72 项角色属性。第 73-76 项是全局设置，末尾追加 5 项。请按 ID 读取，区分数值为零和暂时不可用。
+v5.0.0 沿用 v4.4.0 的 81 项统计。前 35 项是移动统计，下表列出第 36-72 项角色属性。第 73-76 项是全局设置，末尾追加 5 项。请按 ID 读取，区分数值为零和暂时不可用。
 
 | Stable ID | English label | Source/meaning |
 | --- | --- | --- |

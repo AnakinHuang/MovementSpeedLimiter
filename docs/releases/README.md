@@ -1,6 +1,6 @@
 # Releases / 发行记录
 
-Release candidate / 候选版本: [v5.0.0](../../RELEASE_NOTES.md)
+[v5.0.0 Release Notes / 发行说明](../../RELEASE_NOTES.md)
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -21,4 +21,4 @@ Release candidate / 候选版本: [v5.0.0](../../RELEASE_NOTES.md)
 
 ## Repository About / 仓库简介
 
-Tune movement, attack speed, mining and building in Terraria. Choose shared or personal settings in multiplayer. / 装备照穿，跑、跳、飞、攻速、挖掘和放置速度自己调。联机可以统一设置，也能各自调整。
+Tune movement, attack speed, mining and building. Switch between five presets as you change characters. Choose shared or personal settings in multiplayer. / 装备照穿，跑、跳、飞、攻速、挖掘和放置速度自己调。换角色时可以切换预设，五套数值各自保留。联机可以统一设置，也能各自调整。

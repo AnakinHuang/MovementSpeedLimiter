@@ -9,7 +9,7 @@ By the end of a playthrough with [url=https://steamcommunity.com/sharedfiles/fil
 
 [h2]✨ Features[/h2]
 [list]
-[*][b]New character barely moving?[/b] Your old settings stay in Default. Craft a Super Kinetic Recycler - Preset 2 with 10 Stone Blocks for vanilla speed. Recraft it to switch presets.
+[*][b]New character barely moving?[/b] Your old settings stay in Default. Craft a Super Kinetic Recycler - Preset 2 with 10 Stone Blocks. Preset 2 starts with zero adjustments. Recraft it to switch.
 [*][b]Tune how you move.[/b] Adjust movement speed, acceleration, jump height, jump speed, wing duration and flight speed. Drag a slider, type a number or use the buttons.
 [*][b]Adjust all six together.[/b] Sync gives them the same value. Scaling changes the strength of your adjustments from 0 to 200%. Both are off by default. Wing duration at -6.0 always gives you zero wing time.
 [*][b]Playing with friends?[/b] Server (Shared) offers five presets. Local (Individual) uses your own. Only the host can change server settings by default.
@@ -36,7 +36,7 @@ Use the same version on every client and the server. Mounts and some modded item
 
 [h2]✨ 主要功能[/h2]
 [list]
-[*][b]换了新号跑不动？[/b]毕业号的设置留在默认预设里。新号用 10 个石块徒手做个「超级动能回收器 - 预设 2」，放背包里就能按原速跑。五种回收器可以互相转换。
+[*][b]换了新号跑不动？[/b]毕业号的设置留在默认预设里。新号用 10 个石块徒手做个「超级动能回收器 - 预设 2」，放背包里就行。这套预设的调整量初始都为 0。五种回收器可以互相转换。
 [*][b]跑、跳、飞分开调。[/b]移动速度、移动加速度、跳跃高度、跳跃速度、翅膀续航和飞行速度都能调。可以拖滑块、直接输入，也能用加减按钮微调。
 [*][b]六项也能一起调。[/b]全局同步会把六项设成相同的值。全局倍率可以调到 0-200%。两个开关默认都关。翅膀续航设为 -6.0 时，无论倍率多少，翅膀时间都为零。
 [*][b]和朋友联机时[/b]，「服务端统一控制」共用五套预设，「本地独立控制」用自己的。默认只有房主能改服务端设置。

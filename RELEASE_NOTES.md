@@ -20,9 +20,13 @@
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
-Starting fresh? Leave your endgame character as is. Craft the Preset 2 recycler on your new character for vanilla speeds. You can leave it in the Void Vault even with the bag closed. Store spare recyclers in a chest or Piggy Bank.
+Starting fresh? Keep your endgame settings in Default. Give your new character a Preset 2 recycler. It works even in a closed Void Vault. Store spares in a chest or Piggy Bank.
 
-开新号时，毕业号的设置不用动。新角色做一个预设 2 的回收器，放在背包里就能按原来的速度跑。放进虚空袋也行，袋子关着一样生效。备用的回收器记得放进箱子或猪猪储蓄罐。
+Check the Status Buff to see which preset is active. The server chooses whether everyone draws from the same five presets or uses their own. Resetting a whole page in the native settings resets all five presets on that page.
+
+开新号时，毕业号的设置不用动。给新角色做一个预设 2 的回收器，放背包或虚空袋里都行，袋子关着也生效。备用的可以放进箱子或猪猪储蓄罐。
+
+当前用的是哪套，看状态 Buff 就知道。联机时，大家共用五套预设还是各用各的，由服务端决定。在原生配置里整页恢复默认值，会把这一页的五套预设一起还原。
 
 ## 📦 Installation / 安装
 
