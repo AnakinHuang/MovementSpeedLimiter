@@ -1,4 +1,4 @@
-# Movement Speed Limiter v5.0.0 - Movement Presets
+# Movement Speed Limiter v5.0.1 - Movement Presets in Pictures
 
 **Your speed. Your control.**
 
@@ -6,17 +6,13 @@
 
 ## ✨ What's new
 
-- Save five presets for all 30 adjustments, including separate global sync and scaling settings. Your existing values carry over to Default. Presets 2-5 start with no adjustments.
-- Craft a Super Kinetic Recycler by hand with 10 Stone Blocks or any other recycler. Carry exactly one in your inventory, Void Vault, accessory slots or vanity accessory slots to use its preset. Otherwise, Default applies.
-- See the active preset in the stats window and on the Status Buff. In multiplayer, each character can use a different preset from the server's shared settings or the player's local settings.
-- Fixed a multiplayer issue that could prevent the server from receiving local adjustments.
+- Follow the new screenshots to check your movement stats, tune running and flight and switch presets with a Super Kinetic Recycler.
+- The guide explains which preset you are editing and which one is active. Movement calculations and saved presets are unchanged.
 
 ## 🇨🇳 中文更新日志
 
-- 30 项调整可以存成五套预设，每套都能单独设置全局同步和倍率。原来的设置保留在默认预设里，预设 2 到 5 的调整量初始都为 0。
-- 用 10 个石块或任意一个其他型号的回收器，徒手合成超级动能回收器。背包、虚空袋、饰品栏和时装饰品栏里合计只有一个时，使用它对应的预设。没带或带了多个就用默认预设。
-- 统计窗口和状态 Buff 都能看到当前生效的预设。联机时，每个角色都能从服务端共用的五套预设或自己的本地预设中切换。
-- 修复了联机时服务端有时收不到本地调整值的问题。
+- 跟着新图看看实时属性、怎么调跑跳飞，以及怎么用超级动能回收器切换预设。
+- 补充了编辑预设和当前生效预设的区别。移动计算和已保存的预设保持不变。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
@@ -27,6 +23,8 @@ Check the Status Buff to see which preset is active. The server chooses whether 
 开新号时，毕业号的设置不用动。给新角色做一个预设 2 的回收器，放背包或虚空袋里都行，袋子关着也生效。备用的可以放进箱子或猪猪储蓄罐。
 
 当前用的是哪套，看状态 Buff 就知道。联机时，大家共用五套预设还是各用各的，由服务端决定。在原生配置里整页恢复默认值，会把这一页的五套预设一起还原。
+
+[📸 In-game screenshots / 实机截图](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/screenshots/README.md)
 
 ## 📦 Installation / 安装
 

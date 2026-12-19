@@ -1,30 +1,17 @@
-# In-game screenshots / 实机截图
+# MSL v5 / In-game screenshots / 实机截图
 
-These images show the v2.0.1 release candidate. See the [README](../../README.md) for the current gallery. / 以下截图来自 v2.0.1 候选版，最新选图见首页。
+[Mod README / 模组首页](../../README.md#screenshots) / [Archive / 历史截图](v4/README.md)
 
-- [demo_en_1.png](demo_en_1.png)
-- [demo_zh_1.png](demo_zh_1.png)
-- [demo_en_2.png](demo_en_2.png)
-- [demo_zh_2.png](demo_zh_2.png)
-- [demo_en_3.png](demo_en_3.png)
-- [demo_zh_3.png](demo_zh_3.png)
-- [settings_local_en.png](settings_local_en.png)
-- [settings_local_zh.png](settings_local_zh.png)
-- [settings_server_en.png](settings_server_en.png)
-- [settings_server_zh.png](settings_server_zh.png)
+Open either language at the original crop size. Matching numbers share a Workshop image. / 点击语言链接查看原尺寸裁图。编号相同的画面在创意工坊合为一张。
 
-The ten images have distinct Git blob IDs. The correction to `demo_zh_2.png` preceded the language, content and visual checks at `41870b3` (27/27). The files have been preserved since that review.
+| # | In game / 实机画面 | English | 简体中文 |
+| --- | --- | --- | --- |
+| 01 | Live movement stats / 实时运动统计 | [EN](v5/screenshot_movement_stats_en.png) | [简中](v5/screenshot_movement_stats_zh.png) |
+| 02 | Running, jumping & flight / 跑、跳与飞行 | [EN](v5/screenshot_movement_en.png) | [简中](v5/screenshot_movement_zh.png) |
+| 03 | Super Kinetic Recycler / 超级动能回收器 | [EN](v5/screenshot_kinetic_recycler_en.png) | [简中](v5/screenshot_kinetic_recycler_zh.png) |
+| 04 | Five presets / 五套独立预设 | [EN](v5/screenshot_five_presets_en.png) | [简中](v5/screenshot_five_presets_zh.png) |
+| 05 | Braking, gravity & fall speed / 减速、重力与下落速度 | [EN](v5/screenshot_gravity_braking_en.png) | [简中](v5/screenshot_gravity_braking_zh.png) |
+| 06 | Shared or individual / 服务端统一或本地独立 | [EN](v5/screenshot_server_modes_en.png) | [简中](v5/screenshot_server_modes_zh.png) |
+| 07 | Alongside the Stat Meter / 与灾厄属性统计器对照 | [EN](v5/screenshot_calamity_stat_meter_en.png) | [简中](v5/screenshot_calamity_stat_meter_zh.png) |
 
-## Current gallery / 当前精选截图
-
-Each pair follows the README order, English first, then Simplified Chinese. Use the same order on the Workshop. / 每组先放英文，再放简体中文。创意工坊沿用首页的顺序。
-
-| Feature / 功能 | English | 简体中文 |
-| --- | --- | --- |
-| Status Buff and live movement statistics / 运动状态 Buff 与实时属性 | [EN](screenshot_status_buff_en.png) | [ZH](screenshot_status_buff_zh.png) |
-| Local movement adjustments / 本地移动属性精确调整 | [EN](screenshot_native_local_en.png) | [ZH](screenshot_native_local_zh.png) |
-| Server permissions, modes and global controls / 服务端权限及全局倍率 | [EN](screenshot_native_server_en.png) | [ZH](screenshot_native_server_zh.png) |
-
-Older screenshots may show Icon v2 or earlier setting names. The current artwork is Icon v3. Only the crop has changed in the latest captures. / 部分旧图仍使用 Icon v2 和旧版设置名，当前图标为 Icon v3。新增截图只做了裁切。
-
-[README gallery / 首页图册](../../README.md)
+The v5 images are crops of F12 captures. The earlier gallery includes Icon v2 and older settings. The current artwork uses Icon v3. / v5 截图由 F12 原图直接裁切。部分历史截图沿用 Icon v2 和早期设置名，当前图标为 Icon v3。

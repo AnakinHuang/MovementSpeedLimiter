@@ -5,7 +5,7 @@
 Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 
 [h2]💡 Why I Made This Mod[/h2]
-By the end of a playthrough with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], a tiny dodge can send you halfway across the arena. I wanted to keep my gear and slow down a little. MSL lets you adjust running, jumping and flight separately.
+A tap to dodge one shot sent me straight into the next. I wanted to keep my boots and still be able to take a small step. If you've played [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], you might know the feeling.
 
 [h2]✨ Features[/h2]
 [list]
@@ -19,10 +19,12 @@ By the end of a playthrough with [url=https://steamcommunity.com/sharedfiles/fil
 [/list]
 
 [h2]🎮 Getting Started[/h2]
-Carry just one recycler across your inventory, Void Vault and accessory or vanity slots. Otherwise you get Default. Try -0.2 for Movement speed adjustment and save. Set it back to 0 to undo it. Editing one of the six basic settings turns sync off. The 24 independent sliders ignore both global controls.
+Try -0.2 for Movement speed adjustment. A 150% multiplier becomes 130%. Set it back to 0 to undo it.
+
+[b]Wrong preset?[/b] Edit preset only chooses what you edit. Carry exactly one recycler across your inventory, Void Vault (even closed), accessory and vanity slots. Otherwise Default applies. Put spares in a chest. Editing one of the six basic settings turns sync off. The 24 independent sliders ignore both global controls.
 
 [h2]🛠️ Stability & Compatibility[/h2]
-Use the same version on every client and the server. Mounts and some modded items handle movement themselves. Summon speed changes how fast you cast. Minions keep their own attack timing. No other mods required.
+Install the same version on every client and the server. Mounts and some modded items handle movement themselves. Summon speed changes how fast you cast. Minions keep their own attack timing. No other mods required.
 
 [hr][/hr]
 [h1]🇨🇳 移动速度限制器[/h1]
@@ -32,7 +34,7 @@ Use the same version on every client and the server. Mounts and some modded item
 适用于泰拉瑞亚及 tModLoader 1.4.4 Stable，中英双语。
 
 [h2]💡 开发初衷[/h2]
-玩 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity（灾厄）[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium（瑟银）[/url] 时，到了后期只想挪一步躲个弹幕，一按方向键就冲出去老远。装备好不容易才凑齐，我只想跑慢一点。用 MSL 就能把速度调到自己顺手的程度。
+想挪一步躲弹幕，一按方向键就撞上了下一发。玩 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]和[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]瑟银[/url]到了后期，我还是想穿着那双跑鞋，只想让角色听话一点。
 
 [h2]✨ 主要功能[/h2]
 [list]
@@ -46,7 +48,9 @@ Use the same version on every client and the server. Mounts and some modded item
 [/list]
 
 [h2]🎮 使用方式[/h2]
-背包、虚空袋和两种饰品栏合计只带一个，没带或带多个就用默认预设。把「移动速度调整量」设为 -0.2，保存后试试手感。调回 0 就能恢复。单独改动六项基础设置中的任意一项会退出同步。其余 24 项不受全局同步和倍率影响。
+把「移动速度调整量」设为 -0.2，原本 150% 的移速倍率就会降到 130%。想恢复就调回 0。
+
+[b]怎么又回到默认预设了？[/b]「编辑预设」只选要改的那一套。背包、虚空袋、饰品栏和时装饰品栏合计只带一个回收器，虚空袋关着也算。没带或带了多个就用默认预设，备用的放箱子里。单独改动六项基础设置中的任意一项会退出同步。其余 24 项不受全局同步和倍率影响。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
 联机时，服务端和所有玩家都要装相同版本。部分坐骑和模组装备有自己的移动方式。调快召唤施放速度能更快召出随从，随从自己的攻击频率不变。无需其他前置模组。
@@ -54,11 +58,7 @@ Use the same version on every client and the server. Mounts and some modded item
 [hr][/hr]
 [h2]💬 Project Links / 项目链接[/h2]
 💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub / 源码[/url]
-📦 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/releases]Releases / 正式版本[/url]
-💬 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/issues]Issues / 问题反馈[/url]
-📋 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/CHANGELOG.md]Changelog / 更新日志[/url]
 🧩 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md]Artwork / 美术[/url]
-📜 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/LICENSE]MIT License / 开源协议[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
 🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 完整合集[/url]
@@ -67,9 +67,6 @@ Use the same version on every client and the server. Mounts and some modded item
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
 
-Each works on its own. / 都能单独使用。
+Thanks / 致谢 - [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url]
 
-Thanks to tModLoader and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url] for inspiration. / 感谢 tModLoader 社区及 DragonLens 带来的启发。
-
-[b]Made for players who want to enjoy Terraria at their own pace.[/b]
-[b]献给每一位希望按照自己的节奏享受泰拉瑞亚的玩家。[/b]
+[b]Your game. Your control. / 你的游戏，由你掌控。[/b]

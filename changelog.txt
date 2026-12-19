@@ -1,3 +1,16 @@
+v5.0.1 - Movement Presets in Pictures
+
+- Follow the new screenshots to check your movement stats, tune running and flight and switch presets with a Super Kinetic Recycler.
+- The guide explains which preset you are editing and which one is active. Movement calculations and saved presets are unchanged.
+
+v5.0.1 - 运动预设实机图解
+
+- 跟着新图看看实时属性、怎么调跑跳飞，以及怎么用超级动能回收器切换预设。
+- 补充了编辑预设和当前生效预设的区别。移动计算和已保存的预设保持不变。
+
+Compatibility / 模组兼容: https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md
+Artwork / 美术设计: https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md
+
 v5.0.0 - Movement Presets
 
 - Save five presets for all 30 adjustments, including separate global sync and scaling settings. Your existing values carry over to Default. Presets 2-5 start with no adjustments.

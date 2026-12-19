@@ -9,7 +9,7 @@
 **你的速度，由你掌控。**  
 *Sometimes, faster isn't better.*
 
-![Source version](https://img.shields.io/badge/version-v5.0.0-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v5.0.1-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
 
@@ -24,9 +24,9 @@
 
 ### 💡 Why I made this mod
 
-By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) or [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), a tiny dodge can send you halfway across the arena. I wanted to keep my gear and slow down a little.
+Late in a playthrough with [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735), [Calamity](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072) or [Thorium](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416), a tap to dodge one shot can send you straight into the next. I wanted to keep my boots and still be able to take a small step.
 
-[DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) gave me the idea for MSL. You can adjust running, jumping and flight separately or together. MSL changes Terraria's movement stats, so you can still pick up speed and there's no fixed speed cap.
+The Extra Speed control in [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) gave me the idea for MSL. MSL lets you tune the stats behind running, jumping and flight. You can still build up speed. There is no fixed cap.
 
 ### ✨ Features
 
@@ -40,6 +40,8 @@ By the end of a playthrough with [Fargo's Souls](https://steamcommunity.com/shar
 - **Other options** - Move the stats window, read tooltips in either language or turn on the welcome guide. Local debug logging is off by default.
 
 ### 🎮 Getting started
+
+**Try it in game** - Open the stats window, walk a few steps, then change one value at a time. Editing a preset and activating it are separate actions.
 
 **Starting a new character?** Craft a Super Kinetic Recycler - Preset 2 by hand with 10 Stone Blocks. It works right from your inventory. You can turn it into any of the other four recyclers at no extra cost.
 
@@ -66,9 +68,9 @@ Use the same version on every client and the server. Mounts and modded flight ma
 
 ### 💡 开发初衷
 
-玩 [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[Calamity（灾厄）](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)、[Thorium（瑟银）](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416) 时，到了后期只想挪一步躲个弹幕，一按方向键就冲出去老远。装备好不容易才凑齐，我只想跑慢一点。
+玩 [Fargo's Souls](https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735)、[灾厄](https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072)或[瑟银](https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416)到了后期，轻点一下方向键，躲开第一发弹幕，正好撞上第二发。我想留着跑鞋，也想让角色能挪一小步。
 
-受 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 启发，我做了 MSL。跑、跳、飞可以分开调，也能一起调。改的是角色的移动属性，最终移速没有硬性上限。
+最早我用 [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) 试着把移速往回调，后来就做了 MSL。跑、跳、飞可以分开调，改完依然能加速，最终速度没有硬上限。
 
 ### ✨ 主要功能
 
@@ -83,11 +85,13 @@ Use the same version on every client and the server. Mounts and modded flight ma
 
 ### 🎮 使用方式
 
+**先试一项** - 打开统计窗口，走几步，再改一个数值。想知道当前用的是哪套预设，看状态 Buff 就好。
+
 **刚开新号，跑不动？** 用 10 个石块徒手做一个「超级动能回收器 - 预设 2」，放在背包里就能生效，不占饰品栏。想换一档，直接拿它合成另一个就行。
 
 背包、虚空袋、饰品栏和时装饰品栏里合计只有一个回收器时，对应的预设才会生效。虚空袋关着也算。没带或带了多个都会用默认预设，同款也算多个。备用的可以放在箱子或猪猪储蓄罐里。
 
-「编辑预设」决定你改哪一套，当前生效的是哪套可以看状态 Buff。原生配置页的「恢复默认值」会重置该页全部五套预设。LMC 只重置页面上的可见设置，预设数值只重置正在编辑的这一套。
+「编辑预设」决定你改哪一套，当前生效的是哪套可以看状态 Buff。原生配置页的「恢复默认值」会重置该页全部五套预设。[LMC](https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384) 只重置页面上的可见设置，预设数值只重置正在编辑的这一套。
 
 打开模组配置 -> 移动速度限制器 -> 服务端设置。选好模式，再到对应的设置页。想跑慢一点，可以先把「移动速度调整量」设为 -0.2，保存后试试手感。比如原来的移速倍率是 150%，这样就会降到 130%。调回 0 就能恢复。
 
@@ -105,25 +109,37 @@ Use the same version on every client and the server. Mounts and modded flight ma
 
 ## 📸 Screenshots / 游戏截图
 
-> Screenshots span several versions. Some icons and setting names have changed. New screenshots have only been cropped. / 截图来自不同版本，部分旧图中的图标和设置名称与当前版本有出入。新增截图只做了裁切。
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v5/update/dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v5/update/light.svg">
+    <img src="docs/screenshots/v5/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v5.0.1">
+  </picture>
+</div>
 
-### Status Buff and live movement statistics / 运动状态 Buff 与实时属性
+Check your speed, adjust a few sliders, then carry a recycler to switch presets on the next character.
+
+先看看角色跑多快，再调跑、跳、飞。换号时带上对应的回收器，就能换一套手感。
+
+[**All v5 screenshots / 完整图册**](docs/screenshots/README.md) / [Earlier versions / 历史截图](docs/screenshots/v4/README.md)
+
+### Live movement stats / 实时运动统计
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_status_buff_en.png" width="420" alt="Status Buff and live movement statistics"> | <img src="docs/screenshots/screenshot_status_buff_zh.png" width="420" alt="运动状态 Buff 与实时属性"> |
+| <img src="docs/screenshots/v5/screenshot_movement_stats_en.png" width="420" alt="Live movement stats"> | <img src="docs/screenshots/v5/screenshot_movement_stats_zh.png" width="420" alt="实时运动统计"> |
 
-### Local movement adjustments / 本地移动属性精确调整
-
-| English | 简体中文 |
-| --- | --- |
-| <img src="docs/screenshots/screenshot_native_local_en.png" width="420" alt="Local movement adjustments"> | <img src="docs/screenshots/screenshot_native_local_zh.png" width="420" alt="本地移动属性精确调整"> |
-
-### Server permissions, modes and global controls / 服务端权限及全局倍率
+### Running, jumping & flight / 跑、跳与飞行
 
 | English | 简体中文 |
 | --- | --- |
-| <img src="docs/screenshots/screenshot_native_server_en.png" width="420" alt="Server permissions, modes and global controls"> | <img src="docs/screenshots/screenshot_native_server_zh.png" width="420" alt="服务端权限及全局倍率"> |
+| <img src="docs/screenshots/v5/screenshot_movement_en.png" width="420" alt="Running, jumping & flight"> | <img src="docs/screenshots/v5/screenshot_movement_zh.png" width="420" alt="跑、跳与飞行"> |
+
+### Super Kinetic Recycler / 超级动能回收器
+
+| English | 简体中文 |
+| --- | --- |
+| <img src="docs/screenshots/v5/screenshot_kinetic_recycler_en.png" width="420" alt="Super Kinetic Recycler"> | <img src="docs/screenshots/v5/screenshot_kinetic_recycler_zh.png" width="420" alt="超级动能回收器"> |
 
 ## 📦 Installation / 安装
 

@@ -2,7 +2,7 @@ Movement Speed Limiter
 Your speed. Your control.
 Sometimes, faster isn't better.
 
-Keep your gear and tune how you run, jump and fly. Adjust attack speed, mining and building separately. Save five presets. Carry one Super Kinetic Recycler to switch presets, or leave it at home to use Default. Right-click the Status Buff to see 81 stats.
+Keep your gear and tune how you run, jump and fly. Adjust attack speed, mining and building separately. Save five presets. Carry exactly one Super Kinetic Recycler to use its preset. With none or more than one, Default takes over. Right-click the Status Buff to see 81 stats.
 
 Use the same version on every client and the server. Only the host can change server settings by default. No other mods required. English and Simplified Chinese.
 
