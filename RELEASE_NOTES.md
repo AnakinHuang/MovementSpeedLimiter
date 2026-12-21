@@ -1,4 +1,4 @@
-# Movement Speed Limiter v5.0.1 - Movement Presets in Pictures
+# Movement Speed Limiter v5.0.2 - Movement Presets and Zenith Wings
 
 **Your speed. Your control.**
 
@@ -6,13 +6,13 @@
 
 ## ✨ What's new
 
-- Follow the new screenshots to check your movement stats, tune running and flight and switch presets with a Super Kinetic Recycler.
-- The guide explains which preset you are editing and which one is active. Movement calculations and saved presets are unchanged.
+- Open Project Zenith from the collection links. Try a flight preset with Zenith Wings, then hold Down and Jump to hover on a blade.
+- Your speed limits and saved presets stay the same. Project Zenith is optional.
 
 ## 🇨🇳 中文更新日志
 
-- 跟着新图看看实时属性、怎么调跑跳飞，以及怎么用超级动能回收器切换预设。
-- 补充了编辑预设和当前生效预设的区别。移动计算和已保存的预设保持不变。
+- 从合集链接打开天顶计划。穿上天顶之翼，试试自己的飞行预设，再同时按住下和跳跃御剑悬停。
+- 速度限制和已保存的预设保持不变，天顶计划可选装。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 
@@ -32,4 +32,4 @@ Check the Status Buff to see which preset is active. The server chooses whether 
 
 Install the same version on every client and the server through the Workshop or the released `.tmod`. No other mods are required. / 通过创意工坊或发行版 `.tmod` 安装，所有玩家和服务端都要用相同版本。无需其他前置模组。
 
-[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md)
+[🎮 Project Zenith / 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726) / [🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md)

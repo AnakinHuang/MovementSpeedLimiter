@@ -1,5 +1,17 @@
 # 📋 Changelog
 
+## 5.0.2 - Movement Presets and Zenith Wings
+
+- Open Project Zenith from the collection links. Try a flight preset with Zenith Wings, then hold Down and Jump to hover on a blade.
+- Your speed limits and saved presets stay the same. Project Zenith is optional.
+
+### 🇨🇳 中文更新日志
+
+- 从合集链接打开天顶计划。穿上天顶之翼，试试自己的飞行预设，再同时按住下和跳跃御剑悬停。
+- 速度限制和已保存的预设保持不变，天顶计划可选装。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md) / [🎮 Project Zenith / 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726)
+
 ## 5.0.1 - Movement Presets in Pictures
 
 - Follow the new screenshots to check your movement stats, tune running and flight and switch presets with a Super Kinetic Recycler.

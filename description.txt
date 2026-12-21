@@ -14,5 +14,10 @@ Use the same version on every client and the server. Only the host can change se
 
 联机时所有玩家和服务端都要装相同版本。默认只有房主能改服务端设置。无需其他前置模组，支持中英双语。
 
+Project Zenith / 天顶计划
+Try a flight preset with Zenith Wings from Project Zenith. Hold Down and Jump to hover.
+搭配天顶计划的天顶之翼试试飞行预设，同时按住下和跳跃即可御剑悬停。
+https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726
+
 Anakin's QoL Collection / Anakin的自制模组合集
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975

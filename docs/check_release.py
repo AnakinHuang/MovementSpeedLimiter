@@ -147,7 +147,7 @@ for collection_rel, collection_blob in {
 require(not (root / "assets/collection").exists() and not (root / "screenshots").exists(), "Collection/screenshot paths under docs")
 # Pin the gallery index, archive and both languages to the reviewed crops.
 require(hashlib.sha256((root / "docs/screenshots/manifest.json").read_bytes()).hexdigest() ==
-        "64b3072167639e53c8336876e5463ea45f4946685a3b661a7a8083de0401fea9", "Reviewed screenshot manifest")
+        "f777d5adab0e90f5124e2ad9f9eb85f5de078ac172793bcb44f280f66d4dc193", "Reviewed screenshot manifest")
 # Shared file naming; framework/culture/version exceptions are intentional.
 for path in (root / "docs").rglob("*"):
     if not path.is_file() or "__pycache__" in path.parts:
@@ -315,7 +315,7 @@ for rel, expected_blob in {
 require(not any((root / "docs").glob("assets_*")) and not (root / "docs/assests").exists(), "Canonical docs/assets paths")
 from publication_contract import audit_publication
 publication_raw = (root / "docs/publication_contract.py").read_bytes()
-require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "bf2950c9a9d8a89f8aee82e9b5fee786c597b09a", "Canonical publication contract")
+require(hashlib.sha1(b"blob " + str(len(publication_raw)).encode() + b"\0" + publication_raw).hexdigest() == "8669cd97eba78b44ba661fcae95836d95f88257d", "Canonical publication contract")
 errors.extend(audit_publication(root, "MovementSpeedLimiter"))
 for error in errors:
     print("ERROR:", error)

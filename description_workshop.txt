@@ -23,6 +23,8 @@ Try -0.2 for Movement speed adjustment. A 150% multiplier becomes 130%. Set it b
 
 [b]Wrong preset?[/b] Edit preset only chooses what you edit. Carry exactly one recycler across your inventory, Void Vault (even closed), accessory and vanity slots. Otherwise Default applies. Put spares in a chest. Editing one of the six basic settings turns sync off. The 24 independent sliders ignore both global controls.
 
+Try a flight preset with Zenith Wings from Project Zenith. Hold Down and Jump to hover.
+
 [h2]🛠️ Stability & Compatibility[/h2]
 Install the same version on every client and the server. Mounts and some modded items handle movement themselves. Summon speed changes how fast you cast. Minions keep their own attack timing. No other mods required.
 
@@ -52,6 +54,8 @@ Install the same version on every client and the server. Mounts and some modded 
 
 [b]怎么又回到默认预设了？[/b]「编辑预设」只选要改的那一套。背包、虚空袋、饰品栏和时装饰品栏合计只带一个回收器，虚空袋关着也算。没带或带了多个就用默认预设，备用的放箱子里。单独改动六项基础设置中的任意一项会退出同步。其余 24 项不受全局同步和倍率影响。
 
+搭配天顶计划的天顶之翼试试飞行预设，同时按住下和跳跃即可御剑悬停。
+
 [h2]🛠️ 稳定性与兼容性[/h2]
 联机时，服务端和所有玩家都要装相同版本。部分坐骑和模组装备有自己的移动方式。调快召唤施放速度能更快召出随从，随从自己的攻击频率不变。无需其他前置模组。
 
@@ -66,7 +70,7 @@ Install the same version on every client and the server. Mounts and some modded 
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850014669]Opacity & Transparency Controller 透明度控制器[/url] / 💻 [url=https://github.com/AnakinHuang/OpacityTransparencyController]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager 召唤与Buff管理器[/url] / 💻 [url=https://github.com/AnakinHuang/SummonBuffManager]GitHub[/url]
 🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854015368]Equipment & Vanity Switch 装备与时装切换器[/url] / 💻 [url=https://github.com/AnakinHuang/EquipmentVanitySwitch]GitHub[/url]
-💻 [url=https://github.com/AnakinHuang/ProjectZenith]Project Zenith 天顶计划[/url] / Optional gear / 可选毕业装备
+🎮 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726]Project Zenith 天顶计划[/url] / 💻 [url=https://github.com/AnakinHuang/ProjectZenith]GitHub[/url]
 
 Thanks / 致谢 - [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748]DragonLens[/url]
 
