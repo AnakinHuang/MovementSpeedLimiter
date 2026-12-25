@@ -2,7 +2,7 @@ Movement Speed Limiter
 Your speed. Your control.
 Sometimes, faster isn't better.
 
-Keep your gear and tune how you run, jump and fly. Adjust attack speed, mining and building separately. Save five presets. Carry exactly one Super Kinetic Recycler to use its preset. With none or more than one, Default takes over. Right-click the Status Buff to see 81 stats.
+Keep your gear and tune how you run, jump and fly. Adjust attack speed, mining and building separately. Save five presets. Carry exactly one Super Kinetic Recycler to use its preset. With none or more than one, Default takes over. Right-click the Status Buff to see 81 stats. Use casting speed for Thorium Healer and Bard attacks, and throwing speed for Thorium Thrower and Calamity Rogue. Overlapping attack speed changes are combined for supported all-class weapons.
 
 Use the same version on every client and the server. Only the host can change server settings by default. No other mods required. English and Simplified Chinese.
 
@@ -10,7 +10,7 @@ Use the same version on every client and the server. Only the host can change se
 你的速度，由你掌控。
 有时候，更快并不意味着更好。
 
-装备照穿，跑、跳、飞自己调。各职业攻速、挖掘和放置速度也能单独调。可以保存五套预设，随身带一个超级动能回收器就能切换。没带或带了多个就用默认预设。右键状态 Buff 查看 81 项统计。
+装备照穿，跑、跳、飞自己调。各职业攻速、挖掘和放置速度也能单独调。可以保存五套预设，随身带一个超级动能回收器就能切换。没带或带了多个就用默认预设。右键状态 Buff 查看 81 项统计。瑟银牧师和吟游诗人的攻击跟随魔法攻速，瑟银投手和灾厄盗贼跟随投掷攻速。已适配的全职业武器会合并多条攻速调整。
 
 联机时所有玩家和服务端都要装相同版本。默认只有房主能改服务端设置。无需其他前置模组，支持中英双语。
 

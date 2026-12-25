@@ -41,6 +41,7 @@ with tempfile.TemporaryDirectory(prefix="msl_config_lifecycle_") as directory:
         ("Common/MovementProfile.cs", "MovementProfile.cs"),
         ("Common/MovementSpeedClientConfig.cs", "MovementSpeedClientConfig.cs"),
         ("Common/MovementSpeedServerConfig.cs", "MovementSpeedServerConfig.cs"),
+        ("Common/SharedAttackRate.cs", "SharedAttackRate.cs"),
         ("Common/ActionAdjustments.cs", "ActionAdjustments.cs"),
         ("Common/MovementAdjustments.cs", "MovementAdjustments.cs"),
         ("Common/GlobalMovementPolicy.cs", "GlobalMovementPolicy.cs"),

@@ -9,7 +9,7 @@
 **你的速度，由你掌控。**  
 *Sometimes, faster isn't better.*
 
-![Source version](https://img.shields.io/badge/version-v5.0.2-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
+![Source version](https://img.shields.io/badge/version-v5.1.0-6ED7B4) ![tModLoader](https://img.shields.io/badge/tModLoader-1.4.4-blue) [![Code: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 
 <img src="icon_workshop.png" width="360" alt="Movement Speed Limiter artwork">
 
@@ -29,6 +29,8 @@ Late in a playthrough with [Fargo's Souls](https://steamcommunity.com/sharedfile
 The Extra Speed control in [DragonLens](https://steamcommunity.com/sharedfiles/filedetails/?id=2939737748) gave me the idea for MSL. MSL lets you tune the stats behind running, jumping and flight. You can still build up speed. There is no fixed cap.
 
 ### ✨ Features
+
+Use casting speed for Thorium Healer and Bard attacks, and throwing speed for Thorium Thrower and Calamity Rogue. Overlapping attack speed changes are combined for supported all-class weapons.
 
 - **Five presets** - Keep your finely tuned endgame settings in Default. Presets 2-5 start with every adjustment at zero. Every preset has its own 30 adjustments, global sync and scaling.
 - **Six basic settings** - Adjust movement speed, acceleration, jump height, jump speed, wing duration and flight speed. Use the sliders, enter a value or fine-tune it with the buttons.
@@ -74,6 +76,8 @@ Use the same version on every client and the server. Mounts and modded flight ma
 
 ### ✨ 主要功能
 
+瑟银牧师和吟游诗人的攻击跟随魔法攻速，瑟银投手和灾厄盗贼跟随投掷攻速。已适配的全职业武器会合并多条攻速调整。
+
 - **五套预设** - 毕业号调好的数值会保留在默认预设里。预设 2 到 5 的调整量初始都为 0。每套都有独立的 30 项调整、全局同步和倍率。
 - **六项基础设置** - 移动速度、移动加速度、跳跃高度、跳跃速度、翅膀续航和飞行速度。可以拖动滑块、直接输入数值，也能用加减按钮微调。
 - **全局调整** - 全局同步会把这六项设成相同的值。全局倍率可以放大或缩小调整幅度，保留你填的原值。两个开关默认都关。倍率默认 100%，范围 0-200%，每次调 1%。
@@ -113,9 +117,17 @@ Use the same version on every client and the server. Mounts and modded flight ma
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/v5/update/dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/v5/update/light.svg">
-    <img src="docs/screenshots/v5/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v5.0.2">
+    <img src="docs/screenshots/v5/update/light.svg" width="756" alt="HUGE UPDATE! / 重大更新！ v5.1.0">
   </picture>
 </div>
+
+### [v5.1.0 / All 4 views / 全部 4 组实机截图](docs/screenshots/v5_1/README.md)
+
+| Fine-tune movement | 微调移动参数 |
+| :---: | :---: |
+| <a href="docs/screenshots/v5_1/screenshot_sliders_en_01.png"><img src="docs/screenshots/v5_1/screenshot_sliders_en_01.png" width="420" alt="Fine-tune movement"></a> | <a href="docs/screenshots/v5_1/screenshot_sliders_zh_01.png"><img src="docs/screenshots/v5_1/screenshot_sliders_zh_01.png" width="420" alt="微调移动参数"></a> |
+
+### More examples / 更多示例
 
 Check your speed, adjust a few sliders, then carry a recycler to switch presets on the next character.
 

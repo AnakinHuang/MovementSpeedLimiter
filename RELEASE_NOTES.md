@@ -1,4 +1,4 @@
-# Movement Speed Limiter v5.0.2 - Movement Presets and Zenith Wings
+# Movement Speed Limiter v5.1.0 - Shared Attack Speed
 
 **Your speed. Your control.**
 
@@ -6,13 +6,15 @@
 
 ## ✨ What's new
 
-- Open Project Zenith from the collection links. Try a flight preset with Zenith Wings, then hold Down and Jump to hover on a blade.
-- Your speed limits and saved presets stay the same. Project Zenith is optional.
+- Calamity's All Class and supported The Stars Above classes now combine overlapping attack speed adjustments. Setting all six sliders to -2 keeps a positive rate. At +2, they give triple speed.
+- Thorium Healer and Bard attacks follow the magic slider. Healing tools keep their timing. Thorium Thrower and Calamity Rogue already follow throwing speed.
+- All five presets and the existing multiplayer settings carry over.
 
 ## 🇨🇳 中文更新日志
 
-- 从合集链接打开天顶计划。穿上天顶之翼，试试自己的飞行预设，再同时按住下和跳跃御剑悬停。
-- 速度限制和已保存的预设保持不变，天顶计划可选装。
+- 灾厄全职业和 The Stars Above 中同时继承多条攻速的适配职业，改为按权重合并调整。六条全设为 -2 时保留约三分之一攻速，全设为 +2 时为三倍。
+- 瑟银牧师与吟游诗人的攻击跟随魔法攻速，治疗工具保持原有节奏。瑟银投手与灾厄盗贼沿用投掷攻速。
+- 五套预设和联机控制方式保持原样。
 
 ## 🛠️ Stability & Compatibility / 稳定性与兼容性
 

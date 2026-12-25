@@ -13,6 +13,17 @@ public class MovementSpeedPlayer : ModPlayer
 {
     private MovementAdjustments localSettings;
     private bool zeroWingTime;
+    private float[] sharedRates;
+    private bool sharedReady;
+
+    public override void ResetEffects() => sharedReady = false;
+
+    internal float AdjustSharedRate(int index, float total)
+    {
+        if (!sharedReady || (uint)index >= (uint)sharedRates.Length) return total;
+        float adjusted = total + sharedRates[index];
+        return adjusted > 0f && float.IsFinite(adjusted) ? adjusted : total;
+    }
 
     internal void SetLocalAdjustments(MovementAdjustments settings) => localSettings = settings;
 
@@ -25,6 +36,8 @@ public class MovementSpeedPlayer : ModPlayer
         ActiveProfile = MovementProfileId.Default;
         localSettings = default;
         zeroWingTime = false;
+        sharedReady = false;
+        sharedRates = null;
     }
 
     public override void PlayerDisconnect() => Initialize();
@@ -139,6 +152,19 @@ public class MovementSpeedPlayer : ModPlayer
 
     private void ApplyAttackSpeeds(ActionAdjustments a)
     {
+        sharedReady = false;
+        if (a.Melee == 0 && a.Ranged == 0 && a.Magic == 0 && a.Summon == 0 &&
+            a.Whip == 0 && a.Throwing == 0) return;
+
+        var channels = SharedAttackSystem.Channels;
+        if (channels.Length > 0)
+        {
+            if (sharedRates == null || sharedRates.Length != channels.Length)
+                sharedRates = new float[channels.Length];
+            for (int i = 0; i < channels.Length; i++)
+                sharedRates[i] = Player.GetTotalAttackSpeed(channels[i].Class);
+        }
+
         // Keep equipment inheritance. Remove only our own melee/summon deltas
         // from whips before applying the independent whip adjustment.
         float melee = AdjustClass(DamageClass.Melee, a.Melee);
@@ -158,6 +184,14 @@ public class MovementSpeedPlayer : ModPlayer
             if (total < 0.1f && float.IsFinite(total))
                 Player.GetAttackSpeed(hybrid) += 0.1f - total;
         }
+
+        for (int i = 0; i < channels.Length; i++)
+        {
+            var channel = channels[i];
+            sharedRates[i] = SharedAttackRate.Offset(sharedRates[i], Player.GetTotalAttackSpeed(channel.Class),
+                SharedAttackRate.Multiplier(a, channel.Weights));
+        }
+        sharedReady = channels.Length != 0;
     }
 
     private float AdjustClass(DamageClass type, float adjustment)

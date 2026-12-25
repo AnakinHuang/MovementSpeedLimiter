@@ -1,6 +1,6 @@
 # Releases / 发行记录
 
-[v5.0.2 Release Notes / 发行说明](../../RELEASE_NOTES.md)
+[v5.1.0 Release Notes / 发行说明](../../RELEASE_NOTES.md)
 
 | Version | Title | Notes |
 | --- | --- | --- |
@@ -17,7 +17,8 @@
 | v4.4.0 | Movement Speed Limiter v4.4.0 - More Speed Controls | [Archived notes](v4.4.0.md) |
 | v5.0.0 | Movement Speed Limiter v5.0.0 - Movement Presets | [Archived notes](v5.0.0.md) |
 | v5.0.1 | Movement Speed Limiter v5.0.1 - Movement Presets in Pictures | [Archived notes](v5.0.1.md) |
-| v5.0.2 | Movement Speed Limiter v5.0.2 - Movement Presets and Zenith Wings | [Current notes](../../RELEASE_NOTES.md) |
+| v5.0.2 | Movement Speed Limiter v5.0.2 - Movement Presets and Zenith Wings | [Archived notes](v5.0.2.md) |
+| v5.1.0 | Movement Speed Limiter v5.1.0 - Shared Attack Speed | [Current notes](../../RELEASE_NOTES.md) |
 
 [Original v4.2.0 notes / v4.2.0 初版说明](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/0c79cb88110477ccd4b4916363652ff9d1e1ae20/RELEASE_NOTES.md)
 

@@ -207,5 +207,24 @@ void Profiles<T>() where T : MovementProfileConfig, new()
 }
 Profiles<MovementSpeedClientConfig>();
 Profiles<MovementSpeedServerConfig>();
-if (passed != 125) throw new Exception($"Unexpected MSL policy cases: {passed}/125");
-Console.WriteLine($"MSL config and movement policy: {passed}/125 PASS");
+var allWeights = new ActionAdjustments { Melee=1, Ranged=1, Summon=1, Whip=1, Magic=1, Throwing=1 };
+var song = new ActionAdjustments { Magic=1 };
+for (int tick=-20;tick<=20;tick++)
+{
+    float step=tick/10f, factor=MovementAdjustments.Factor(step);
+    var changes = new ActionAdjustments { Melee=step, Ranged=step, Summon=step, Whip=step, Magic=step, Throwing=step };
+    var lone = new ActionAdjustments { Throwing=step };
+    float applied=SharedAttackRate.Multiplier(changes,allWeights);
+    Check("shared bounded "+tick, applied>0 && Math.Abs(applied-factor)<.0001f);
+    Check("one slider "+tick, Math.Abs(SharedAttackRate.Multiplier(lone,allWeights)-factor)<.0001f);
+    Check("support independent "+tick, SharedAttackRate.Multiplier(lone,song)==1);
+    Check("support magic "+tick, Math.Abs(SharedAttackRate.Multiplier(changes,song)-factor)<.0001f);
+    Check("other gear "+tick, Math.Abs(-1.3f+SharedAttackRate.Offset(1.5f,-1.3f,applied)-1.5f*factor)<.0001f);
+}
+Check("mixed modifiers", Math.Abs(SharedAttackRate.Multiplier(new ActionAdjustments { Melee=1, Magic=-1 }, allWeights)-1.25f)<.0001f);
+Check("native partial share", Math.Abs(SharedAttackRate.Multiplier(new ActionAdjustments { Melee=1 }, new ActionAdjustments { Melee=.7f })-1.7f)<.0001f);
+Check("unknown original", SharedAttackRate.Offset(float.NaN, 1, 1)==0);
+Check("invalid inherited", SharedAttackRate.Offset(1, float.PositiveInfinity, 1)==0);
+Check("no rate", SharedAttackRate.Offset(0, .1f, 1)==0);
+if (passed != 335) throw new Exception($"Unexpected MSL policy cases: {passed}/335");
+Console.WriteLine($"MSL config and movement policy: {passed}/335 PASS");

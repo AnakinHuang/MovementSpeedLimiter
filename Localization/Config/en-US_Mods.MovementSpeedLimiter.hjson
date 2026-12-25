@@ -33,7 +33,7 @@ Configs: {
 			Label: Edit preset
 			Tooltip:
 				'''
-				Choose which preset to edit below.
+				Choose a preset to edit. Your equipped preset stays active.
 				Carry one Super Kinetic Recycler to use its preset.
 				With none or more than one, you use the default preset.
 				[c/E3C989:Resetting this page in tML clears all five presets.]
@@ -293,7 +293,8 @@ Configs: {
 			Label: Melee attack speed
 			Tooltip:
 				'''
-				Affects weapons that use melee speed bonuses.
+				Includes Calamity true melee attacks that use melee speed.
+				Weapons that ignore attack speed stay unchanged.
 				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
@@ -311,7 +312,8 @@ Configs: {
 			Label: Casting speed
 			Tooltip:
 				'''
-				Scales magic attack speed.
+				Adjusts magic attacks and Thorium Healer and Bard attacks.
+				Healing tools keep their own timing.
 				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
@@ -338,7 +340,7 @@ Configs: {
 			Label: Throwing speed
 			Tooltip:
 				'''
-				Affects classes that inherit throwing speed.
+				Includes Thorium Thrower and Calamity Rogue attacks.
 				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
@@ -458,7 +460,7 @@ Configs: {
 			Label: Edit preset
 			Tooltip:
 				'''
-				Choose which preset to edit below.
+				Choose a preset to edit. Your equipped preset stays active.
 				Carry one Super Kinetic Recycler to use its preset.
 				With none or more than one, you use the default preset.
 				[c/E3C989:Resetting this page in tML clears all five presets.]
@@ -718,7 +720,8 @@ Configs: {
 			Label: Melee attack speed
 			Tooltip:
 				'''
-				Affects weapons that use melee speed bonuses.
+				Includes Calamity true melee attacks that use melee speed.
+				Weapons that ignore attack speed stay unchanged.
 				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
@@ -736,7 +739,8 @@ Configs: {
 			Label: Casting speed
 			Tooltip:
 				'''
-				Scales magic attack speed.
+				Adjusts magic attacks and Thorium Healer and Bard attacks.
+				Healing tools keep their own timing.
 				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}
@@ -763,7 +767,7 @@ Configs: {
 			Label: Throwing speed
 			Tooltip:
 				'''
-				Affects classes that inherit throwing speed.
+				Includes Thorium Thrower and Calamity Rogue attacks.
 				Default 0. Step 0.1. +1 doubles the value and -1 halves it.
 				'''
 		}

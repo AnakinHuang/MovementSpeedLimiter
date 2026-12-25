@@ -1,0 +1,101 @@
+{
+  "version": "5.1.0",
+  "screens": [
+    {
+      "path": "screenshot_sliders_en_01.png",
+      "sha256": "1b0d68e045123b2a267355bc2daa1839b8c9d5d36f27357c882430b9bf1b946e",
+      "source_sha256": "969df0acc778ec43eeb9dc4d797dbc4957ef79e317a9ab105c4f63c18c438f0f",
+      "caption": "Fine-tune movement",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_sliders_zh_01.png",
+      "sha256": "3d153bd20969eefa18c825eda213683ea6da00cbd1bfffe462dd54d6e3dc6c73",
+      "source_sha256": "f6a326a097bc60a066281e6c8f25e53aa1aece62a0b9317871c407f2589dceec",
+      "caption": "微调移动参数",
+      "crop_whxy": [
+        840,
+        630,
+        540,
+        213
+      ]
+    },
+    {
+      "path": "screenshot_preset2_en_02.png",
+      "sha256": "ff697e0b465f41b975ab1371780b6d5fe85777f24f47b4286dc87b772676e4b6",
+      "source_sha256": "113583fc24e2e43c4bf4e8c540253ae4aefefc5df974a39d55421a4d078c9452",
+      "caption": "Preset 2",
+      "crop_whxy": [
+        960,
+        660,
+        960,
+        0
+      ]
+    },
+    {
+      "path": "screenshot_preset2_zh_02.png",
+      "sha256": "fa5edb7efc5803bb1e90c4999b421448f93288d6eca190883e738e6fe7f0e5a1",
+      "source_sha256": "4b1ef554b38cfc36974a58844d2af1c062330f662863453bb4bb9669bc06e913",
+      "caption": "预设 2",
+      "crop_whxy": [
+        960,
+        660,
+        960,
+        0
+      ]
+    },
+    {
+      "path": "screenshot_preset5_en_03.png",
+      "sha256": "fd500dd239fb25dba9c42305d0d902fa6e5570b480f71b42d9ab130fce55bc87",
+      "source_sha256": "202bd77c49a24f2745ec28e4560de0ab09415b7d4aa936424cb3f48f6fd0a6ab",
+      "caption": "Preset 5",
+      "crop_whxy": [
+        960,
+        660,
+        960,
+        0
+      ]
+    },
+    {
+      "path": "screenshot_preset5_zh_03.png",
+      "sha256": "f7c5f244e43c430cec82842af69f832f5690141684fa851d7c9f6f4c295b9111",
+      "source_sha256": "d63e91da5dd6de8a2a9b6bd4de38ebff277bb9e862e76ffd79e61cb5dcc1a8c1",
+      "caption": "预设 5",
+      "crop_whxy": [
+        960,
+        660,
+        960,
+        0
+      ]
+    },
+    {
+      "path": "screenshot_default_en_04.png",
+      "sha256": "f068f161c91e7e5b74c4ccb0712cb7afca97f40ed8ef54289ca7ccf5759252df",
+      "source_sha256": "a27f70a8cea31c036649f6fe53b49f60cab05978fc1dbb6579aece74ca8c3cfb",
+      "caption": "Movement settings",
+      "crop_whxy": [
+        960,
+        660,
+        960,
+        0
+      ]
+    },
+    {
+      "path": "screenshot_default_zh_04.png",
+      "sha256": "c419e4043311eebf17c19e95be3ecf07671cf64742da581f2d6743c1a8355512",
+      "source_sha256": "3460d08ebe1748bda8e1d677c546283e4872b646dc2323e7d6abebc966f8b5eb",
+      "caption": "移动设置",
+      "crop_whxy": [
+        960,
+        660,
+        960,
+        0
+      ]
+    }
+  ]
+}

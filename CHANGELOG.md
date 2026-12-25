@@ -1,5 +1,19 @@
 # 📋 Changelog
 
+## 5.1.0 - Shared Attack Speed
+
+- Calamity's All Class and supported The Stars Above classes now combine overlapping attack speed adjustments. Setting all six sliders to -2 keeps a positive rate. At +2, they give triple speed.
+- Thorium Healer and Bard attacks follow the magic slider. Healing tools keep their timing. Thorium Thrower and Calamity Rogue already follow throwing speed.
+- All five presets and the existing multiplayer settings carry over.
+
+### 🇨🇳 中文更新日志
+
+- 灾厄全职业和 The Stars Above 中同时继承多条攻速的适配职业，改为按权重合并调整。六条全设为 -2 时保留约三分之一攻速，全设为 +2 时为三倍。
+- 瑟银牧师与吟游诗人的攻击跟随魔法攻速，治疗工具保持原有节奏。瑟银投手与灾厄盗贼沿用投掷攻速。
+- 五套预设和联机控制方式保持原样。
+
+[🧩 Compatibility / 模组兼容](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md) / [🎨 Artwork / 美术设计](https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md) / [🎮 Project Zenith / 天顶计划](https://steamcommunity.com/sharedfiles/filedetails/?id=3860534726)
+
 ## 5.0.2 - Movement Presets and Zenith Wings
 
 - Open Project Zenith from the collection links. Try a flight preset with Zenith Wings, then hold Down and Jump to hover on a blade.

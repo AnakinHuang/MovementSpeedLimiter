@@ -8,22 +8,24 @@ Terraria / tModLoader 1.4.4 Stable / English / 简体中文
 A tap to dodge one shot sent me straight into the next. I wanted to keep my boots and still be able to take a small step. If you've played [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]Calamity[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium[/url], you might know the feeling.
 
 [h2]✨ Features[/h2]
+
+Calamity Rogue and Thorium Thrower use throwing speed. Healer and Bard attacks use casting speed. Supported all-class weapons combine overlapping adjustments.
 [list]
 [*][b]New character barely moving?[/b] Your old settings stay in Default. Craft a Super Kinetic Recycler - Preset 2 with 10 Stone Blocks. Preset 2 starts with zero adjustments. Recraft it to switch.
 [*][b]Tune how you move.[/b] Adjust movement speed, acceleration, jump height, jump speed, wing duration and flight speed. Drag a slider, type a number or use the buttons.
-[*][b]Adjust all six together.[/b] Sync gives them the same value. Scaling changes the strength of your adjustments from 0 to 200%. Both are off by default. Wing duration at -6.0 always gives you zero wing time.
+[*][b]All six together.[/b] Sync sets equal values. Scaling adjusts their strength from 0 to 200%. Both default to off. Wing duration at -6.0 means zero wing time.
 [*][b]Playing with friends?[/b] Server (Shared) offers five presets. Local (Individual) uses your own. Only the host can change server settings by default.
-[*][b]Just want to mine faster?[/b] Leave your building speed alone. You get 24 independent sliders for mining, building, class attack speeds, whips, wings, hooks and more. +1 doubles the value and -1 halves it.
-[*][b]Check your stats.[/b] Right-click the Status Buff to see 81 stats covering movement, survival, combat, summoning and utility. It's on by default. Bind the two stats shortcuts in Controls.
+[*][b]Mine faster?[/b] Use 24 independent sliders for mining, building, class attack speeds, whips, wings, hooks and more. +1 doubles, -1 halves.
+[*][b]Stats.[/b] Right-click the Status Buff for 81 movement, survival, combat, summon and utility stats. Bind both shortcuts in Controls.
 [*][b]Optional integrations[/b] - Change settings and view stats in [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850561384]Live Mod Config (LMC)[/url] or open the stats panel through [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3854022157]Summon & Buff Manager (SBM)[/url].
 [/list]
 
 [h2]🎮 Getting Started[/h2]
 Try -0.2 for Movement speed adjustment. A 150% multiplier becomes 130%. Set it back to 0 to undo it.
 
-[b]Wrong preset?[/b] Edit preset only chooses what you edit. Carry exactly one recycler across your inventory, Void Vault (even closed), accessory and vanity slots. Otherwise Default applies. Put spares in a chest. Editing one of the six basic settings turns sync off. The 24 independent sliders ignore both global controls.
+[b]Wrong preset?[/b] Edit preset selects a page. Carry one recycler across inventory, Void Vault (even closed), accessory and vanity slots to activate it. Otherwise Default applies. Editing a basic slider turns off sync. Global controls skip all 24 independent sliders.
 
-Try a flight preset with Zenith Wings from Project Zenith. Hold Down and Jump to hover.
+With Zenith Wings from Project Zenith, hold Down + Jump to hover. Try tuning flight speed over your arena.
 
 [h2]🛠️ Stability & Compatibility[/h2]
 Install the same version on every client and the server. Mounts and some modded items handle movement themselves. Summon speed changes how fast you cast. Minions keep their own attack timing. No other mods required.
@@ -39,6 +41,8 @@ Install the same version on every client and the server. Mounts and some modded 
 想挪一步躲弹幕，一按方向键就撞上了下一发。玩 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2815540735]Fargo's Souls[/url]、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072]灾厄[/url]和[url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]瑟银[/url]到了后期，我还是想穿着那双跑鞋，只想让角色听话一点。
 
 [h2]✨ 主要功能[/h2]
+
+灾厄盗贼和瑟银投手调投掷攻速，瑟银牧师、吟游诗人的攻击调魔法攻速。灾厄和 The Stars Above 中适配的多职业武器会合并多条攻速调整。
 [list]
 [*][b]换了新号跑不动？[/b]毕业号的设置留在默认预设里。新号用 10 个石块徒手做个「超级动能回收器 - 预设 2」，放背包里就行。这套预设的调整量初始都为 0。五种回收器可以互相转换。
 [*][b]跑、跳、飞分开调。[/b]移动速度、移动加速度、跳跃高度、跳跃速度、翅膀续航和飞行速度都能调。可以拖滑块、直接输入，也能用加减按钮微调。
@@ -54,15 +58,13 @@ Install the same version on every client and the server. Mounts and some modded 
 
 [b]怎么又回到默认预设了？[/b]「编辑预设」只选要改的那一套。背包、虚空袋、饰品栏和时装饰品栏合计只带一个回收器，虚空袋关着也算。没带或带了多个就用默认预设，备用的放箱子里。单独改动六项基础设置中的任意一项会退出同步。其余 24 项不受全局同步和倍率影响。
 
-搭配天顶计划的天顶之翼试试飞行预设，同时按住下和跳跃即可御剑悬停。
+穿上天顶计划的天顶之翼，按住下键和跳跃键御剑悬停。沿着平台飞一圈，试试多快最顺手。
 
 [h2]🛠️ 稳定性与兼容性[/h2]
 联机时，服务端和所有玩家都要装相同版本。部分坐骑和模组装备有自己的移动方式。调快召唤施放速度能更快召出随从，随从自己的攻击频率不变。无需其他前置模组。
 
 [hr][/hr]
-[h2]💬 Project Links / 项目链接[/h2]
-💻 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub / 源码[/url]
-🧩 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/compatibility.md]Compatibility / 兼容[/url] / 🎨 [url=https://github.com/AnakinHuang/MovementSpeedLimiter/blob/main/docs/artwork.md]Artwork / 美术[/url]
+💬 [url=https://github.com/AnakinHuang/MovementSpeedLimiter]GitHub - Guides & Feedback / 指南与反馈[/url]
 
 [h2]🧩 Anakin's QoL Collection / 同系列模组[/h2]
 🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3850056975]Collection / 创意工坊合集[/url]
