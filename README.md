@@ -121,14 +121,6 @@ Use the same version on every client and the server. Mounts and modded flight ma
   </picture>
 </div>
 
-### [v5.1.0 / All 4 views / 全部 4 组实机截图](docs/screenshots/v5_1/README.md)
-
-| Fine-tune movement | 微调移动参数 |
-| :---: | :---: |
-| <a href="docs/screenshots/v5_1/screenshot_sliders_en_01.png"><img src="docs/screenshots/v5_1/screenshot_sliders_en_01.png" width="420" alt="Fine-tune movement"></a> | <a href="docs/screenshots/v5_1/screenshot_sliders_zh_01.png"><img src="docs/screenshots/v5_1/screenshot_sliders_zh_01.png" width="420" alt="微调移动参数"></a> |
-
-### More examples / 更多示例
-
 Check your speed, adjust a few sliders, then carry a recycler to switch presets on the next character.
 
 先看看角色跑多快，再调跑、跳、飞。换号时带上对应的回收器，就能换一套手感。
